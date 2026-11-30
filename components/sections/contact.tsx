@@ -123,7 +123,7 @@ export function Contact() {
 
         <div className="mt-20 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
           {/* Social links */}
-          <Reveal>
+          <Reveal className="min-w-0">
             <div className="flex h-full flex-col gap-4">
               {socials.map((s) => (
                 <a
@@ -135,7 +135,7 @@ export function Contact() {
                   className="group flex items-center gap-4 rounded-2xl glass-card p-4 transition-all hover:border-white/20 hover:bg-white/[0.07]"
                 >
                   <div
-                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 transition-all group-hover:scale-110"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 transition-all group-hover:scale-110"
                     style={{
                       background: `linear-gradient(135deg, ${s.color}25, ${s.color}08)`,
                       boxShadow: `0 0 0 0 ${s.color}`,
@@ -143,9 +143,9 @@ export function Contact() {
                   >
                     <s.icon size={20} style={{ color: s.color }} />
                   </div>
-                  <div className="flex-1">
+                  <div className="min-w-0 flex-1">
                     <div className="text-xs text-white/40">{s.label}</div>
-                    <div className="text-sm font-medium text-white/90">
+                    <div className="break-words text-sm font-medium text-white/90">
                       {s.value}
                     </div>
                   </div>
@@ -170,7 +170,7 @@ export function Contact() {
           </Reveal>
 
           {/* Form */}
-          <Reveal delay={0.1} className="h-full">
+          <Reveal delay={0.1} className="h-full min-w-0">
             <form
               onSubmit={handleSubmit}
               className="relative h-full overflow-hidden rounded-3xl glass-card p-6 sm:p-8"

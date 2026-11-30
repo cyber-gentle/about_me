@@ -11,12 +11,12 @@ export function Hero({ hasProjects }: { hasProjects: boolean }) {
   return (
     <section
       id="home"
-      className="relative pt-28 pb-16 sm:pt-36 sm:pb-24"
+      className="relative overflow-x-clip pt-28 pb-16 sm:pt-36 sm:pb-24"
     >
       <div className="mx-auto max-w-[1220px] px-4 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
           {/* Left: Editorial headline & CTAs */}
-          <div>
+          <div className="min-w-0">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]">
               <Sparkles size={13} className="text-[#7FE7FF]" />
               <span className="font-mono text-xs font-medium text-white/80">
@@ -55,7 +55,7 @@ export function Hero({ hasProjects }: { hasProjects: boolean }) {
           </div>
 
           {/* Right: Frosted glass MacBook terminal window with ambient glow */}
-          <div className="relative">
+          <div className="relative min-w-0">
             {/* Ambient multi-stop glow */}
             <div
               className="pointer-events-none absolute -inset-4 rounded-3xl opacity-50 blur-2xl"
@@ -68,7 +68,7 @@ export function Hero({ hasProjects }: { hasProjects: boolean }) {
 
             <div className="relative overflow-hidden rounded-2xl border border-white/25 bg-white/[0.08] backdrop-blur-2xl shadow-[0_24px_60px_rgba(0,0,0,0.6),0_0_40px_rgba(79,139,255,0.18),inset_0_1px_0_rgba(255,255,255,0.22)]">
               {/* macOS window title bar */}
-              <div className="flex items-center gap-3 border-b border-white/15 bg-white/[0.06] px-4 py-2.5">
+              <div className="flex items-center gap-3 border-b border-white/15 bg-white/[0.06] px-3 py-2 sm:px-4 sm:py-2.5">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
