@@ -31,7 +31,6 @@ import {
   DEFAULT_GITHUB_LANGUAGES,
   DEFAULT_GITHUB_REPOS,
   DEFAULT_GITHUB_STATS,
-  DEFAULT_PROJECTS,
   DEFAULT_SETTINGS,
   DEFAULT_SKILLS,
   DEFAULT_TECHS,
@@ -83,7 +82,9 @@ export function ContentProvider({ children, initialContent }: { children: React.
     return {
       techs: content?.techs ?? DEFAULT_TECHS,
       skills: content?.skills ?? DEFAULT_SKILLS,
-      projects: content?.projects ?? DEFAULT_PROJECTS,
+      // Projects are fully database-driven: an empty or unreachable table
+      // means no projects, never hardcoded fallback data.
+      projects: content?.projects ?? [],
       experience: content?.experience ?? DEFAULT_EXPERIENCE,
       testimonials:
         content?.testimonials ?? DEFAULT_TESTIMONIALS,
