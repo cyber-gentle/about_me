@@ -39,7 +39,7 @@ const TARGETS: SeedTarget[] = [
 
 /**
  * Populates any empty Supabase content tables with the built-in defaults so
- * existing site content becomes editable in /admin without duplicating data.
+ * existing site content becomes editable in /ab-admin without duplicating data.
  */
 export async function seedEmptyTables(): Promise<{
   seeded: string[];

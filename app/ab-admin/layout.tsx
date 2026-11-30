@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import '../globals.css';
+import { ContentProvider } from '@/components/providers/content-provider';
 
 export const metadata: Metadata = {
   title: 'Admin | Abraham David',
@@ -12,5 +13,5 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="min-h-screen bg-[#050505] text-white">{children}</div>;
+  return <ContentProvider><div className="min-h-screen bg-[#050505] text-white">{children}</div></ContentProvider>;
 }
