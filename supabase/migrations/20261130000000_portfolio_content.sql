@@ -1,17 +1,9 @@
--- Keep project demos and source repositories independently editable.
+-- Columns the admin Projects manager writes; rows are added by the owner
+-- from the dashboard, nothing is seeded.
 alter table public.projects add column if not exists github_url text not null default '';
 
 -- Optional Simple Icons slug override per technology (empty = derived from name).
 alter table public.tech_stack add column if not exists icon text not null default '';
-
-insert into public.projects (title, description, tech, url, github_url, sort_order)
-select p.* from (values
-  ('Spendly', 'Track income and expenses, set monthly budgets and export transactions to CSV.',
-   array['Go','JavaScript','libSQL'], 'https://spendli.vercel.app', 'https://github.com/cyber-gentle/Budget-tracker', 0),
-  ('gen2', 'Reusable Go packages for arithmetic operations and string manipulation.',
-   array['Go'], '', 'https://github.com/cyber-gentle/gen2', 1)
-) as p(title, description, tech, url, github_url, sort_order)
-where not exists (select from public.projects where lower(title) = lower(p.title) or github_url = p.github_url);
 
 insert into public.tech_stack (name, short, sort_order)
 select 'Python', 'Python', coalesce(max(sort_order), -1) + 1 from public.tech_stack

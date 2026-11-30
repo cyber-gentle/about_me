@@ -7,7 +7,6 @@ import {
   DEFAULT_GITHUB_LANGUAGES,
   DEFAULT_GITHUB_REPOS,
   DEFAULT_GITHUB_STATS,
-  DEFAULT_PROJECTS,
   DEFAULT_SETTINGS,
   DEFAULT_SKILLS,
   DEFAULT_TECHS,
@@ -26,7 +25,6 @@ function stripId<T extends { id: string }>(items: T[]): Omit<T, 'id'>[] {
 const TARGETS: SeedTarget[] = [
   { table: 'tech_stack', rows: stripId(DEFAULT_TECHS) },
   { table: 'skills', rows: stripId(DEFAULT_SKILLS) },
-  { table: 'projects', rows: stripId(DEFAULT_PROJECTS) },
   { table: 'experience', rows: stripId(DEFAULT_EXPERIENCE) },
   { table: 'testimonials', rows: stripId(DEFAULT_TESTIMONIALS) },
   { table: 'github_repos', rows: stripId(DEFAULT_GITHUB_REPOS) },
