@@ -153,17 +153,19 @@ export function Contact() {
               ))}
 
               {/* Location */}
-              <div className="mt-auto flex items-center gap-4 rounded-2xl glass-card p-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-[#4F8BFF]/20 to-[#8A5CFF]/10">
-                  <MapPin size={20} className="text-[#7FE7FF]" />
-                </div>
-                <div>
-                  <div className="text-xs text-white/40">Location</div>
-                  <div className="text-sm font-medium text-white/90">
-                    {settings.location}
+              {settings.location && (
+                <div className="mt-auto flex items-center gap-4 rounded-2xl glass-card p-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-[#4F8BFF]/20 to-[#8A5CFF]/10">
+                    <MapPin size={20} className="text-[#7FE7FF]" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-white/40">Location</div>
+                    <div className="text-sm font-medium text-white/90">
+                      {settings.location}
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           </Reveal>
 
