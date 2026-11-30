@@ -6,7 +6,6 @@ import type {
   GithubLanguageItem,
   GithubRepoItem,
   GithubStatItem,
-  ProjectItem,
   SkillRow,
   TechItem,
   TestimonialItem,
@@ -58,22 +57,6 @@ export const DEFAULT_SKILLS: SkillRow[] = [
   { id: 's22', category: 'Languages', name: 'TypeScript', level: 86, sort_order: 21 },
   { id: 's23', category: 'Languages', name: 'JavaScript', level: 88, sort_order: 22 },
   { id: 's24', category: 'Languages', name: 'Python', level: 78, sort_order: 23 },
-];
-
-export const DEFAULT_PROJECTS: ProjectItem[] = [
-  {
-    id: 'spendly', title: 'Spendly',
-    description: 'Track income and expenses, set monthly budgets and export transactions to CSV.',
-    tech: ['Go', 'JavaScript', 'libSQL'], stars: 0, image: '',
-    github_url: 'https://github.com/cyber-gentle/Budget-tracker',
-    url: 'https://spendli.vercel.app', sort_order: 0,
-  },
-  {
-    id: 'gen2', title: 'gen2',
-    description: 'Reusable Go packages for arithmetic operations and string manipulation.',
-    tech: ['Go'], stars: 0, image: '',
-    github_url: 'https://github.com/cyber-gentle/gen2', url: '', sort_order: 1,
-  },
 ];
 
 export const DEFAULT_EXPERIENCE: ExperienceItem[] = [];
