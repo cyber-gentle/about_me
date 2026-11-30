@@ -23,19 +23,6 @@ import type {
   TechItem,
   TestimonialItem,
 } from '@/lib/content-types';
-import {
-  DEFAULT_ABOUT_PILLARS,
-  DEFAULT_ABOUT_STATS,
-  DEFAULT_CONTACT_LINKS,
-  DEFAULT_EXPERIENCE,
-  DEFAULT_GITHUB_LANGUAGES,
-  DEFAULT_GITHUB_REPOS,
-  DEFAULT_GITHUB_STATS,
-  DEFAULT_SETTINGS,
-  DEFAULT_SKILLS,
-  DEFAULT_TECHS,
-  DEFAULT_TESTIMONIALS,
-} from '@/lib/content-defaults';
 
 type ContentContextValue = {
   techs: TechItem[];
@@ -80,28 +67,26 @@ export function ContentProvider({ children, initialContent }: { children: React.
 
   const value = useMemo<ContentContextValue>(() => {
     return {
-      techs: content?.techs ?? DEFAULT_TECHS,
-      skills: content?.skills ?? DEFAULT_SKILLS,
-      // Projects are fully database-driven: an empty or unreachable table
-      // means no projects, never hardcoded fallback data.
+      // Everything renders from the database only: an empty or unreachable
+      // table means an empty section, never hardcoded fallback content.
+      techs: content?.techs ?? [],
+      skills: content?.skills ?? [],
       projects: content?.projects ?? [],
-      experience: content?.experience ?? DEFAULT_EXPERIENCE,
-      testimonials:
-        content?.testimonials ?? DEFAULT_TESTIMONIALS,
-      githubRepos: content?.githubRepos ?? DEFAULT_GITHUB_REPOS,
-      aboutStats: content?.aboutStats ?? DEFAULT_ABOUT_STATS,
-      aboutPillars: content?.aboutPillars ?? DEFAULT_ABOUT_PILLARS,
-      githubStats: content?.githubStats ?? DEFAULT_GITHUB_STATS,
-      githubLanguages:
-        content?.githubLanguages ?? DEFAULT_GITHUB_LANGUAGES,
-      contactLinks: (content?.contactLinks ?? DEFAULT_CONTACT_LINKS).flatMap((link) => {
+      experience: content?.experience ?? [],
+      testimonials: content?.testimonials ?? [],
+      githubRepos: content?.githubRepos ?? [],
+      aboutStats: content?.aboutStats ?? [],
+      aboutPillars: content?.aboutPillars ?? [],
+      githubStats: content?.githubStats ?? [],
+      githubLanguages: content?.githubLanguages ?? [],
+      contactLinks: (content?.contactLinks ?? []).flatMap((link) => {
         if (link.icon !== 'linkedin' && link.icon !== 'twitter') return [link];
         const profile = URL.canParse(link.href) ? new URL(link.href) : null;
         const path = profile?.pathname.replace(/\/$/, '');
         if (!path) return [];
         return [{ ...link, value: link.icon === 'twitter' ? `@${path.slice(1)}` : path }];
       }),
-      settings: { ...DEFAULT_SETTINGS, ...(content?.settings ?? {}) },
+      settings: content?.settings ?? {},
       ready,
       reload,
     };
