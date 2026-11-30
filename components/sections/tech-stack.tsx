@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { useContent } from '@/components/providers/content-provider';
 import { techIconUrl } from '@/lib/tech-icons';
 import type { TechItem } from '@/lib/content-types';
@@ -61,7 +61,6 @@ export function TechStack() {
   const { techs } = useContent();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: '-80px' });
-  const reducedMotion = useReducedMotion();
   const [hovered, setHovered] = useState<number | null>(null);
   const [activeCategory, setActiveCategory] = useState<Category>('All');
 
@@ -123,22 +122,22 @@ export function TechStack() {
 
             {/* Rotating group */}
             <motion.div
-              className="absolute inset-0 flex items-center justify-center"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
               style={{ transformStyle: 'preserve-3d' }}
-              animate={inView && !reducedMotion ? { rotateY: 360 } : { rotateY: 0 }}
+              animate={inView ? { rotateY: 360 } : {}}
               transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
             >
-              {/* Wireframe rings */}
+              {/* Wireframe rings (click-through so back badges stay hoverable) */}
               <div
-                className="absolute h-[350px] w-[350px] rounded-full border border-white/15"
+                className="pointer-events-none absolute h-[350px] w-[350px] rounded-full border border-white/15"
                 style={{ transform: 'translateZ(0)' }}
               />
               <div
-                className="absolute h-[350px] w-[350px] rounded-full border border-white/10"
+                className="pointer-events-none absolute h-[350px] w-[350px] rounded-full border border-white/10"
                 style={{ transform: 'rotateX(70deg)' }}
               />
               <div
-                className="absolute h-[350px] w-[350px] rounded-full border border-white/10"
+                className="pointer-events-none absolute h-[350px] w-[350px] rounded-full border border-white/10"
                 style={{ transform: 'rotateY(70deg)' }}
               />
 
@@ -154,16 +153,16 @@ export function TechStack() {
                 return (
                   <div
                     key={tech.name}
-                    className="absolute left-1/2 top-1/2"
+                    onMouseEnter={() => setHovered(i)}
+                    onMouseLeave={() => setHovered(null)}
+                    data-cursor="hover"
+                    className="pointer-events-auto absolute left-1/2 top-1/2"
                     style={{
                       transform: `translate3d(${p.x}px, ${p.y}px, ${p.z}px)`,
                       transformStyle: 'preserve-3d',
                     }}
                   >
                     <div
-                      onMouseEnter={() => setHovered(i)}
-                      onMouseLeave={() => setHovered(null)}
-                      data-cursor="hover"
                       className={`flex h-11 px-2.5 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center gap-1.5 rounded-xl border font-mono text-xs font-medium backdrop-blur-xl transition-all duration-150 ${
                         isHovered
                           ? 'border-[#7FE7FF]/70 bg-white/15 text-white shadow-[0_0_24px_rgba(127,231,255,0.4)]'
