@@ -15,13 +15,12 @@ import { Footer } from '@/components/sections/footer';
 
 import { ContentProvider } from '@/components/providers/content-provider';
 import { loadSiteContent } from '@/lib/content';
-import { DEFAULT_PROJECTS } from '@/lib/content-defaults';
 
 export const revalidate = 60;
 
 export default async function Home() {
   const content = await loadSiteContent();
-  const hasProjects = (content.projects ?? DEFAULT_PROJECTS).length > 0;
+  const hasProjects = (content.projects ?? []).length > 0;
   return (
     <ContentProvider initialContent={content}>
       <SmoothScroll>
