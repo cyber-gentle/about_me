@@ -1,6 +1,9 @@
 -- Keep project demos and source repositories independently editable.
 alter table public.projects add column if not exists github_url text not null default '';
 
+-- Optional Simple Icons slug override per technology (empty = derived from name).
+alter table public.tech_stack add column if not exists icon text not null default '';
+
 insert into public.projects (title, description, tech, url, github_url, sort_order)
 select p.* from (values
   ('Spendly', 'Track income and expenses, set monthly budgets and export transactions to CSV.',

@@ -1,11 +1,39 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { useContent } from '@/components/providers/content-provider';
+import { techIconUrl } from '@/lib/tech-icons';
+import type { TechItem } from '@/lib/content-types';
 
 const CATEGORIES = ['All', 'Languages', 'Backend', 'Data', 'Infra'] as const;
 type Category = (typeof CATEGORIES)[number];
+
+/** Brand icon with a letter fallback when no logo exists or the CDN fails. */
+function TechIcon({ tech, className }: { tech: TechItem; className: string }) {
+  const [failed, setFailed] = useState(false);
+  const url = techIconUrl(tech);
+  if (!url || failed) {
+    return (
+      <span
+        className={`flex items-center justify-center rounded-[5px] border border-white/15 bg-white/10 font-mono font-bold uppercase leading-none text-white/80 ${className}`}
+      >
+        {tech.name.trim().charAt(0) || '?'}
+      </span>
+    );
+  }
+  return (
+    <Image
+      src={url}
+      alt=""
+      width={16}
+      height={16}
+      onError={() => setFailed(true)}
+      className={`shrink-0 object-contain ${className}`}
+    />
+  );
+}
 
 function inferCategory(name: string): Category {
   const n = name.toLowerCase();
@@ -84,7 +112,8 @@ export function TechStack() {
 
             {/* Center glass readout */}
             <div className="pointer-events-none relative z-10 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-3 text-center backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.18)]">
-              <div className="font-display text-xl font-bold tracking-tight text-white">
+              <div className="flex items-center justify-center gap-2.5 font-display text-xl font-bold tracking-tight text-white">
+                {activeTech && <TechIcon tech={activeTech} className="h-5 w-5" />}
                 {activeTech ? activeTech.name : 'Tech Stack'}
               </div>
               <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-[#7FE7FF] tabular-nums">
@@ -135,7 +164,7 @@ export function TechStack() {
                       onMouseEnter={() => setHovered(i)}
                       onMouseLeave={() => setHovered(null)}
                       data-cursor="hover"
-                      className={`flex h-11 px-2 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl border font-mono text-xs font-medium backdrop-blur-xl transition-all duration-150 ${
+                      className={`flex h-11 px-2.5 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center gap-1.5 rounded-xl border font-mono text-xs font-medium backdrop-blur-xl transition-all duration-150 ${
                         isHovered
                           ? 'border-[#7FE7FF]/70 bg-white/15 text-white shadow-[0_0_24px_rgba(127,231,255,0.4)]'
                           : matchesCategory
@@ -143,6 +172,7 @@ export function TechStack() {
                             : 'border-white/5 bg-white/[0.02] text-white/30 opacity-35'
                       }`}
                     >
+                      <TechIcon tech={tech} className="h-4 w-4" />
                       {tech.name}
                     </div>
                   </div>
@@ -191,7 +221,7 @@ export function TechStack() {
                     key={tech.name}
                     onMouseEnter={() => setHovered(i)}
                     onMouseLeave={() => setHovered(null)}
-                    className={`cursor-default rounded-full border px-3.5 py-1.5 text-xs font-medium backdrop-blur-xl transition-all duration-150 ${
+                    className={`cursor-default flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium backdrop-blur-xl transition-all duration-150 ${
                       hovered === i
                         ? 'border-[#7FE7FF]/60 bg-white/15 text-white shadow-[0_0_20px_rgba(127,231,255,0.3)]'
                         : matchesCategory
@@ -199,6 +229,7 @@ export function TechStack() {
                           : 'border-white/5 bg-white/[0.02] text-white/30 opacity-40'
                     }`}
                   >
+                    <TechIcon tech={tech} className="h-3.5 w-3.5" />
                     {tech.name}
                   </span>
                 );

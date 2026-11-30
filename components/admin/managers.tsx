@@ -33,6 +33,12 @@ const splitList = (v: string) =>
 const TECH_FIELDS: FieldDef[] = [
   { key: 'name', label: 'Name', required: true, half: true, placeholder: 'PostgreSQL' },
   { key: 'short', label: 'Short label', half: true, placeholder: 'PG' },
+  {
+    key: 'icon',
+    label: 'Icon slug (simpleicons.org, optional)',
+    half: true,
+    placeholder: 'postgresql',
+  },
 ];
 
 export function TechStackManager() {

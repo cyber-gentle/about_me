@@ -2,6 +2,8 @@ export type TechItem = {
   id: string;
   name: string;
   short: string;
+  /** Simple Icons slug override (simpleicons.org); empty = derived from name */
+  icon?: string;
   sort_order: number;
 };
 
