@@ -108,16 +108,18 @@ export function TechStack() {
               aria-hidden="true"
             />
 
-            {/* Center glass readout */}
-            <div className="pointer-events-none relative z-10 rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-center backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.18)] sm:px-5 sm:py-3">
-              <div className="flex items-center justify-center gap-2 font-display text-lg font-bold tracking-tight text-white sm:gap-2.5 sm:text-xl">
-                {activeTech && <TechIcon tech={activeTech} className="h-4 w-4 sm:h-5 sm:w-5" />}
-                {activeTech ? activeTech.name : 'Tech Stack'}
+            {/* Center glass readout (only visible while hovering a technology) */}
+            {activeTech && (
+              <div className="pointer-events-none relative z-10 rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-center backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.18)] sm:px-5 sm:py-3">
+                <div className="flex items-center justify-center gap-2 font-display text-lg font-bold tracking-tight text-white sm:gap-2.5 sm:text-xl">
+                  <TechIcon tech={activeTech} className="h-4 w-4 sm:h-5 sm:w-5" />
+                  {activeTech.name}
+                </div>
+                <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#7FE7FF] tabular-nums sm:text-[11px]">
+                  {inferCategory(activeTech.name)}
+                </div>
               </div>
-              <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#7FE7FF] tabular-nums sm:text-[11px]">
-                {activeTech ? inferCategory(activeTech.name) : `${techs.length} TECHNOLOGIES`}
-              </div>
-            </div>
+            )}
 
             {/* Rotating group */}
             <motion.div
@@ -162,7 +164,7 @@ export function TechStack() {
                     }}
                   >
                     <div
-                      className={`flex h-9 px-2 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border font-mono text-[11px] font-medium backdrop-blur-xl transition-all duration-150 sm:h-11 sm:px-2.5 sm:text-xs ${
+                      className={`flex h-9 px-2 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center gap-1.5 max-sm:whitespace-nowrap rounded-xl border font-mono text-[11px] font-medium backdrop-blur-xl transition-all duration-150 sm:h-11 sm:px-2.5 sm:text-xs ${
                         isHovered
                           ? 'border-[#7FE7FF]/70 bg-white/15 text-white shadow-[0_0_24px_rgba(127,231,255,0.4)]'
                           : matchesCategory

@@ -9,7 +9,18 @@ type Line = { text: string; tone: Tone; href?: string };
 
 const PROMPT = 'guest@abdavid:~$';
 
-const pythonLines = [
+const desktopPythonLines = [
+  'class Me:',
+  '    def __init__(self):',
+  "        self.name = 'Abraham David'",
+  "        self.role = 'Backend Developer'",
+  "        self.primary_stack = ['Go', 'Python', 'TypeScript', 'PostgreSQL', 'Redis']",
+  "        self.focus = 'Distributed APIs & cloud systems'",
+  "        self.availability = 'Open for remote roles & consulting'",
+  "        self.location = 'Remote / Worldwide'",
+];
+
+const mobilePythonLines = [
   'class Me:',
   '    def __init__(self):',
   "        self.name = 'Abraham David'",
@@ -61,8 +72,12 @@ export function TerminalShell() {
   const inputRef = useRef<HTMLInputElement>(null);
   const chipTimer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const totalChars = pythonLines.reduce((n, line) => n + line.length, 0);
+  const totalChars = desktopPythonLines.reduce((n, line) => n + line.length, 0);
+  const mobileTotalChars = mobilePythonLines.reduce((n, line) => n + line.length, 0);
   const introDone = typed >= totalChars;
+  const mobileTyped = introDone
+    ? mobileTotalChars
+    : Math.round((typed / totalChars) * mobileTotalChars);
 
   // Intro typewriter — types the python file once, then hands over to the shell.
   useEffect(() => {
@@ -292,32 +307,39 @@ export function TerminalShell() {
     }, 28);
   };
 
-  // Distribute typed chars across intro lines (same as before).
-  let consumed = 0;
-  const rendered = pythonLines.map((line) => {
-    const start = consumed;
-    consumed += line.length;
-    return { text: line, visible: Math.max(0, Math.min(line.length, typed - start)) };
-  });
+  const renderIntro = (lines: string[], count: number, prefix: string) => {
+    const offsets = lines.reduce<number[]>((acc, line, idx) => {
+      acc.push(idx === 0 ? 0 : acc[idx - 1] + lines[idx - 1].length);
+      return acc;
+    }, []);
+    return lines.map((text, idx) => {
+      const visible = Math.max(0, Math.min(text.length, count - offsets[idx]));
+      if (visible === 0) return null;
+      return (
+        <div key={`${prefix}-${idx}`} className="whitespace-pre text-white/85">
+          <span>{text.slice(0, visible)}</span>
+          {!introDone && visible < text.length && (
+            <span className="ml-0.5 inline-block h-3.5 w-2 translate-y-0.5 animate-pulse bg-[#7FE7FF]" />
+          )}
+        </div>
+      );
+    });
+  };
 
   return (
     <div>
       <div
         ref={scrollRef}
         onClick={() => introDone && inputRef.current?.focus()}
-        className="h-[288px] cursor-text space-y-0 overflow-auto px-3 py-2.5 font-mono text-[11px] font-medium leading-[16px] sm:h-[360px] sm:px-4 sm:py-4 sm:text-[13px] sm:leading-[20px]"
+        className="h-[288px] cursor-text overflow-auto px-3 py-2.5 font-mono text-[11px] font-medium leading-[16px] sm:h-[360px] sm:space-y-1.5 sm:overflow-y-auto sm:px-4 sm:py-4 sm:text-[13px] sm:leading-[24px]"
       >
-        {/* Intro: the python file, typed once */}
-        {rendered.map(({ text, visible }, idx) =>
-          visible === 0 ? null : (
-            <div key={`intro-${idx}`} className="whitespace-pre text-white/85">
-              <span>{text.slice(0, visible)}</span>
-              {!introDone && visible < text.length && (
-                <span className="ml-0.5 inline-block h-3.5 w-2 translate-y-0.5 animate-pulse bg-[#7FE7FF]" />
-              )}
-            </div>
-          )
-        )}
+        {/* Intro: the python file, typed once (multi-line on mobile, single-line on desktop) */}
+        <div className="space-y-0 sm:hidden">
+          {renderIntro(mobilePythonLines, mobileTyped, 'm')}
+        </div>
+        <div className="hidden space-y-1.5 sm:block">
+          {renderIntro(desktopPythonLines, typed, 'd')}
+        </div>
         {!introDone && (
           <div>
             <span className="inline-block h-3.5 w-2 animate-pulse bg-[#7FE7FF]" />
