@@ -1,16 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Twitter, Mail, ArrowUp } from 'lucide-react';
+import { Github, Linkedin, Twitter, Mail, Link, ArrowUp } from 'lucide-react';
+import { useContent } from '@/components/providers/content-provider';
 
-const socials = [
-  { icon: Github, href: 'https://github.com/cyber-gentle' },
-  { icon: Linkedin, href: 'https://linkedin.com' },
-  { icon: Twitter, href: 'https://twitter.com' },
-  { icon: Mail, href: 'mailto:info.abdavid@gmail.com' },
-];
+const icons: Record<string, typeof Mail> = { github: Github, linkedin: Linkedin, twitter: Twitter, mail: Mail };
 
 export function Footer() {
+  const { contactLinks } = useContent();
   const scrollTop = () =>
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -60,18 +57,22 @@ export function Footer() {
 
             {/* Social icons */}
             <div className="flex items-center gap-3">
-              {socials.map((s, i) => (
-                <a
-                  key={i}
-                  href={s.href}
-                  target={s.href.startsWith('http') ? '_blank' : undefined}
-                  rel="noopener noreferrer"
-                  data-cursor="hover"
-                  className="group flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/60 transition-all hover:border-white/25 hover:bg-white/10 hover:text-white"
-                >
-                  <s.icon size={18} />
-                </a>
-              ))}
+              {contactLinks.map((s) => {
+                const Icon = icons[s.icon] ?? Link;
+                return (
+                  <a
+                    key={s.id}
+                    aria-label={s.label}
+                    href={s.href}
+                    target={s.href.startsWith('http') ? '_blank' : undefined}
+                    rel="noopener noreferrer"
+                    data-cursor="hover"
+                    className="group flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/60 transition-all hover:border-white/25 hover:bg-white/10 hover:text-white"
+                  >
+                    <Icon size={18} />
+                  </a>
+                );
+              })}
             </div>
 
             {/* Divider */}
@@ -81,14 +82,7 @@ export function Footer() {
             <div className="flex w-full flex-col items-center justify-between gap-4 sm:flex-row">
               <p className="text-xs text-white/30">
                 © {new Date().getFullYear()}{' '}
-                <a
-                  href="/admin"
-                  data-cursor="hover"
-                  className="text-xs text-white/30 transition-colors hover:text-white/80"
-                >
-                  Abraham David
-                </a>
-                . Crafted with precision.
+                Abraham David. Crafted with precision.
               </p>
               <div className="flex items-center gap-4">
                 <button

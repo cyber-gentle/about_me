@@ -13,7 +13,7 @@ const pythonLines = [
   'class Me:',
   '    def __init__(self):',
   "        self.name = 'Abraham David'",
-  "        self.role = 'Backend Developer & Software Engineer'",
+  "        self.role = 'Backend Developer'",
   "        self.primary_stack = ['Go', 'Python', 'TypeScript', 'PostgreSQL', 'Redis']",
   "        self.focus = 'Distributed APIs & cloud systems'",
   "        self.availability = 'Open for remote roles & consulting'",
@@ -120,7 +120,7 @@ export function TerminalShell() {
       case 'whoami':
         print([
           echo,
-          { text: 'Abraham David — Backend Developer & Software Engineer', tone: 'string' },
+          { text: 'Abraham David — Backend Developer', tone: 'string' },
           { text: `location: ${settings.location ?? 'Remote / Worldwide'}`, tone: 'muted' },
           { text: 'status: open for remote roles & consulting', tone: 'success' },
         ]);
@@ -153,6 +153,9 @@ export function TerminalShell() {
                 tone: 'string',
               },
             ];
+            if (p.github_url) {
+              lines.push({ text: `      GitHub: ${p.github_url}`, tone: 'keyword', href: p.github_url });
+            }
             if (p.url) {
               lines.push({ text: `      ↳ ${p.url}`, tone: 'keyword', href: p.url });
             }

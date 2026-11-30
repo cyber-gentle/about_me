@@ -13,28 +13,38 @@ import { Testimonials } from '@/components/sections/testimonials';
 import { Contact } from '@/components/sections/contact';
 import { Footer } from '@/components/sections/footer';
 
-export default function Home() {
+import { ContentProvider } from '@/components/providers/content-provider';
+import { loadSiteContent } from '@/lib/content';
+import { DEFAULT_PROJECTS } from '@/lib/content-defaults';
+
+export const revalidate = 60;
+
+export default async function Home() {
+  const content = await loadSiteContent();
+  const hasProjects = (content.projects ?? DEFAULT_PROJECTS).length > 0;
   return (
-    <SmoothScroll>
-      <LoadingScreen />
-      <CustomCursor />
-      <ScrollProgress />
-      <div className="noise" />
-      <AuroraBackground />
+    <ContentProvider initialContent={content}>
+      <SmoothScroll>
+        <LoadingScreen />
+        <CustomCursor />
+        <ScrollProgress />
+        <div className="noise" />
+        <AuroraBackground />
 
-      <Navbar />
+        <Navbar hasProjects={hasProjects} />
 
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <TechStack />
-        <Projects />
-        <Experience />
-        <Testimonials />
-        <Contact />
-      </main>
+        <main className="relative z-10">
+          <Hero hasProjects={hasProjects} />
+          <About />
+          <TechStack />
+          {hasProjects && <Projects />}
+          <Experience />
+          <Testimonials />
+          <Contact />
+        </main>
 
-      <Footer />
-    </SmoothScroll>
+        <Footer />
+      </SmoothScroll>
+    </ContentProvider>
   );
 }

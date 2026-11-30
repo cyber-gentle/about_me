@@ -8,8 +8,7 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { loadSiteContent } from '@/lib/content';
-import { supabaseConfigured } from '@/lib/supabase';
+import { loadSiteContent, type SiteContent } from '@/lib/content';
 import type {
   AboutPillarItem,
   AboutStatItem,
@@ -60,14 +59,15 @@ type ContentContextValue = {
 
 const ContentContext = createContext<ContentContextValue | null>(null);
 
-export function ContentProvider({ children }: { children: React.ReactNode }) {
-  const [content, setContent] = useState<Record<string, unknown>>({});
-  const [ready, setReady] = useState(false);
+export function ContentProvider({ children, initialContent }: { children: React.ReactNode; initialContent?: SiteContent }) {
+  const [clientContent, setContent] = useState<SiteContent>();
+  const content = initialContent ?? clientContent;
+  const [ready, setReady] = useState(Boolean(initialContent));
 
   const reload = useCallback(async () => {
     try {
       const next = await loadSiteContent();
-      setContent(next as unknown as Record<string, unknown>);
+      setContent(next);
     } catch {
       // keep whatever we have; defaults cover nulls
     } finally {
@@ -76,31 +76,31 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    reload();
-  }, [reload]);
+    if (!initialContent) void reload();
+  }, [initialContent, reload]);
 
   const value = useMemo<ContentContextValue>(() => {
-    const c = content as Partial<ReturnType<typeof loadSiteContent>> & {
-      [key: string]: unknown;
-    };
-    const fallbackProjects = !ready && supabaseConfigured ? [] : DEFAULT_PROJECTS;
-    const fallbackTestimonials =
-      !ready && supabaseConfigured ? [] : DEFAULT_TESTIMONIALS;
     return {
-      techs: (c.techs as TechItem[] | null) ?? DEFAULT_TECHS,
-      skills: (c.skills as SkillRow[] | null) ?? DEFAULT_SKILLS,
-      projects: (c.projects as ProjectItem[] | null) ?? fallbackProjects,
-      experience: (c.experience as ExperienceItem[] | null) ?? DEFAULT_EXPERIENCE,
+      techs: content?.techs ?? DEFAULT_TECHS,
+      skills: content?.skills ?? DEFAULT_SKILLS,
+      projects: content?.projects ?? DEFAULT_PROJECTS,
+      experience: content?.experience ?? DEFAULT_EXPERIENCE,
       testimonials:
-        (c.testimonials as TestimonialItem[] | null) ?? fallbackTestimonials,
-      githubRepos: (c.githubRepos as GithubRepoItem[] | null) ?? DEFAULT_GITHUB_REPOS,
-      aboutStats: (c.aboutStats as AboutStatItem[] | null) ?? DEFAULT_ABOUT_STATS,
-      aboutPillars: (c.aboutPillars as AboutPillarItem[] | null) ?? DEFAULT_ABOUT_PILLARS,
-      githubStats: (c.githubStats as GithubStatItem[] | null) ?? DEFAULT_GITHUB_STATS,
+        content?.testimonials ?? DEFAULT_TESTIMONIALS,
+      githubRepos: content?.githubRepos ?? DEFAULT_GITHUB_REPOS,
+      aboutStats: content?.aboutStats ?? DEFAULT_ABOUT_STATS,
+      aboutPillars: content?.aboutPillars ?? DEFAULT_ABOUT_PILLARS,
+      githubStats: content?.githubStats ?? DEFAULT_GITHUB_STATS,
       githubLanguages:
-        (c.githubLanguages as GithubLanguageItem[] | null) ?? DEFAULT_GITHUB_LANGUAGES,
-      contactLinks: (c.contactLinks as ContactLinkItem[] | null) ?? DEFAULT_CONTACT_LINKS,
-      settings: { ...DEFAULT_SETTINGS, ...((c.settings as SiteSettings | null) ?? {}) },
+        content?.githubLanguages ?? DEFAULT_GITHUB_LANGUAGES,
+      contactLinks: (content?.contactLinks ?? DEFAULT_CONTACT_LINKS).flatMap((link) => {
+        if (link.icon !== 'linkedin' && link.icon !== 'twitter') return [link];
+        const profile = URL.canParse(link.href) ? new URL(link.href) : null;
+        const path = profile?.pathname.replace(/\/$/, '');
+        if (!path) return [];
+        return [{ ...link, value: link.icon === 'twitter' ? `@${path.slice(1)}` : path }];
+      }),
+      settings: { ...DEFAULT_SETTINGS, ...(content?.settings ?? {}) },
       ready,
       reload,
     };

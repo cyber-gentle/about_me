@@ -21,6 +21,7 @@ export type ProjectItem = {
   stars: number;
   image: string;
   url: string;
+  github_url?: string;
   sort_order: number;
 };
 

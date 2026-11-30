@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { useContent } from '@/components/providers/content-provider';
 
 const CATEGORIES = ['All', 'Languages', 'Backend', 'Data', 'Infra'] as const;
@@ -32,7 +32,8 @@ function inferCategory(name: string): Category {
 export function TechStack() {
   const { techs } = useContent();
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const inView = useInView(ref, { margin: '-80px' });
+  const reducedMotion = useReducedMotion();
   const [hovered, setHovered] = useState<number | null>(null);
   const [activeCategory, setActiveCategory] = useState<Category>('All');
 
@@ -84,10 +85,10 @@ export function TechStack() {
             {/* Center glass readout */}
             <div className="pointer-events-none relative z-10 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-3 text-center backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.18)]">
               <div className="font-display text-xl font-bold tracking-tight text-white">
-                {activeTech ? activeTech.name : 'My Stack'}
+                {activeTech ? activeTech.name : 'Tech Stack'}
               </div>
               <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-[#7FE7FF] tabular-nums">
-                {activeTech ? activeTech.short : `${techs.length} TECHNOLOGIES`}
+                {activeTech ? inferCategory(activeTech.name) : `${techs.length} TECHNOLOGIES`}
               </div>
             </div>
 
@@ -95,7 +96,7 @@ export function TechStack() {
             <motion.div
               className="absolute inset-0 flex items-center justify-center"
               style={{ transformStyle: 'preserve-3d' }}
-              animate={inView ? { rotateY: 360 } : {}}
+              animate={inView && !reducedMotion ? { rotateY: 360 } : { rotateY: 0 }}
               transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
             >
               {/* Wireframe rings */}
@@ -134,7 +135,7 @@ export function TechStack() {
                       onMouseEnter={() => setHovered(i)}
                       onMouseLeave={() => setHovered(null)}
                       data-cursor="hover"
-                      className={`flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl border font-mono text-xs font-medium backdrop-blur-xl transition-all duration-150 ${
+                      className={`flex h-11 px-2 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl border font-mono text-xs font-medium backdrop-blur-xl transition-all duration-150 ${
                         isHovered
                           ? 'border-[#7FE7FF]/70 bg-white/15 text-white shadow-[0_0_24px_rgba(127,231,255,0.4)]'
                           : matchesCategory
@@ -142,7 +143,7 @@ export function TechStack() {
                             : 'border-white/5 bg-white/[0.02] text-white/30 opacity-35'
                       }`}
                     >
-                      {tech.short}
+                      {tech.name}
                     </div>
                   </div>
                 );
@@ -159,9 +160,7 @@ export function TechStack() {
               Every tool has a purpose
             </h2>
             <p className="mt-4 text-[15px] leading-[24px] text-white/60">
-              I choose technologies based on the problem, not the hype. Here is
-              the full set of tools I reach for regularly — each one
-              battle-tested in production environments.
+              These are the tools I use in coursework, peer projects and personal experiments.
             </p>
 
             {/* Category filter chips */}

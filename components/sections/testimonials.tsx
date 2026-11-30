@@ -105,21 +105,7 @@ export function Testimonials() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          {testimonials.length === 0 ? (
-            <div className="relative flex min-h-[220px] flex-col items-center justify-center overflow-hidden rounded-3xl glass-card p-8 text-center sm:p-12">
-              <Quote
-                size={42}
-                className="mb-4 text-white/10"
-                fill="currentColor"
-              />
-              <p className="font-display text-lg font-semibold text-white">
-                No testimonials published yet
-              </p>
-              <p className="mt-2 max-w-md text-sm text-white/50">
-                Be the first colleague to share a note below.
-              </p>
-            </div>
-          ) : (
+          {testimonials.length > 0 && (
             <>
               <div className="relative min-h-[320px] overflow-hidden rounded-3xl glass-card p-8 sm:p-12">
                 <Quote
@@ -128,7 +114,7 @@ export function Testimonials() {
                   fill="currentColor"
                 />
 
-                <AnimatePresence mode="wait">
+                <AnimatePresence initial={false} mode="wait">
                   <motion.div
                     key={safeIndex}
                     initial={{ opacity: 0, x: 40 }}

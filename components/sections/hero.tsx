@@ -3,7 +3,7 @@
 import { ArrowRight, Mail, Sparkles, Terminal } from 'lucide-react';
 import { TerminalShell } from '@/components/sections/terminal-shell';
 
-export function Hero() {
+export function Hero({ hasProjects }: { hasProjects: boolean }) {
   const scrollTo = (href: string) => {
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -20,7 +20,7 @@ export function Hero() {
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]">
               <Sparkles size={13} className="text-[#7FE7FF]" />
               <span className="font-mono text-xs font-medium text-white/80">
-                Backend Developer &amp; Software Engineer
+                Backend Developer
               </span>
             </div>
 
@@ -31,20 +31,18 @@ export function Hero() {
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-[18px] sm:leading-[28px]">
-              I design and ship production APIs, data pipelines, and cloud-native
-              services in Go and TypeScript—focused on low latency, clear
-              architecture, and measurable reliability.
+              I build backend systems and web apps in Go and JavaScript, learning through project-based training.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => scrollTo('#projects')}
+              <a
+                href={hasProjects ? '#projects' : 'https://github.com/cyber-gentle'}
                 data-cursor="hover"
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#4F8BFF] to-[#8A5CFF] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(79,139,255,0.4)] transition-all duration-150 hover:shadow-[0_12px_36px_rgba(79,139,255,0.6)]"
               >
-                View projects
+                {hasProjects ? 'View projects' : 'View GitHub'}
                 <ArrowRight size={16} />
-              </button>
+              </a>
               <button
                 onClick={() => scrollTo('#contact')}
                 data-cursor="hover"
