@@ -62,15 +62,12 @@ function ProjectSlide({
               <span className="text-white/50">
                 {String(total).padStart(2, '0')}
               </span>
-              <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-white/80 backdrop-blur-md">
-                <Star size={12} className="fill-[#7FE7FF] text-[#7FE7FF]" />
-                {project.stars > 0 && (
-                  <span className="ml-auto ...">
-                    <Star size={12} className="fill-[#7FE7FF] text-[#7FE7FF]" />
-                    {project.stars}
-                  </span>
-                )}
-              </span>
+              {project.stars > 0 && (
+                <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-white/80 backdrop-blur-md">
+                  <Star size={12} className="fill-[#7FE7FF] text-[#7FE7FF]" />
+                  {project.stars}
+                </span>
+              )}
             </div>
 
             <h3 className="font-display text-2xl font-bold tracking-tight text-white sm:text-[32px] sm:leading-[38px]">
