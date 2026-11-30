@@ -43,7 +43,7 @@ export function Experience() {
         <SectionHeading
           eyebrow="Career Path"
           title="Experience &amp; Journey"
-          description="The roles, projects, and milestones that shaped my path as a backend engineer."
+          description="The roles, projects, and milestones that shaped my path as a backend developer."
         />
 
         <div ref={containerRef} className="relative mt-20 pl-8 sm:pl-0">

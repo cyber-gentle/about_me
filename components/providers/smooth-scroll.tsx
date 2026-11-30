@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 export interface LenisHandle {
   scrollTo: (target: number, options?: { duration?: number }) => void;
@@ -13,9 +13,9 @@ export interface LenisHandle {
 export const lenisRef: { current: LenisHandle | null } = { current: null };
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRefLocal = useRef<LenisHandle | null>(null);
-
   useEffect(() => {
+    // Keep native scrolling on touch devices and for reduced-motion users.
+    if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
     let cancelled = false;
     let rafId = 0;
     let lenisInstance: LenisHandle | null = null;
@@ -23,7 +23,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     import('@studio-freight/lenis').then(({ default: LenisCtor }) => {
       if (cancelled) return;
       const lenis = new LenisCtor({
-        duration: 1.2,
+        duration: 0.55,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         wheelMultiplier: 1,
@@ -31,7 +31,6 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       });
       lenisInstance = lenis;
       lenisRef.current = lenis;
-      lenisRefLocal.current = lenis;
 
       function raf(time: number) {
         lenis.raf(time);
@@ -45,7 +44,6 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       cancelAnimationFrame(rafId);
       lenisInstance?.destroy();
       lenisRef.current = null;
-      lenisRefLocal.current = null;
     };
   }, []);
 

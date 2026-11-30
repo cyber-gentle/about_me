@@ -1,5 +1,3 @@
-import * as motion from 'framer-motion/client';
-
 export function AuroraBackground() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
@@ -12,45 +10,27 @@ export function AuroraBackground() {
         }}
       />
 
-      {/* Animated aurora blobs */}
-      <motion.div
+      {/* Static glows keep the glass backdrop without continuous animation. */}
+      <div
         className="absolute -left-40 top-[-10%] h-[40rem] w-[40rem] rounded-full blur-[120px]"
         style={{
           background:
             'radial-gradient(circle, rgba(79,139,255,0.18) 0%, transparent 70%)',
         }}
-        animate={{
-          x: [0, 80, -40, 0],
-          y: [0, 60, 30, 0],
-          scale: [1, 1.15, 0.95, 1],
-        }}
-        transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
       />
-      <motion.div
+      <div
         className="absolute right-[-10%] top-[20%] h-[36rem] w-[36rem] rounded-full blur-[120px]"
         style={{
           background:
             'radial-gradient(circle, rgba(138,92,255,0.16) 0%, transparent 70%)',
         }}
-        animate={{
-          x: [0, -60, 40, 0],
-          y: [0, 40, -50, 0],
-          scale: [1, 0.9, 1.1, 1],
-        }}
-        transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
       />
-      <motion.div
+      <div
         className="absolute bottom-[-10%] left-[30%] h-[32rem] w-[32rem] rounded-full blur-[120px]"
         style={{
           background:
             'radial-gradient(circle, rgba(127,231,255,0.12) 0%, transparent 70%)',
         }}
-        animate={{
-          x: [0, 50, -30, 0],
-          y: [0, -40, 20, 0],
-          scale: [1, 1.1, 0.95, 1],
-        }}
-        transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
       />
 
       {/* Subtle grid overlay */}

@@ -81,17 +81,17 @@ function ProjectSlide({
             </p>
           </div>
 
-          <div className="mt-6">
-            <a
-              href={project.url || '#projects'}
-              target={project.url ? '_blank' : undefined}
-              rel={project.url ? 'noopener noreferrer' : undefined}
-              data-cursor="hover"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#4F8BFF] to-[#8A5CFF] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_6px_24px_rgba(79,139,255,0.4)] transition-all duration-150 ease-out hover:shadow-[0_8px_30px_rgba(79,139,255,0.6)]"
-            >
-              View Project
-              <ExternalLink size={13} />
-            </a>
+          <div className="mt-6 flex flex-wrap gap-4">
+            {project.github_url && (
+              <a href={project.github_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[#7FE7FF] hover:underline">
+                GitHub <ExternalLink size={13} />
+              </a>
+            )}
+            {project.url && (
+              <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-[#7FE7FF] hover:underline">
+                Live demo <ExternalLink size={13} />
+              </a>
+            )}
           </div>
         </div>
 
@@ -132,11 +132,8 @@ export function Projects() {
   // partially shown (mid enter/exit), glide to the nearest card's focus
   // center. Cards already fully in their hold zone are left alone.
   useEffect(() => {
-    if (total <= 1) return;
-    const band = step * 0.3; // must match the enter/exit band in ProjectSlide
-    let raf = 0;
-    let last = -1;
-    let lastMove = 0;
+    if (total <= 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let timer: ReturnType<typeof setTimeout>;
 
     const glide = (targetProgress: number) => {
       const el = containerRef.current;
@@ -146,34 +143,25 @@ export function Projects() {
       const top = rect.top + window.scrollY;
       const target = top + targetProgress * (el.offsetHeight - window.innerHeight);
       const lenis = lenisRef.current;
-      if (lenis) lenis.scrollTo(target, { duration: 0.7 });
+      if (lenis) lenis.scrollTo(target, { duration: 0.4 });
       else window.scrollTo({ top: target, behavior: 'smooth' });
     };
 
-    const tick = (t: number) => {
-      raf = requestAnimationFrame(tick);
-      const v = scrollYProgress.get();
-      if (v <= 0 || v >= 1) {
-        last = v;
-        lastMove = t;
-        return;
-      }
-      if (v !== last) {
-        // still moving (user input or snap glide in flight)
-        last = v;
-        lastMove = t;
-        return;
-      }
-      if (t - lastMove < 150) return; // pause not detected yet
-      const idx = Math.min(Math.max(Math.round(v / step), 0), total - 1);
-      const center = idx * step;
-      if (Math.abs(v - center) > step * 0.22) {
-        glide(center);
-        lastMove = t;
-      }
+    // Schedule only when progress changes, rather than polling every frame
+    // for the entire visit (including while the showcase is off-screen).
+    const unsubscribe = scrollYProgress.on('change', (v) => {
+      clearTimeout(timer);
+      if (v <= 0 || v >= 1) return;
+      timer = setTimeout(() => {
+        const idx = Math.min(Math.max(Math.round(v / step), 0), total - 1);
+        const center = idx * step;
+        if (Math.abs(v - center) > step * 0.22) glide(center);
+      }, 150);
+    });
+    return () => {
+      clearTimeout(timer);
+      unsubscribe();
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
   }, [total, step, scrollYProgress]);
 
   return (
@@ -192,7 +180,7 @@ export function Projects() {
                 Selected Work
               </p>
               <h2 className="mt-2 font-display text-[28px] font-semibold leading-[34px] tracking-[-0.25px] text-white sm:text-[36px] sm:leading-[42px] sm:tracking-[-0.5px]">
-                Shipped systems &amp; projects
+                Selected projects
               </h2>
             </div>
             {total > 1 && (
@@ -212,28 +200,17 @@ export function Projects() {
               }}
               aria-hidden="true"
             />
-            {total === 0 ? (
-              <div className="flex h-[260px] w-full flex-col items-center justify-center rounded-2xl border border-white/15 bg-white/[0.05] p-8 text-center backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.18)]">
-                <p className="font-display text-lg font-semibold text-white">
-                  No projects published yet
-                </p>
-                <p className="mt-2 max-w-md text-sm text-white/55">
-                  New systems and case studies are on the way.
-                </p>
-              </div>
-            ) : (
-              <div className="relative h-[520px] w-full overflow-hidden sm:h-[420px]">
-                {projects.map((p, i) => (
-                  <ProjectSlide
-                    key={p.id}
-                    project={p}
-                    index={i}
-                    total={total}
-                    progress={scrollYProgress}
-                  />
-                ))}
-              </div>
-            )}
+            <div className="relative h-[520px] w-full overflow-hidden sm:h-[420px]">
+              {projects.map((p, i) => (
+                <ProjectSlide
+                  key={p.id}
+                  project={p}
+                  index={i}
+                  total={total}
+                  progress={scrollYProgress}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>

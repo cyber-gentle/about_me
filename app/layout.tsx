@@ -1,7 +1,6 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
-import { ContentProvider } from '@/components/providers/content-provider';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -21,11 +20,11 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://about-abraham.vercel.app'
   ),
-  title: 'Abraham David — Backend Developer & Software Engineer',
+  title: 'Abraham David — Backend Developer',
   description:
-    'Backend Developer specializing in Go, APIs, Web Development, Performance Optimization, and Modern Cloud Applications. Building fast, scalable, and beautiful software experiences.',
+    'Abraham David builds backend systems and web apps in Go and JavaScript through project-based training.',
   keywords: [
     'Backend Developer',
     'Go',
@@ -35,18 +34,19 @@ export const metadata: Metadata = {
     'Software Engineer',
     'Portfolio',
   ],
-  authors: [{ name: ' Abraham David' }],
+  authors: [{ name: 'Abraham David' }],
   openGraph: {
-    title: 'Abraham David — Backend Developer & Software Engineer',
+    title: 'Abraham David — Backend Developer',
     description:
-      'Building fast, scalable, and beautiful software experiences with Go, APIs, and modern cloud applications.',
+      'Projects, skills and peer-to-peer learning in Go and JavaScript.',
+    images: [{ url: '/profile.jpg', alt: 'Abraham David' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Abraham David — Backend Developer',
     description:
-      'Building fast, scalable, and beautiful software experiences.',
+      'Projects, skills and peer-to-peer learning in Go and JavaScript.',
   },
 };
 
@@ -66,7 +66,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrains.variable} font-sans antialiased`}
       >
-        <ContentProvider>{children}</ContentProvider>
+        {children}
       </body>
     </html>
   );

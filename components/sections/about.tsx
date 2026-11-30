@@ -32,7 +32,7 @@ export function About() {
             About
           </p>
           <h2 className="mt-2 font-display text-[28px] font-semibold leading-[34px] tracking-[-0.25px] text-white sm:text-[36px] sm:leading-[42px] sm:tracking-[-0.5px]">
-            The engineer behind the code
+            The developer behind the code
           </h2>
           <p className="mt-3 text-[15px] leading-[24px] text-white/60">
             A blend of systems thinking, performance discipline, and a focus on
@@ -59,6 +59,7 @@ export function About() {
                   {!imgError && (
                     <Image
                       src="/profile.jpg"
+                      unoptimized={false}
                       alt="Abraham David"
                       fill
                       sizes="(min-width: 1024px) 38vw, 100vw"
@@ -78,7 +79,7 @@ export function About() {
                       Abraham David
                     </h3>
                     <p className="font-mono text-xs text-white/60">
-                      Backend Engineer · Remote
+                      Backend Developer · Remote
                     </p>
                   </div>
                   <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-[#7FE7FF] backdrop-blur-md">

@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react';
 import { LiveClock } from '@/components/live-clock';
 import { cn } from '@/lib/utils';
 
-const links = [
+const allLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Stack', href: '#techstack' },
@@ -14,7 +14,10 @@ const links = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Navbar() {
+const linksWithoutProjects = allLinks.filter((link) => link.href !== '#projects');
+
+export function Navbar({ hasProjects }: { hasProjects: boolean }) {
+  const links = hasProjects ? allLinks : linksWithoutProjects;
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -63,7 +66,7 @@ export function Navbar() {
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
     };
-  }, []);
+  }, [links]);
 
   const go = (href: string) => {
     setOpen(false);

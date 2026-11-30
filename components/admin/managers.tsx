@@ -84,6 +84,7 @@ const PROJECT_FIELDS: FieldDef[] = [
   },
   { key: 'stars', label: 'GitHub stars', type: 'number', half: true, default: '0' },
   { key: 'url', label: 'Live demo URL', half: true, placeholder: 'https://...' },
+  { key: 'github_url', label: 'GitHub repository', placeholder: 'https://github.com/...' },
   { key: 'image', label: 'Image URL', placeholder: 'https://...' },
 ];
 

@@ -16,7 +16,7 @@ export function CustomCursor() {
   const y = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    if (window.matchMedia('(pointer: coarse)').matches) return;
+    if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
 
     const move = (e: MouseEvent) => {
       cursorX.set(e.clientX);
@@ -36,14 +36,14 @@ export function CustomCursor() {
     };
 
     window.addEventListener('mousemove', move);
-    window.addEventListener('mousemove', checkHover);
+    window.addEventListener('mouseover', checkHover);
     document.addEventListener('mouseleave', out);
     window.addEventListener('mousedown', down);
     window.addEventListener('mouseup', up);
 
     return () => {
       window.removeEventListener('mousemove', move);
-      window.removeEventListener('mousemove', checkHover);
+      window.removeEventListener('mouseover', checkHover);
       document.removeEventListener('mouseleave', out);
       window.removeEventListener('mousedown', down);
       window.removeEventListener('mouseup', up);

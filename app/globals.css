@@ -55,6 +55,11 @@
   html {
     scroll-behavior: smooth;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
   body {
     background-color: #050505;
     color: hsl(var(--foreground));
@@ -67,6 +72,12 @@
     background: rgba(176, 200, 236, 0.25);
     color: #E2E5EF;
   }
+}
+
+/* Lenis adds this class at runtime; keep it outside Tailwind's layers so
+   unused-class pruning cannot remove it. Avoid easing each Lenis frame twice. */
+html.lenis-smooth {
+  scroll-behavior: auto;
 }
 
 @layer components {
