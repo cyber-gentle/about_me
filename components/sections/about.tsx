@@ -42,7 +42,7 @@ export function About() {
 
         <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           {/* Left: Frosted glass photo card + stats ledger */}
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             <div className="relative">
               <div
                 className="pointer-events-none absolute -inset-2 rounded-3xl opacity-45 blur-xl"
@@ -59,7 +59,6 @@ export function About() {
                   {!imgError && (
                     <Image
                       src="/profile.jpg"
-                      unoptimized={false}
                       alt="Abraham David"
                       fill
                       sizes="(min-width: 1024px) 38vw, 100vw"
@@ -111,7 +110,7 @@ export function About() {
           </div>
 
           {/* Right: Frosted glass engineering pillars */}
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2">
             {pillars.map((pillar) => {
               const Icon = pillar.icon;
               return (

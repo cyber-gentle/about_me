@@ -54,7 +54,7 @@ function ProjectSlide({
     >
       <div className="grid h-full gap-8 md:grid-cols-[0.85fr_1.15fr] md:items-center">
         {/* Left: Project details */}
-        <div className="flex flex-col justify-between">
+        <div className="flex min-w-0 flex-col justify-between">
           <div>
             <div className="mb-3 flex items-center gap-2 font-mono text-xs text-[#7FE7FF] tabular-nums">
               <span>Project {String(index + 1).padStart(2, '0')}</span>

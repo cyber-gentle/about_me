@@ -94,7 +94,7 @@ export function GitHub() {
           </StaggerContainer>
 
           {/* Contribution heatmap */}
-          <Reveal className="lg:col-span-2">
+          <Reveal className="min-w-0 lg:col-span-2">
             <div className="h-full rounded-2xl glass-card p-6">
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="font-display text-base font-semibold text-white">
@@ -136,7 +136,7 @@ export function GitHub() {
           </Reveal>
 
           {/* Language breakdown */}
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="min-w-0">
             <div className="h-full rounded-2xl glass-card p-6">
               <h3 className="mb-4 font-display text-base font-semibold text-white">
                 Languages

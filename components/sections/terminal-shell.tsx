@@ -14,9 +14,16 @@ const pythonLines = [
   '    def __init__(self):',
   "        self.name = 'Abraham David'",
   "        self.role = 'Backend Developer'",
-  "        self.primary_stack = ['Go', 'Python', 'TypeScript', 'PostgreSQL', 'Redis']",
-  "        self.focus = 'Distributed APIs & cloud systems'",
-  "        self.availability = 'Open for remote roles & consulting'",
+  '        self.primary_stack = [',
+  "            'Go', 'Python', 'TypeScript',",
+  "            'PostgreSQL', 'Redis',",
+  '        ]',
+  '        self.focus = (',
+  "            'Distributed APIs & cloud systems'",
+  '        )',
+  '        self.availability = (',
+  "            'Open for remote roles & consulting'",
+  '        )',
   "        self.location = 'Remote / Worldwide'",
 ];
 
@@ -298,7 +305,7 @@ export function TerminalShell() {
       <div
         ref={scrollRef}
         onClick={() => introDone && inputRef.current?.focus()}
-        className="h-[320px] cursor-text space-y-1.5 overflow-y-auto px-4 py-4 font-mono text-xs font-medium leading-[22px] sm:h-[360px] sm:text-[13px] sm:leading-[24px]"
+        className="h-[288px] cursor-text space-y-0 overflow-auto px-3 py-2.5 font-mono text-[11px] font-medium leading-[16px] sm:h-[360px] sm:px-4 sm:py-4 sm:text-[13px] sm:leading-[20px]"
       >
         {/* Intro: the python file, typed once */}
         {rendered.map(({ text, visible }, idx) =>
@@ -342,7 +349,7 @@ export function TerminalShell() {
             <span className="text-[#7FE7FF]">
               guest@abdavid<span className="text-white/60">:~$</span>
             </span>
-            <span className="relative ml-2 flex-1 text-white">
+            <span className="relative ml-2 min-w-0 flex-1 text-white">
               {input}
               <span className="ml-0.5 inline-block h-3.5 w-2 translate-y-0.5 animate-pulse bg-[#7FE7FF]" />
               <input
@@ -355,7 +362,7 @@ export function TerminalShell() {
                 autoComplete="off"
                 autoCapitalize="off"
                 aria-label="Terminal command input"
-                className="absolute inset-0 h-full w-full cursor-text bg-transparent p-0 font-mono text-xs font-medium text-transparent caret-transparent outline-none sm:text-[13px]"
+                className="absolute inset-0 h-full w-full cursor-text bg-transparent p-0 font-mono text-[11px] font-medium text-transparent caret-transparent outline-none sm:text-[13px]"
               />
             </span>
           </div>
@@ -363,14 +370,14 @@ export function TerminalShell() {
       </div>
 
       {/* Command chips — tap targets for mobile, hints for desktop */}
-      <div className="flex flex-wrap gap-1.5 border-t border-white/10 bg-white/[0.02] px-4 py-3">
+      <div className="flex flex-wrap gap-1.5 border-t border-white/10 bg-white/[0.02] px-3 py-2.5 sm:px-4 sm:py-3">
         {COMMANDS.filter((c) => c !== 'echo' && c !== 'date').map((c) => (
           <button
             key={c}
             onClick={() => runChip(c)}
             disabled={busy || !introDone}
             data-cursor="hover"
-            className="rounded-lg border border-white/15 bg-white/[0.06] px-3 py-1.5 font-mono text-[11px] font-medium text-white/80 transition-all duration-150 hover:border-[#7FE7FF]/50 hover:text-[#7FE7FF] disabled:opacity-40 sm:text-xs"
+            className="rounded-lg border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] font-medium text-white/80 transition-all duration-150 hover:border-[#7FE7FF]/50 hover:text-[#7FE7FF] disabled:opacity-40 sm:px-3 sm:py-1.5 sm:text-xs"
           >
             {c}
           </button>

@@ -68,20 +68,19 @@ export function TechStack() {
     const n = techs.length;
     if (n === 0) return [];
     if (n === 1) return [{ x: 0, y: 0, z: 0 }];
-    const radius = 175;
     const pts: { x: number; y: number; z: number }[] = [];
     const golden = Math.PI * (3 - Math.sqrt(5));
-    // Round to 2 decimals: keeps SSR and client style strings byte-identical
-    // (avoids hydration mismatches from float serialization differences).
-    const round = (v: number) => Math.round(v * 100) / 100;
+    // Unit-sphere coordinates scaled in CSS via --sphere-r so mobile and
+    // desktop radii stay responsive without SSR/client hydration mismatches.
+    const round = (v: number) => Math.round(v * 10000) / 10000;
     for (let i = 0; i < n; i++) {
       const y = 1 - (i / (n - 1)) * 2;
       const r = Math.sqrt(1 - y * y);
       const theta = golden * i;
       pts.push({
-        x: round(Math.cos(theta) * r * radius),
-        y: round(y * radius),
-        z: round(Math.sin(theta) * r * radius),
+        x: round(Math.cos(theta) * r),
+        y: round(y),
+        z: round(Math.sin(theta) * r),
       });
     }
     return pts;
@@ -90,13 +89,13 @@ export function TechStack() {
   const activeTech = hovered !== null ? techs[hovered] : null;
 
   return (
-    <section id="techstack" className="relative py-20 sm:py-28">
+    <section id="techstack" className="relative overflow-x-clip py-20 sm:py-28">
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           {/* Left: Frosted glass 3D sphere */}
           <div
             ref={ref}
-            className="relative mx-auto flex h-[380px] w-full max-w-md items-center justify-center sm:h-[420px]"
+            className="relative mx-auto flex h-[300px] w-full min-w-0 max-w-md items-center justify-center [--sphere-r:108px] min-[420px]:h-[340px] min-[420px]:[--sphere-r:128px] sm:h-[420px] sm:[--sphere-r:175px]"
             style={{ perspective: 1000 }}
           >
             {/* Ambient multi-stop glow */}
@@ -110,12 +109,12 @@ export function TechStack() {
             />
 
             {/* Center glass readout */}
-            <div className="pointer-events-none relative z-10 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-3 text-center backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.18)]">
-              <div className="flex items-center justify-center gap-2.5 font-display text-xl font-bold tracking-tight text-white">
-                {activeTech && <TechIcon tech={activeTech} className="h-5 w-5" />}
+            <div className="pointer-events-none relative z-10 rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-center backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.18)] sm:px-5 sm:py-3">
+              <div className="flex items-center justify-center gap-2 font-display text-lg font-bold tracking-tight text-white sm:gap-2.5 sm:text-xl">
+                {activeTech && <TechIcon tech={activeTech} className="h-4 w-4 sm:h-5 sm:w-5" />}
                 {activeTech ? activeTech.name : 'Tech Stack'}
               </div>
-              <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-[#7FE7FF] tabular-nums">
+              <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#7FE7FF] tabular-nums sm:text-[11px]">
                 {activeTech ? inferCategory(activeTech.name) : `${techs.length} TECHNOLOGIES`}
               </div>
             </div>
@@ -129,15 +128,15 @@ export function TechStack() {
             >
               {/* Wireframe rings (click-through so back badges stay hoverable) */}
               <div
-                className="pointer-events-none absolute h-[350px] w-[350px] rounded-full border border-white/15"
+                className="pointer-events-none absolute h-[calc(var(--sphere-r)*2)] w-[calc(var(--sphere-r)*2)] rounded-full border border-white/15"
                 style={{ transform: 'translateZ(0)' }}
               />
               <div
-                className="pointer-events-none absolute h-[350px] w-[350px] rounded-full border border-white/10"
+                className="pointer-events-none absolute h-[calc(var(--sphere-r)*2)] w-[calc(var(--sphere-r)*2)] rounded-full border border-white/10"
                 style={{ transform: 'rotateX(70deg)' }}
               />
               <div
-                className="pointer-events-none absolute h-[350px] w-[350px] rounded-full border border-white/10"
+                className="pointer-events-none absolute h-[calc(var(--sphere-r)*2)] w-[calc(var(--sphere-r)*2)] rounded-full border border-white/10"
                 style={{ transform: 'rotateY(70deg)' }}
               />
 
@@ -158,12 +157,12 @@ export function TechStack() {
                     data-cursor="hover"
                     className="pointer-events-auto absolute left-1/2 top-1/2"
                     style={{
-                      transform: `translate3d(${p.x}px, ${p.y}px, ${p.z}px)`,
+                      transform: `translate3d(calc(var(--sphere-r) * ${p.x}), calc(var(--sphere-r) * ${p.y}), calc(var(--sphere-r) * ${p.z}))`,
                       transformStyle: 'preserve-3d',
                     }}
                   >
                     <div
-                      className={`flex h-11 px-2.5 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center gap-1.5 rounded-xl border font-mono text-xs font-medium backdrop-blur-xl transition-all duration-150 ${
+                      className={`flex h-9 px-2 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border font-mono text-[11px] font-medium backdrop-blur-xl transition-all duration-150 sm:h-11 sm:px-2.5 sm:text-xs ${
                         isHovered
                           ? 'border-[#7FE7FF]/70 bg-white/15 text-white shadow-[0_0_24px_rgba(127,231,255,0.4)]'
                           : matchesCategory
@@ -171,7 +170,7 @@ export function TechStack() {
                             : 'border-white/5 bg-white/[0.02] text-white/30 opacity-35'
                       }`}
                     >
-                      <TechIcon tech={tech} className="h-4 w-4" />
+                      <TechIcon tech={tech} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                       {tech.name}
                     </div>
                   </div>
@@ -181,7 +180,7 @@ export function TechStack() {
           </div>
 
           {/* Right: Eyebrow, Copy, Frosted Filter Chips & Pills */}
-          <div>
+          <div className="min-w-0">
             <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#7FE7FF]">
               Tech Stack
             </p>
