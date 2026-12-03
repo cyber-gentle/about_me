@@ -8,11 +8,13 @@ import type {
   GithubLanguageItem,
   GithubRepoItem,
   GithubStatItem,
+  ProcessStepItem,
   ProjectItem,
-  SkillRow,
   SiteSettings,
+  SkillRow,
   TechItem,
   TestimonialItem,
+  WritingPostItem,
 } from '@/lib/content-types';
 
 async function fetchTable<T>(
@@ -38,21 +40,37 @@ async function fetchTable<T>(
   }
 }
 
-async function fetchSettings(): Promise<SiteSettings | null> {
-  if (!supabaseConfigured) return null;
+type SettingsBundle = {
+  contact: SiteSettings | null;
+  writing: WritingPostItem[] | null;
+  process: ProcessStepItem[] | null;
+};
+
+async function fetchSettings(): Promise<SettingsBundle> {
+  if (!supabaseConfigured) {
+    return { contact: null, writing: null, process: null };
+  }
   try {
     const { data, error } = await supabase.from('site_settings').select('*');
-    if (error || !data) return null;
+    if (error || !data) {
+      return { contact: null, writing: null, process: null };
+    }
     const map = Object.fromEntries(
       (data as { key: string; value: Record<string, unknown> }[]).map((row) => [
         row.key,
         row.value,
       ])
     );
-    const contact = map['contact'] as SiteSettings | undefined;
-    return contact ?? null;
+    const contact = (map['contact'] as SiteSettings | undefined) ?? null;
+    const writingRaw = map['writing'] as { posts?: WritingPostItem[] } | undefined;
+    const processRaw = map['process'] as { steps?: ProcessStepItem[] } | undefined;
+    return {
+      contact,
+      writing: Array.isArray(writingRaw?.posts) ? writingRaw.posts : null,
+      process: Array.isArray(processRaw?.steps) ? processRaw.steps : null,
+    };
   } catch {
-    return null;
+    return { contact: null, writing: null, process: null };
   }
 }
 
@@ -69,6 +87,8 @@ export type SiteContent = {
   githubLanguages: GithubLanguageItem[] | null;
   contactLinks: ContactLinkItem[] | null;
   settings: SiteSettings | null;
+  writingPosts: WritingPostItem[] | null;
+  processSteps: ProcessStepItem[] | null;
 };
 
 export async function loadSiteContent(): Promise<SiteContent> {
@@ -88,7 +108,7 @@ export async function loadSiteContent(): Promise<SiteContent> {
     githubStats,
     githubLanguages,
     contactLinks,
-    settings,
+    settingsBundle,
   ] = await Promise.all([
     fetchTable<TechItem>('tech_stack'),
     fetchTable<SkillRow>('skills'),
@@ -116,6 +136,8 @@ export async function loadSiteContent(): Promise<SiteContent> {
     githubStats,
     githubLanguages,
     contactLinks,
-    settings,
+    settings: settingsBundle.contact,
+    writingPosts: settingsBundle.writing,
+    processSteps: settingsBundle.process,
   };
 }

@@ -15,11 +15,13 @@ import type {
   GithubLanguageItem,
   GithubRepoItem,
   GithubStatItem,
+  ProcessStepItem,
   ProjectItem,
   SiteSettings,
   SkillRow,
   TechItem,
   TestimonialItem,
+  WritingPostItem,
 } from '@/lib/content-types';
 
 type ContentContextValue = {
@@ -35,6 +37,8 @@ type ContentContextValue = {
   githubLanguages: GithubLanguageItem[];
   contactLinks: ContactLinkItem[];
   settings: SiteSettings;
+  writingPosts: WritingPostItem[];
+  processSteps: ProcessStepItem[];
   ready: boolean;
   reload: () => Promise<void>;
 };
@@ -80,6 +84,8 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
         return [{ ...link, value: link.icon === 'twitter' ? `@${path.slice(1)}` : path }];
       }),
       settings: content?.settings ?? {},
+      writingPosts: content?.writingPosts ?? [],
+      processSteps: content?.processSteps ?? [],
       ready,
       reload,
     };

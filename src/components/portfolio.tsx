@@ -1,88 +1,39 @@
-import { type CSSProperties, type FormEvent, useMemo, useState } from 'react';
+import {
+  type CSSProperties,
+  type FormEvent,
+  type MouseEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { Icon, type IconName } from '@/components/Icon';
+import { ArticleDrawer } from '@/components/ArticleDrawer';
+import { CaseVisualCompare } from '@/components/CaseVisualCompare';
+import { CommandPalette } from '@/components/CommandPalette';
+import { HeroPlayground } from '@/components/HeroPlayground';
+import {
+  Cursor,
+  Experience,
+  FloatingUI,
+  LoadScreen,
+  OpenSource,
+  Process,
+  SiteFooter,
+  StatsStrip,
+  Writing,
+} from '@/components/Extras';
+import { caseStudies } from '@/caseStudies';
 import { useContent } from '@/components/providers/content-provider';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 import { resolveTechIcon } from '@/lib/tech-icons';
-import type { TechItem } from '@/lib/content-types';
-
-type IconName =
-  | 'arrow'
-  | 'external'
-  | 'github'
-  | 'linkedin'
-  | 'mail'
-  | 'menu'
-  | 'spark'
-  | 'twitter'
-  | 'x';
-
-function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
-  const paths: Record<IconName, React.ReactNode> = {
-    arrow: (
-      <>
-        <path d="M5 12h14" />
-        <path d="m13 6 6 6-6 6" />
-      </>
-    ),
-    external: (
-      <>
-        <path d="M15 3h6v6" />
-        <path d="m10 14 11-11" />
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-      </>
-    ),
-    github: (
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4" />
-    ),
-    linkedin: (
-      <>
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z" />
-        <path d="M2 9h4v12H2z" />
-        <path d="M4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
-      </>
-    ),
-    mail: (
-      <>
-        <rect width="20" height="16" x="2" y="4" rx="2" />
-        <path d="m22 7-10 6L2 7" />
-      </>
-    ),
-    menu: (
-      <>
-        <path d="M4 7h16" />
-        <path d="M4 12h16" />
-        <path d="M4 17h16" />
-      </>
-    ),
-    spark: (
-      <path d="m12 3-1.2 4.1a5.3 5.3 0 0 1-3.7 3.7L3 12l4.1 1.2a5.3 5.3 0 0 1 3.7 3.7L12 21l1.2-4.1a5.3 5.3 0 0 1 3.7-3.7L21 12l-4.1-1.2a5.3 5.3 0 0 1-3.7-3.7L12 3Z" />
-    ),
-    twitter: (
-      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-    ),
-    x: (
-      <>
-        <path d="m18 6-12 12" />
-        <path d="m6 6 12 12" />
-      </>
-    ),
-  };
-
-  return (
-    <svg
-      aria-hidden="true"
-      fill="none"
-      height={size}
-      viewBox="0 0 24 24"
-      width={size}
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.8"
-    >
-      {paths[name]}
-    </svg>
-  );
-}
+import { useReveal, useTheme } from '@/lib/use-portfolio-effects';
+import type {
+  ProjectItem,
+  TechItem,
+  WritingPostItem,
+} from '@/lib/content-types';
 
 function TechBadgeIcon({ tech }: { tech: TechItem }) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -132,6 +83,19 @@ function fillMarqueeRow(items: TechItem[]): TechItem[] {
     out.push(...items);
   }
   return out;
+}
+
+function formatDeskTime(now: Date): string {
+  try {
+    // No timeZone option → formats in the visitor's device timezone
+    return new Intl.DateTimeFormat('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZoneName: 'short',
+    }).format(now);
+  } catch {
+    return '';
+  }
 }
 
 const SOCIAL_ICON: Record<string, IconName> = {
@@ -206,19 +170,440 @@ function renderProjectVisual(image: string) {
   return null;
 }
 
-export function Portfolio() {
+function ProjectVisualBox({
+  project,
+  index,
+}: {
+  project: ProjectItem;
+  index: number;
+}) {
+  const num = String(index + 1).padStart(2, '0');
+  return (
+    renderProjectVisual(project.image) ??
+    (project.image ? (
+      <div className="project-photo-frame">
+        <img src={project.image} alt={project.title} />
+      </div>
+    ) : (
+      <div
+        className={`project-fallback-card ${index % 2 ? 'alt' : ''}`}
+        aria-hidden="true"
+      >
+        <span className="visual-kicker">PROJECT {num}</span>
+        <span className="project-fallback-title">{project.title}</span>
+        <span className="visual-kicker">
+          {project.tech.slice(0, 3).join(' · ') || 'CASE STUDY'}
+        </span>
+      </div>
+    ))
+  );
+}
+
+function isPlainLeftClick(e: MouseEvent<HTMLAnchorElement>) {
+  return !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0;
+}
+
+function scrollToSection(sectionId: string, instant = false) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const behavior: ScrollBehavior = instant || reduced ? 'auto' : 'smooth';
+  if (!sectionId || sectionId === 'top') {
+    window.scrollTo({ top: 0, behavior });
+    return;
+  }
+  document.getElementById(sectionId)?.scrollIntoView({ behavior });
+}
+
+function ProjectCard({
+  project,
+  index,
+  variant,
+  onOpenCase,
+}: {
+  project: ProjectItem;
+  index: number;
+  variant: 'stacked' | 'grid';
+  onOpenCase: (slug: string) => void;
+}) {
+  const num = String(index + 1).padStart(2, '0');
+  const isStacked = variant === 'stacked';
+  const study = caseStudies[project.title];
+  const hasInternalCase = Boolean(!project.url && study);
+  const caseHref = hasInternalCase && study ? `/work/${study.slug}` : project.url;
+  const isExternal = Boolean(caseHref && caseHref.startsWith('http'));
+
+  return (
+    <article
+      className={isStacked ? 'project' : 'extra-project-card'}
+      style={isStacked ? ({ '--stack': index } as CSSProperties) : undefined}
+    >
+      <div
+        className={`${
+          isStacked ? 'project-visual' : 'extra-project-visual'
+        } tone-${index % 3}`}
+      >
+        <ProjectVisualBox project={project} index={index} />
+      </div>
+      <div className="project-info">
+        <span className="project-number">{num}</span>
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+        {project.tech.length > 0 && (
+          <div className="project-tags">
+            {project.tech.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
+        )}
+        {(caseHref || project.github_url) && (
+          <div className="project-links">
+            {caseHref && (
+              <a
+                href={caseHref}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+                aria-label={`View ${project.title} case study`}
+                onClick={(e) => {
+                  if (hasInternalCase && study && isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    onOpenCase(study.slug);
+                  }
+                }}
+              >
+                View case study <Icon name="external" size={18} />
+              </a>
+            )}
+            {project.github_url && (
+              <a
+                href={project.github_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${project.title} source on GitHub`}
+              >
+                GitHub <Icon name="external" size={18} />
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function parseWorkSlug(pathname: string) {
+  const m = pathname.match(/^\/work\/([\w-]+)\/?$/);
+  return m ? m[1] : null;
+}
+
+const CASE_CHAPTERS = [
+  { id: 'overview', num: '01', label: 'Overview' },
+  { id: 'challenge', num: '02', label: 'Challenge' },
+  { id: 'solution', num: '03', label: 'Solution' },
+  { id: 'highlights', num: '04', label: 'Highlights' },
+  { id: 'results', num: '05', label: 'Results' },
+] as const;
+
+type CaseChapterId = (typeof CASE_CHAPTERS)[number]['id'];
+
+function ProjectPage({
+  slug,
+  projects,
+  onNavigateSection,
+  onOpenCase,
+}: {
+  slug: string;
+  projects: ProjectItem[];
+  onNavigateSection: (sectionId: string) => void;
+  onOpenCase: (slug: string) => void;
+}) {
+  const index = projects.findIndex((p) => caseStudies[p.title]?.slug === slug);
+  const project = projects[index];
+  if (!project) {
+    return (
+      <section className="case section-pad">
+        <h1>Project not found</h1>
+        <a
+          className="text-link"
+          href="/"
+          onClick={(e) => {
+            if (isPlainLeftClick(e)) {
+              e.preventDefault();
+              onNavigateSection('work');
+            }
+          }}
+        >
+          Back to work
+        </a>
+      </section>
+    );
+  }
+
+  return (
+    <ProjectCaseStudy
+      project={project}
+      index={index}
+      projects={projects}
+      onNavigateSection={onNavigateSection}
+      onOpenCase={onOpenCase}
+    />
+  );
+}
+
+function ProjectCaseStudy({
+  project,
+  index,
+  projects,
+  onNavigateSection,
+  onOpenCase,
+}: {
+  project: ProjectItem;
+  index: number;
+  projects: ProjectItem[];
+  onNavigateSection: (sectionId: string) => void;
+  onOpenCase: (slug: string) => void;
+}) {
+  const [activeChapter, setActiveChapter] =
+    useState<CaseChapterId>('overview');
+
+  useEffect(() => {
+    const sections = CASE_CHAPTERS.map((ch) =>
+      document.getElementById(`case-${ch.id}`)
+    ).filter((el): el is HTMLElement => Boolean(el));
+    if (sections.length === 0) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (!visible) return;
+        const chapter = visible.target.getAttribute(
+          'data-chapter'
+        ) as CaseChapterId | null;
+        if (chapter) setActiveChapter(chapter);
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: 0.01 }
+    );
+
+    sections.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [project.id]);
+
+  const study = caseStudies[project.title];
+  const studyProjects = projects.filter((p) => Boolean(caseStudies[p.title]));
+  const studyPos = studyProjects.findIndex((p) => p.id === project.id);
+  const next =
+    studyProjects[(studyPos + 1) % Math.max(studyProjects.length, 1)] ?? project;
+  const nextStudy = caseStudies[next.title];
+  const num = String(index + 1).padStart(2, '0');
+
+  const jumpChapter = (chapterId: CaseChapterId) => {
+    setActiveChapter(chapterId);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById(`case-${chapterId}`)?.scrollIntoView({
+      behavior: reduced ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  };
+
+  return (
+    <article className="case section-pad">
+      <a
+        className="back-link"
+        href="/"
+        onClick={(e) => {
+          if (isPlainLeftClick(e)) {
+            e.preventDefault();
+            onNavigateSection('work');
+          }
+        }}
+      >
+        <span className="flip">
+          <Icon name="arrow" size={16} />
+        </span>{' '}
+        All work
+      </a>
+      <div className="case-head">
+        <span className="project-number">{num}</span>
+        <h1>{project.title}</h1>
+        <p className="case-lead">{project.description}</p>
+        <dl className="case-meta">
+          <div>
+            <dt>Role</dt>
+            <dd>{study.role}</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>{study.year}</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>{study.duration}</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>{project.tech.join(', ')}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <CaseVisualCompare toneIndex={index % 3}>
+        <ProjectVisualBox project={project} index={index} />
+      </CaseVisualCompare>
+
+      <div className="case-shell">
+        <aside className="case-rail" aria-label="Case study chapters">
+          <p className="case-rail-title">Chapters</p>
+          <nav>
+            {CASE_CHAPTERS.map((ch) => (
+              <button
+                key={ch.id}
+                type="button"
+                className={activeChapter === ch.id ? 'active' : undefined}
+                onClick={() => jumpChapter(ch.id)}
+              >
+                <span>{ch.num}</span>
+                {ch.label}
+              </button>
+            ))}
+          </nav>
+        </aside>
+
+        <div className="case-content">
+          <div className="case-body">
+            <div
+              className="case-section"
+              id="case-overview"
+              data-chapter="overview"
+            >
+              <h2>Overview</h2>
+              <p>{study.overview}</p>
+            </div>
+            <div
+              className="case-section"
+              id="case-challenge"
+              data-chapter="challenge"
+            >
+              <h2>The challenge</h2>
+              <p>{study.challenge}</p>
+            </div>
+            <div
+              className="case-section"
+              id="case-solution"
+              data-chapter="solution"
+            >
+              <h2>The solution</h2>
+              <p>{study.solution}</p>
+            </div>
+            <div
+              className="case-section"
+              id="case-highlights"
+              data-chapter="highlights"
+            >
+              <h2>Highlights</h2>
+              <ul>
+                {study.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div
+            className="case-results"
+            id="case-results"
+            data-chapter="results"
+          >
+            {study.results.map((r) => (
+              <div key={r.label}>
+                <strong>{r.value}</strong>
+                <span>{r.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {nextStudy && (
+        <a
+          className="case-next"
+          href={`/work/${nextStudy.slug}`}
+          onClick={(e) => {
+            if (isPlainLeftClick(e)) {
+              e.preventDefault();
+              onOpenCase(nextStudy.slug);
+            }
+          }}
+        >
+          <span>Next project</span>
+          <strong>{next.title}</strong>
+          <Icon name="arrow" size={28} />
+        </a>
+      )}
+    </article>
+  );
+}
+
+export function Portfolio({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string;
+  onNavigate: (path: string) => void;
+}) {
   const {
     techs,
     skills,
     projects,
     experience,
     testimonials,
+    githubRepos,
+    aboutStats,
     aboutPillars,
     contactLinks,
     settings,
+    writingPosts,
+    processSteps,
+    ready,
   } = useContent();
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const [blueprint, setBlueprint] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [activePost, setActivePost] = useState<WritingPostItem | null>(null);
+  const [now, setNow] = useState(() => new Date());
+  const [theme, toggleTheme, resolvedTheme] = useTheme();
+  const slug = useMemo(() => parseWorkSlug(pathname), [pathname]);
+  const pendingSectionRef = useRef<string | null>(null);
+  const prevSlugRef = useRef<string | null>(slug);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((open) => !open);
+        return;
+      }
+      if (e.key === '/' && !paletteOpen && !activePost) {
+        const el = e.target as HTMLElement | null;
+        const tag = el?.tagName;
+        if (
+          tag !== 'INPUT' &&
+          tag !== 'TEXTAREA' &&
+          tag !== 'SELECT' &&
+          !el?.isContentEditable
+        ) {
+          e.preventDefault();
+          setPaletteOpen(true);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [paletteOpen, activePost]);
 
   // Contact form state
   const [contactForm, setContactForm] = useState({
@@ -243,9 +628,98 @@ export function Portfolio() {
   >('idle');
   const [testimonyError, setTestimonyError] = useState('');
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const hash = window.location.hash;
+    if (!hash) return;
+    const workMatch = hash.match(/^#\/work\/([\w-]+)/);
+    if (workMatch) {
+      const nextPath = `/work/${workMatch[1]}`;
+      window.history.replaceState(null, '', nextPath);
+      onNavigate(nextPath);
+      return;
+    }
+    const targetId = hash.slice(1);
+    if (targetId) {
+      pendingSectionRef.current = targetId;
+      window.history.replaceState(null, '', window.location.pathname || '/');
+    }
+  }, [onNavigate]);
+
+  useEffect(() => {
+    const prevSlug = prevSlugRef.current;
+    prevSlugRef.current = slug;
+
+    if (slug && prevSlug !== slug) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (!slug && pendingSectionRef.current && ready) {
+      const target = pendingSectionRef.current;
+      pendingSectionRef.current = null;
+      const timer = window.setTimeout(() => {
+        scrollToSection(target, prevSlug === slug);
+      }, 0);
+      return () => clearTimeout(timer);
+    }
+
+    if (prevSlug && !slug) {
+      window.scrollTo(0, 0);
+    }
+  }, [slug, ready]);
+
+  const goToSection = useCallback(
+    (sectionId: string) => {
+      setMenuOpen(false);
+      if (slug || pathname !== '/') {
+        pendingSectionRef.current = sectionId;
+        onNavigate('/');
+        return;
+      }
+      scrollToSection(sectionId);
+    },
+    [slug, pathname, onNavigate]
+  );
+
+  const openCaseStudy = useCallback(
+    (targetSlug: string) => {
+      setMenuOpen(false);
+      onNavigate(`/work/${targetSlug}`);
+    },
+    [onNavigate]
+  );
+
+  const handleSectionLink = (
+    e: MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    if (isPlainLeftClick(e)) {
+      e.preventDefault();
+      goToSection(sectionId);
+    }
+  };
+
+  const workJobs = useMemo(
+    () => experience.filter((item) => item.entry_type === 'work'),
+    [experience]
+  );
+  const eduItems = useMemo(
+    () => experience.filter((item) => item.entry_type === 'education'),
+    [experience]
+  );
+
   const hasProjects = projects.length > 0;
+  const featuredProjects = projects.slice(0, 5);
+  const extraProjects = projects.slice(5);
+  const hasMoreProjects = extraProjects.length > 0;
+  const hasWork = workJobs.length > 0;
   const hasTechs = techs.length > 0;
-  const hasEducation = experience.length > 0;
+  const hasRepos = githubRepos.length > 0;
+  const hasEducation = eduItems.length > 0;
+  const hasWriting = writingPosts.length > 0;
+
+  useReveal(`${ready}-${slug ?? 'home'}-${projects.length}-${experience.length}-${writingPosts.length}`);
 
   const stackRows = useMemo(() => {
     if (techs.length === 0) return [];
@@ -257,21 +731,38 @@ export function Portfolio() {
     ];
   }, [techs]);
 
-  const mailLink = contactLinks.find((l) => l.icon === 'mail');
-  const heroEmailHref = mailLink?.href || 'mailto:hello@mayachen.dev';
-  const heroEmailText = mailLink?.value || 'hello@mayachen.dev';
+  const deskTime = formatDeskTime(now);
+  const deskStatus = settings.deskStatus?.trim() || '';
+  const githubLink = contactLinks.find((l) => l.icon === 'github');
+  const mailLink = contactLinks.find(
+    (l) => l.icon === 'mail' || l.href.startsWith('mailto:')
+  );
+  const contactEmail =
+    mailLink?.value ||
+    mailLink?.href.replace(/^mailto:/i, '') ||
+    'hello@mayachen.dev';
+  const resumeUrl = settings.resumeUrl?.trim() || '/maya-chen-resume.pdf';
 
-  // Sequential 01..0N labels across whichever sections are currently visible
+  // Sequential 01..0N labels + alternating paper/alt surfaces across visible sections
   let sectionCounter = 0;
-  const nextSectionNum = () => String(++sectionCounter).padStart(2, '0');
-  const aboutNum = nextSectionNum();
-  const workNum = hasProjects ? nextSectionNum() : '';
-  const stackNum = hasTechs ? nextSectionNum() : '';
-  const educationNum = hasEducation ? nextSectionNum() : '';
-  const testimonialsNum = nextSectionNum();
-  const contactNum = nextSectionNum();
-
-  const closeMenu = () => setMenuOpen(false);
+  const emptySlot = { num: '', surface: 'surface-paper' };
+  const nextSlot = () => {
+    const idx = sectionCounter++;
+    return {
+      num: String(idx + 1).padStart(2, '0'),
+      surface: idx % 2 === 0 ? 'surface-alt' : 'surface-paper',
+    };
+  };
+  const aboutSlot = nextSlot();
+  const workSlot = hasProjects ? nextSlot() : emptySlot;
+  const stackSlot = hasTechs ? nextSlot() : emptySlot;
+  const processSlot = nextSlot();
+  const experienceSlot = hasWork ? nextSlot() : emptySlot;
+  const educationSlot = hasEducation ? nextSlot() : emptySlot;
+  const ossSlot = hasRepos ? nextSlot() : emptySlot;
+  const writingSlot = hasWriting ? nextSlot() : emptySlot;
+  const testimonialsSlot = nextSlot();
+  const contactNum = nextSlot().num;
 
   const handleContactSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -337,37 +828,81 @@ export function Portfolio() {
   };
 
   return (
-    <div className="site-shell">
+    <div
+      className="site-shell"
+      data-blueprint={blueprint ? 'true' : undefined}
+    >
+      {blueprint && (
+        <div className="blueprint-grid" aria-hidden="true">
+          <div className="blueprint-rails" />
+        </div>
+      )}
+      <LoadScreen />
+      <Cursor />
+      <FloatingUI
+        theme={theme}
+        resolvedTheme={resolvedTheme}
+        blueprint={blueprint}
+        onToggleTheme={toggleTheme}
+        onToggleBlueprint={() => setBlueprint((b) => !b)}
+      />
+
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="Maya Chen, home">
+        <a
+          className="brand"
+          href="/"
+          aria-label="Maya Chen, home"
+          onClick={(e) => handleSectionLink(e, 'top')}
+        >
           MC<span>.</span>
         </a>
         <nav
           className={menuOpen ? 'nav-links open' : 'nav-links'}
           aria-label="Main navigation"
         >
-          <a href="#about" onClick={closeMenu}>
+          <a href="/" onClick={(e) => handleSectionLink(e, 'about')}>
             About
           </a>
           {hasProjects && (
-            <a href="#work" onClick={closeMenu}>
+            <a href="/" onClick={(e) => handleSectionLink(e, 'work')}>
               Work
             </a>
           )}
           {hasTechs && (
-            <a href="#stack" onClick={closeMenu}>
+            <a href="/" onClick={(e) => handleSectionLink(e, 'stack')}>
               Stack
             </a>
           )}
-          {hasEducation && (
-            <a href="#education" onClick={closeMenu}>
-              Education
+          {hasWork && (
+            <a href="/" onClick={(e) => handleSectionLink(e, 'experience')}>
+              Experience
             </a>
           )}
-          <a href="#contact" onClick={closeMenu}>
+          {hasWriting && (
+            <a href="/" onClick={(e) => handleSectionLink(e, 'writing')}>
+              Writing
+            </a>
+          )}
+          <a href="/" onClick={(e) => handleSectionLink(e, 'contact')}>
             Contact
           </a>
-          <a className="nav-resume" href="#contact" onClick={closeMenu}>
+          <button
+            type="button"
+            className="cmd-trigger"
+            aria-label="Open command palette (⌘K)"
+            onClick={() => {
+              setMenuOpen(false);
+              setPaletteOpen(true);
+            }}
+          >
+            <Icon name="search" size={13} />
+            <kbd>⌘K</kbd>
+          </button>
+          <a
+            className="nav-resume"
+            href="/"
+            onClick={(e) => handleSectionLink(e, 'contact')}
+          >
             Let&apos;s talk <Icon name="arrow" size={16} />
           </a>
         </nav>
@@ -383,557 +918,604 @@ export function Portfolio() {
       </header>
 
       <main>
-        <section className="hero section-pad" id="top">
-          <div className="hero-copy">
-            <div className="eyebrow">
-              <span className="status-dot" />
-              Available for select projects
-            </div>
-            <h1>
-              I design and build <em>thoughtful</em> digital experiences.
-            </h1>
-            <p className="hero-intro">
-              I&apos;m Maya, a creative developer based in Toronto. I turn
-              complex ideas into useful, memorable products.
-            </p>
-            <div className="hero-actions">
-              <a
-                className="button button-primary"
-                href={hasProjects ? '#work' : '#contact'}
-              >
-                {hasProjects ? 'Explore my work' : 'Get in touch'}{' '}
-                <Icon name="arrow" />
-              </a>
-              <a className="text-link" href={heroEmailHref}>
-                {heroEmailText}
-              </a>
-            </div>
-          </div>
-
-          <div className="hero-art" aria-label="Abstract code illustration">
-            <span className="art-orbit art-orbit-one" />
-            <span className="art-orbit art-orbit-two" />
-            <div className="code-card">
-              <div className="code-card-top">
-                <div className="window-dots">
-                  <span />
-                  <span />
-                  <span />
+        {slug ? (
+          <ProjectPage
+            key={slug}
+            slug={slug}
+            projects={projects}
+            onNavigateSection={goToSection}
+            onOpenCase={openCaseStudy}
+          />
+        ) : (
+          <>
+            <section className="hero section-pad" id="top">
+              <div className="hero-copy">
+                <div className="availability">
+                  <span className="status-dot" />
+                  <span>Available for work</span>
+                  {(deskTime || deskStatus) && (
+                    <>
+                      <span className="availability-sep" aria-hidden="true" />
+                      <span className="availability-meta">
+                        {deskTime}
+                        {deskTime && deskStatus ? ' · ' : ''}
+                        {deskStatus}
+                      </span>
+                    </>
+                  )}
                 </div>
-                <span>create.ts</span>
-              </div>
-              <div className="code-lines">
-                <p>
-                  <span className="c-purple">const</span>{' '}
-                  <span className="c-blue">idea</span> = {'{'}
+                <h1>
+                  I design and build <em>thoughtful</em> digital experiences.
+                </h1>
+                <p className="hero-intro">
+                  I&apos;m Maya, a creative developer based in Toronto. I turn
+                  complex ideas into useful, memorable products.
                 </p>
-                <p className="indent">
-                  purpose: <span className="c-green">&apos;clear&apos;</span>,
-                </p>
-                <p className="indent">
-                  details:{' '}
-                  <span className="c-green">&apos;considered&apos;</span>,
-                </p>
-                <p className="indent">
-                  people: <span className="c-purple">true</span>
-                </p>
-                <p>{'}'}</p>
-                <p className="code-gap">
-                  <span className="c-purple">return</span>{' '}
-                  <span className="c-blue">build</span>(idea)
-                </p>
-              </div>
-              <span className="code-badge">
-                <Icon name="spark" size={15} /> Made with intent
-              </span>
-            </div>
-            <span className="floating-tag tag-react">React</span>
-            <span className="floating-tag tag-ux">UX minded</span>
-          </div>
-
-          <a
-            className="scroll-cue"
-            href="#about"
-            aria-label="Scroll to about section"
-          >
-            <span>SCROLL</span>
-            <i />
-          </a>
-        </section>
-
-        <section className="about section-pad" id="about">
-          <div className="section-label">
-            <span>{aboutNum}</span>
-            About me
-          </div>
-          <div className="about-grid">
-            <h2>
-              Equal parts <em>designer</em> and developer.
-            </h2>
-            <div className="about-copy">
-              {aboutPillars.length > 0 ? (
-                aboutPillars.map((pillar, index) => (
-                  <p key={pillar.id} className={index === 0 ? 'lead' : undefined}>
-                    {pillar.body}
-                  </p>
-                ))
-              ) : (
-                <>
-                  <p className="lead">
-                    I care about the space where design, technology, and human
-                    behavior overlap.
-                  </p>
-                  <p>
-                    For the past 7 years, I&apos;ve helped startups and product
-                    teams ship digital experiences that feel simple, perform
-                    beautifully, and make a real difference. I&apos;m happiest
-                    moving between Figma and code, shaping both the idea and the
-                    details.
-                  </p>
-                  <p>
-                    When I&apos;m not at my desk, you&apos;ll find me collecting
-                    print magazines, cycling around the city, or trying to
-                    perfect homemade noodles.
-                  </p>
-                </>
-              )}
-            </div>
-          </div>
-          {skills.length > 0 && (
-            <div className="skill-row">
-              {skills.map((skill) => (
-                <span key={skill.id}>{skill.name}</span>
-              ))}
-            </div>
-          )}
-        </section>
-
-        {hasProjects && (
-          <section className="work section-pad" id="work">
-            <div className="work-heading">
-              <div>
-                <div className="section-label">
-                  <span>{workNum}</span>
-                  Selected work
-                </div>
-                <h2>Projects with purpose.</h2>
-              </div>
-              <p>
-                A selection of products I&apos;ve designed and built, from first
-                sketch to final commit.
-              </p>
-            </div>
-            <div className="project-list">
-              {projects.map((project, index) => {
-                const num = String(index + 1).padStart(2, '0');
-                return (
-                  <article
-                    className="project"
-                    key={project.id}
-                    style={{ '--stack': index } as CSSProperties}
+                <div className="hero-actions">
+                  <a
+                    className="button button-primary"
+                    href="/"
+                    onClick={(e) =>
+                      handleSectionLink(e, hasProjects ? 'work' : 'contact')
+                    }
                   >
-                    <div className={`project-visual tone-${index % 3}`}>
-                      {renderProjectVisual(project.image) ??
-                        (project.image ? (
-                          <div className="project-photo-frame">
-                            <img src={project.image} alt={project.title} />
-                          </div>
-                        ) : (
-                          <div
-                            className={`project-fallback-card ${
-                              index % 2 ? 'alt' : ''
-                            }`}
-                            aria-hidden="true"
-                          >
-                            <span className="visual-kicker">PROJECT {num}</span>
-                            <span className="project-fallback-title">
-                              {project.title}
-                            </span>
-                            <span className="visual-kicker">
-                              {project.tech.slice(0, 3).join(' · ') ||
-                                'CASE STUDY'}
-                            </span>
-                          </div>
-                        ))}
-                    </div>
-                    <div className="project-info">
-                      <span className="project-number">{num}</span>
-                      <h3>{project.title}</h3>
-                      <p>{project.description}</p>
-                      {project.tech.length > 0 && (
-                        <div className="project-tags">
-                          {project.tech.map((tag) => (
-                            <span key={tag}>{tag}</span>
-                          ))}
-                        </div>
-                      )}
-                      {(project.url || project.github_url) && (
-                        <div className="project-links">
-                          {project.url && (
-                            <a
-                              href={project.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`View ${project.title}`}
-                            >
-                              View case study <Icon name="external" size={18} />
-                            </a>
-                          )}
-                          {project.github_url && (
-                            <a
-                              href={project.github_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`View ${project.title} source on GitHub`}
-                            >
-                              GitHub <Icon name="external" size={18} />
-                            </a>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-        )}
+                    {hasProjects ? 'Explore my work' : 'Get in touch'}{' '}
+                    <Icon name="arrow" />
+                  </a>
+                  <a
+                    className="text-link resume-link"
+                    href={resumeUrl}
+                    download
+                  >
+                    <Icon name="download" size={16} /> Download resume
+                  </a>
+                </div>
+              </div>
 
-        {hasTechs && (
-          <section className="stack section-pad" id="stack">
-            <div className="section-label">
-              <span>{stackNum}</span>
-              Tech stack
-            </div>
-            <h2>
-              Tools I <em>reach for</em>.
-            </h2>
-            <div className="marquee-wrap">
-              {stackRows.map((row, r) => (
-                <div
-                  className={r % 2 ? 'marquee reverse' : 'marquee'}
-                  key={r}
-                  aria-hidden={r > 0 ? true : undefined}
-                >
-                  {[0, 1].map((copy) => (
-                    <ul
-                      className="marquee-track"
-                      key={copy}
-                      aria-hidden={copy ? true : undefined}
-                    >
-                      {row.map((tech, idx) => {
-                        const resolved = resolveTechIcon(tech);
-                        const brandColor =
-                          resolved?.kind === 'svg'
-                            ? `#${resolved.hex}`
-                            : '#264d39';
-                        return (
-                          <li
-                            key={`${tech.id}-${idx}`}
-                            style={{ '--brand': brandColor } as CSSProperties}
-                          >
-                            <TechBadgeIcon tech={tech} />
-                            <span>{tech.name}</span>
-                          </li>
-                        );
-                      })}
-                    </ul>
+              <HeroPlayground
+                blueprint={blueprint}
+                onToggleBlueprint={() => setBlueprint((b) => !b)}
+                onOpenPalette={() => setPaletteOpen(true)}
+              />
+            </section>
+
+            <StatsStrip stats={aboutStats} />
+
+            <section
+              className={`about section-pad ${aboutSlot.surface}`}
+              id="about"
+            >
+              <div className="section-label">
+                <span>{aboutSlot.num}</span>
+                About me
+              </div>
+              <div className="about-grid">
+                <h2>
+                  Equal parts <em>designer</em> and developer.
+                </h2>
+                <div className="about-copy">
+                  {aboutPillars.length > 0 ? (
+                    aboutPillars.map((pillar, index) => (
+                      <p
+                        key={pillar.id}
+                        className={index === 0 ? 'lead' : undefined}
+                      >
+                        {pillar.body}
+                      </p>
+                    ))
+                  ) : (
+                    <>
+                      <p className="lead">
+                        I care about the space where design, technology, and
+                        human behavior overlap.
+                      </p>
+                      <p>
+                        For the past 7 years, I&apos;ve helped startups and
+                        product teams ship digital experiences that feel simple,
+                        perform beautifully, and make a real difference.
+                        I&apos;m happiest moving between Figma and code, shaping
+                        both the idea and the details.
+                      </p>
+                      <p>
+                        When I&apos;m not at my desk, you&apos;ll find me
+                        collecting print magazines, cycling around the city, or
+                        trying to perfect homemade noodles.
+                      </p>
+                    </>
+                  )}
+                </div>
+              </div>
+              {skills.length > 0 && (
+                <div className="skill-row">
+                  {skills.map((skill) => (
+                    <span key={skill.id}>{skill.name}</span>
                   ))}
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
+              )}
+            </section>
 
-        {hasEducation && (
-          <section className="education section-pad" id="education">
-            <div className="section-label">
-              <span>{educationNum}</span>
-              Education
-            </div>
-            <h2>
-              Always <em>learning</em>.
-            </h2>
-            <ol className="edu-list">
-              {experience.map((item) => (
-                <li key={item.id}>
-                  <span className="edu-years">{item.period}</span>
+            {hasProjects && (
+              <section
+                className={`work section-pad ${workSlot.surface}`}
+                id="work"
+              >
+                <div className="work-heading">
                   <div>
-                    <h3>{item.company || item.role}</h3>
-                    {item.company && (
-                      <p className="edu-degree">{item.role}</p>
-                    )}
+                    <div className="section-label">
+                      <span>{workSlot.num}</span>
+                      Selected work
+                    </div>
+                    <h2>Projects with purpose.</h2>
                   </div>
-                  <p className="edu-note">{item.description}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-
-        <section
-          className="testimonials section-pad"
-          aria-labelledby="testimonials-title"
-        >
-          <div className="section-label">
-            <span>{testimonialsNum}</span>
-            Kind words
-          </div>
-          <h2 id="testimonials-title">
-            What people <em>say</em>.
-          </h2>
-
-          {testimonials.length > 0 && (
-            <div className="quote-grid">
-              {testimonials.map((t) => (
-                <figure key={t.id}>
-                  <blockquote>{t.quote}</blockquote>
-                  <figcaption>
-                    <span className="avatar" aria-hidden="true">
-                      {initialsOf(t.name)}
-                    </span>
-                    <span>
-                      <strong>{t.name}</strong>
-                      {t.role}
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
-
-          <div className="quote-cta">
-            <p>Worked with me?</p>
-            <button
-              type="button"
-              className="button button-primary"
-              onClick={() => {
-                setTestimonyOpen((open) => !open);
-                setTestimonyStatus('idle');
-                setTestimonyError('');
-              }}
-            >
-              Leave a testimony
-              <Icon name="arrow" size={16} />
-            </button>
-          </div>
-
-          {testimonyOpen && (
-            <div className="testimony-panel">
-              <div className="testimony-panel-head">
-                <div>
-                  <h3>Leave a testimony</h3>
-                  <p className="testimony-panel-sub">
-                    Submitted testimonials are reviewed before appearing on the
-                    site.
+                  <p>
+                    A selection of products I&apos;ve designed and built, from
+                    first sketch to final commit.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setTestimonyOpen(false)}
-                  aria-label="Close testimonial form"
-                  className="text-link"
-                >
-                  Close
-                </button>
-              </div>
-
-              {testimonyStatus === 'sent' ? (
-                <div className="testimony-status">
-                  Thank you for sharing! Your testimonial has been submitted and
-                  will appear once approved.
-                </div>
-              ) : (
-                <form className="testimony-form" onSubmit={handleTestimonySubmit}>
-                  <div className="testimony-fields">
-                    <label>
-                      Your name *
-                      <input
-                        type="text"
-                        required
-                        maxLength={100}
-                        placeholder="Jane Doe"
-                        value={testimonyForm.name}
-                        onChange={(e) =>
-                          setTestimonyForm((f) => ({
-                            ...f,
-                            name: e.target.value,
-                          }))
-                        }
-                      />
-                    </label>
-                    <label>
-                      Role &amp; company
-                      <input
-                        type="text"
-                        maxLength={120}
-                        placeholder="Senior Engineer, Acme Corp"
-                        value={testimonyForm.role}
-                        onChange={(e) =>
-                          setTestimonyForm((f) => ({
-                            ...f,
-                            role: e.target.value,
-                          }))
-                        }
-                      />
-                    </label>
-                  </div>
-                  <label>
-                    Your testimonial *
-                    <textarea
-                      required
-                      rows={4}
-                      maxLength={800}
-                      placeholder="Share what it was like working together..."
-                      value={testimonyForm.quote}
-                      onChange={(e) =>
-                        setTestimonyForm((f) => ({
-                          ...f,
-                          quote: e.target.value,
-                        }))
-                      }
+                <div className="project-list">
+                  {featuredProjects.map((project, index) => (
+                    <ProjectCard
+                      key={project.id}
+                      project={project}
+                      index={index}
+                      variant="stacked"
+                      onOpenCase={openCaseStudy}
                     />
-                  </label>
-                  {testimonyStatus === 'error' && testimonyError && (
-                    <div className="testimony-error">{testimonyError}</div>
-                  )}
-                  <div className="testimony-form-actions">
+                  ))}
+                </div>
+                {hasMoreProjects && showAllProjects && (
+                  <div className="extra-projects">
+                    {extraProjects.map((project, offset) => (
+                      <ProjectCard
+                        key={project.id}
+                        project={project}
+                        index={offset + 5}
+                        variant="grid"
+                        onOpenCase={openCaseStudy}
+                      />
+                    ))}
+                  </div>
+                )}
+                {hasMoreProjects && (
+                  <div className="work-more">
+                    <p className="work-more-note">
+                      Showing{' '}
+                      {showAllProjects
+                        ? projects.length
+                        : featuredProjects.length}{' '}
+                      of {projects.length} projects
+                    </p>
                     <button
                       type="button"
-                      className="button button-ghost-dark"
-                      onClick={() => setTestimonyOpen(false)}
-                      disabled={testimonyStatus === 'sending'}
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
                       className="button button-primary"
-                      disabled={testimonyStatus === 'sending'}
+                      aria-expanded={showAllProjects}
+                      onClick={() => setShowAllProjects((v) => !v)}
                     >
-                      {testimonyStatus === 'sending'
-                        ? 'Submitting...'
-                        : 'Submit testimony'}
+                      {showAllProjects
+                        ? 'Show fewer projects'
+                        : `See other projects (${extraProjects.length})`}
                       <Icon name="arrow" size={16} />
                     </button>
                   </div>
-                </form>
-              )}
-            </div>
-          )}
-        </section>
-
-        <section className="contact section-pad" id="contact">
-          <div className="contact-intro">
-            <div className="section-label light">
-              <span>{contactNum}</span>
-              Get in touch
-            </div>
-            <h2>
-              Have a good idea? <em>Let&apos;s make it real.</em>
-            </h2>
-            <p>
-              I&apos;m always interested in thoughtful products, ambitious
-              teams, and problems worth solving.
-            </p>
-            {settings.location && (
-              <p className="contact-location">{settings.location}</p>
+                )}
+              </section>
             )}
-            {contactLinks.length > 0 && (
-              <div className="social-links">
-                {contactLinks.map((link) => {
-                  const iconName = SOCIAL_ICON[link.icon] ?? 'mail';
-                  return (
-                    <a
-                      key={link.id}
-                      href={link.href}
-                      aria-label={link.label}
-                      target={
-                        link.href.startsWith('http') ? '_blank' : undefined
-                      }
-                      rel={
-                        link.href.startsWith('http')
-                          ? 'noopener noreferrer'
-                          : undefined
-                      }
+
+            {hasTechs && (
+              <section
+                className={`stack section-pad ${stackSlot.surface}`}
+                id="stack"
+              >
+                <div className="section-label">
+                  <span>{stackSlot.num}</span>
+                  Tech stack
+                </div>
+                <h2>
+                  Tools I <em>reach for</em>.
+                </h2>
+                <div className="marquee-wrap">
+                  {stackRows.map((row, r) => (
+                    <div
+                      className={r % 2 ? 'marquee reverse' : 'marquee'}
+                      key={r}
+                      aria-hidden={r > 0 ? true : undefined}
                     >
-                      <Icon name={iconName} />
-                    </a>
-                  );
-                })}
-              </div>
+                      {[0, 1].map((copy) => (
+                        <ul
+                          className="marquee-track"
+                          key={copy}
+                          aria-hidden={copy ? true : undefined}
+                        >
+                          {row.map((tech, idx) => {
+                            const resolved = resolveTechIcon(tech);
+                            const brandColor =
+                              resolved?.kind === 'svg'
+                                ? `#${resolved.hex}`
+                                : 'var(--green-dark)';
+                            return (
+                              <li
+                                key={`${tech.id}-${idx}`}
+                                style={
+                                  { '--brand': brandColor } as CSSProperties
+                                }
+                              >
+                                <TechBadgeIcon tech={tech} />
+                                <span>{tech.name}</span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </section>
             )}
-          </div>
 
-          <form className="contact-form" onSubmit={handleContactSubmit}>
-            <label>
-              Your name
-              <input
-                name="name"
-                type="text"
-                placeholder="Jane Smith"
-                required
-                value={contactForm.name}
-                onChange={(e) =>
-                  setContactForm((f) => ({ ...f, name: e.target.value }))
-                }
-              />
-            </label>
-            <label>
-              Email address
-              <input
-                name="email"
-                type="email"
-                placeholder="jane@company.com"
-                required
-                value={contactForm.email}
-                onChange={(e) =>
-                  setContactForm((f) => ({ ...f, email: e.target.value }))
-                }
-              />
-            </label>
-            <label>
-              Tell me about your project
-              <textarea
-                name="message"
-                placeholder="A little about what you're building, your timeline, and how I can help..."
-                rows={5}
-                required
-                value={contactForm.message}
-                onChange={(e) =>
-                  setContactForm((f) => ({ ...f, message: e.target.value }))
-                }
-              />
-            </label>
-            <button
-              className="button button-light"
-              type="submit"
-              disabled={contactStatus === 'sending'}
+            <Process
+              n={processSlot.num}
+              steps={processSteps}
+              surface={processSlot.surface}
+            />
+
+            <Experience
+              n={experienceSlot.num}
+              jobs={workJobs}
+              surface={experienceSlot.surface}
+            />
+
+            {hasEducation && (
+              <section
+                className={`education section-pad ${educationSlot.surface}`}
+                id="education"
+              >
+                <div className="section-label">
+                  <span>{educationSlot.num}</span>
+                  Education
+                </div>
+                <h2>
+                  Always <em>learning</em>.
+                </h2>
+                <ol className="edu-list">
+                  {eduItems.map((item) => (
+                    <li key={item.id}>
+                      <span className="edu-years">{item.period}</span>
+                      <div>
+                        <h3>{item.company || item.role}</h3>
+                        {item.company && (
+                          <p className="edu-degree">{item.role}</p>
+                        )}
+                      </div>
+                      <p className="edu-note">{item.description}</p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            <OpenSource
+              n={ossSlot.num}
+              repos={githubRepos}
+              githubLink={githubLink}
+              surface={ossSlot.surface}
+            />
+
+            <Writing
+              n={writingSlot.num}
+              posts={writingPosts}
+              surface={writingSlot.surface}
+              onReadArticle={setActivePost}
+            />
+
+            <section
+              className={`testimonials section-pad ${testimonialsSlot.surface}`}
+              id="testimonials"
+              aria-labelledby="testimonials-title"
             >
-              {contactStatus === 'sending' ? 'Sending...' : 'Send message'}{' '}
-              <Icon name="arrow" />
-            </button>
-            <p
-              className={`form-note ${
-                contactStatus === 'sent' || contactStatus === 'error'
-                  ? 'visible'
-                  : ''
-              } ${contactStatus === 'error' ? 'error' : ''}`}
-              aria-live="polite"
-            >
-              {contactFeedback}
-            </p>
-          </form>
-        </section>
+              <div className="section-label">
+                <span>{testimonialsSlot.num}</span>
+                Kind words
+              </div>
+              <h2 id="testimonials-title">
+                What people <em>say</em>.
+              </h2>
+
+              {testimonials.length > 0 && (
+                <div className="quote-grid">
+                  {testimonials.map((t) => (
+                    <figure key={t.id}>
+                      <blockquote>{t.quote}</blockquote>
+                      <figcaption>
+                        <span className="avatar" aria-hidden="true">
+                          {initialsOf(t.name)}
+                        </span>
+                        <span>
+                          <strong>{t.name}</strong>
+                          {t.role}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+
+              <div className="quote-cta">
+                <p>Worked with me?</p>
+                <button
+                  type="button"
+                  className="button button-primary"
+                  onClick={() => {
+                    setTestimonyOpen((open) => !open);
+                    setTestimonyStatus('idle');
+                    setTestimonyError('');
+                  }}
+                >
+                  Leave a testimony
+                  <Icon name="arrow" size={16} />
+                </button>
+              </div>
+
+              {testimonyOpen && (
+                <div className="testimony-panel">
+                  <div className="testimony-panel-head">
+                    <div>
+                      <h3>Leave a testimony</h3>
+                      <p className="testimony-panel-sub">
+                        Submitted testimonials are reviewed before appearing on
+                        the site.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setTestimonyOpen(false)}
+                      aria-label="Close testimonial form"
+                      className="text-link"
+                    >
+                      Close
+                    </button>
+                  </div>
+
+                  {testimonyStatus === 'sent' ? (
+                    <div className="testimony-status">
+                      Thank you for sharing! Your testimonial has been submitted
+                      and will appear once approved.
+                    </div>
+                  ) : (
+                    <form
+                      className="testimony-form"
+                      onSubmit={handleTestimonySubmit}
+                    >
+                      <div className="testimony-fields">
+                        <label>
+                          Your name *
+                          <input
+                            type="text"
+                            required
+                            maxLength={100}
+                            placeholder="Jane Doe"
+                            value={testimonyForm.name}
+                            onChange={(e) =>
+                              setTestimonyForm((f) => ({
+                                ...f,
+                                name: e.target.value,
+                              }))
+                            }
+                          />
+                        </label>
+                        <label>
+                          Role &amp; company
+                          <input
+                            type="text"
+                            maxLength={120}
+                            placeholder="Senior Engineer, Acme Corp"
+                            value={testimonyForm.role}
+                            onChange={(e) =>
+                              setTestimonyForm((f) => ({
+                                ...f,
+                                role: e.target.value,
+                              }))
+                            }
+                          />
+                        </label>
+                      </div>
+                      <label>
+                        Your testimonial *
+                        <textarea
+                          required
+                          rows={4}
+                          maxLength={800}
+                          placeholder="Share what it was like working together..."
+                          value={testimonyForm.quote}
+                          onChange={(e) =>
+                            setTestimonyForm((f) => ({
+                              ...f,
+                              quote: e.target.value,
+                            }))
+                          }
+                        />
+                      </label>
+                      {testimonyStatus === 'error' && testimonyError && (
+                        <div className="testimony-error">{testimonyError}</div>
+                      )}
+                      <div className="testimony-form-actions">
+                        <button
+                          type="button"
+                          className="button button-ghost-dark"
+                          onClick={() => setTestimonyOpen(false)}
+                          disabled={testimonyStatus === 'sending'}
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          className="button button-primary"
+                          disabled={testimonyStatus === 'sending'}
+                        >
+                          {testimonyStatus === 'sending'
+                            ? 'Submitting...'
+                            : 'Submit testimony'}
+                          <Icon name="arrow" size={16} />
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </div>
+              )}
+            </section>
+
+            <section className="contact section-pad" id="contact">
+              <div className="contact-intro">
+                <div className="section-label light">
+                  <span>{contactNum}</span>
+                  Get in touch
+                </div>
+                <h2>
+                  Have a good idea? <em>Let&apos;s make it real.</em>
+                </h2>
+                <p>
+                  I&apos;m always interested in thoughtful products, ambitious
+                  teams, and problems worth solving.
+                </p>
+                {(settings.location || deskTime || deskStatus) && (
+                  <p className="contact-location">
+                    {settings.location}
+                    {(settings.location && (deskTime || deskStatus)) ? ' · ' : ''}
+                    {deskTime}
+                    {deskTime && deskStatus ? ' · ' : ''}
+                    {deskStatus}
+                  </p>
+                )}
+                {contactLinks.length > 0 && (
+                  <div className="social-links">
+                    {contactLinks.map((link) => {
+                      const iconName = SOCIAL_ICON[link.icon] ?? 'mail';
+                      return (
+                        <a
+                          key={link.id}
+                          href={link.href}
+                          aria-label={link.label}
+                          target={
+                            link.href.startsWith('http') ? '_blank' : undefined
+                          }
+                          rel={
+                            link.href.startsWith('http')
+                              ? 'noopener noreferrer'
+                              : undefined
+                          }
+                        >
+                          <Icon name={iconName} />
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <form className="contact-form" onSubmit={handleContactSubmit}>
+                <label>
+                  Your name
+                  <input
+                    name="name"
+                    type="text"
+                    placeholder="Jane Smith"
+                    required
+                    value={contactForm.name}
+                    onChange={(e) =>
+                      setContactForm((f) => ({ ...f, name: e.target.value }))
+                    }
+                  />
+                </label>
+                <label>
+                  Email address
+                  <input
+                    name="email"
+                    type="email"
+                    placeholder="jane@company.com"
+                    required
+                    value={contactForm.email}
+                    onChange={(e) =>
+                      setContactForm((f) => ({ ...f, email: e.target.value }))
+                    }
+                  />
+                </label>
+                <label>
+                  Tell me about your project
+                  <textarea
+                    name="message"
+                    placeholder="A little about what you're building, your timeline, and how I can help..."
+                    rows={5}
+                    required
+                    value={contactForm.message}
+                    onChange={(e) =>
+                      setContactForm((f) => ({
+                        ...f,
+                        message: e.target.value,
+                      }))
+                    }
+                  />
+                </label>
+                <button
+                  className="button button-light"
+                  type="submit"
+                  disabled={contactStatus === 'sending'}
+                >
+                  {contactStatus === 'sending' ? 'Sending...' : 'Send message'}{' '}
+                  <Icon name="arrow" />
+                </button>
+                <p
+                  className={`form-note ${
+                    contactStatus === 'sent' || contactStatus === 'error'
+                      ? 'visible'
+                      : ''
+                  } ${contactStatus === 'error' ? 'error' : ''}`}
+                  aria-live="polite"
+                >
+                  {contactFeedback}
+                </p>
+              </form>
+            </section>
+          </>
+        )}
       </main>
 
-      <footer className="site-footer">
-        <a className="brand footer-brand" href="#top" aria-label="Back to top">
-          MC<span>.</span>
-        </a>
-        <p>Designed and built with care in Toronto.</p>
-        <p>© {new Date().getFullYear()} Maya Chen</p>
-      </footer>
+      <SiteFooter
+        hasProjects={hasProjects}
+        hasTechs={hasTechs}
+        hasWork={hasWork}
+        hasWriting={hasWriting}
+        resumeUrl={resumeUrl}
+        onNavigateSection={goToSection}
+      />
+
+      <ArticleDrawer
+        post={activePost}
+        posts={writingPosts}
+        onClose={() => setActivePost(null)}
+        onSelectPost={setActivePost}
+      />
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        projects={projects}
+        visibleSections={{
+          hasProjects,
+          hasTechs,
+          hasWork,
+          hasEducation,
+          hasRepos,
+          hasWriting,
+        }}
+        theme={theme}
+        resolvedTheme={resolvedTheme}
+        blueprint={blueprint}
+        email={contactEmail}
+        resumeUrl={resumeUrl}
+        onNavigateSection={goToSection}
+        onOpenCase={openCaseStudy}
+        onToggleTheme={toggleTheme}
+        onToggleBlueprint={() => setBlueprint((b) => !b)}
+      />
     </div>
   );
 }

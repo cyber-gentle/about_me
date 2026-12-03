@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, EyeOff, Loader2, MapPin } from 'lucide-react';
+import { BookOpen, Check, EyeOff, Layers, Loader2, MapPin, Plus, Trash2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useContent } from '@/components/providers/content-provider';
 import type {
@@ -10,13 +10,16 @@ import type {
   GithubLanguageItem,
   GithubRepoItem,
   GithubStatItem,
+  ProcessStepItem,
   ProjectItem,
   SkillRow,
   TechItem,
   TestimonialItem,
+  WritingPostItem,
 } from '@/lib/content-types';
 import { ListManager, type FieldDef } from '@/components/admin/list-manager';
-import { Btn, ErrorBanner, Field } from '@/components/admin/crud';
+import { Btn, ErrorBanner, Field, TextArea } from '@/components/admin/crud';
+import { DEFAULT_PROCESS_STEPS } from '@/components/Extras';
 
 const splitList = (v: string) =>
   v
@@ -334,6 +337,9 @@ export function ContactManager() {
 
 function LocationEditor() {
   const [location, setLocation] = useState('');
+  const [resumeUrl, setResumeUrl] = useState('');
+  const [timezone, setTimezone] = useState('');
+  const [deskStatus, setDeskStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
@@ -350,8 +356,16 @@ function LocationEditor() {
         if (cancelled) return;
         if (err) setError(err.message);
         else {
-          const v = data?.value as { location?: string } | null;
+          const v = data?.value as {
+            location?: string;
+            resumeUrl?: string;
+            timezone?: string;
+            deskStatus?: string;
+          } | null;
           setLocation(v?.location ?? '');
+          setResumeUrl(v?.resumeUrl ?? '');
+          setTimezone(v?.timezone ?? '');
+          setDeskStatus(v?.deskStatus ?? '');
         }
         setLoaded(true);
       });
@@ -366,7 +380,7 @@ function LocationEditor() {
     setError('');
     const { error: err } = await supabase.from('site_settings').upsert({
       key: 'contact',
-      value: { location },
+      value: { location, resumeUrl, timezone, deskStatus },
       updated_at: new Date().toISOString(),
     });
     if (err) setError(err.message);
@@ -381,9 +395,9 @@ function LocationEditor() {
           <MapPin size={16} className="text-[#7FE7FF]" />
         </div>
         <div>
-          <h2 className="text-lg font-semibold">Location</h2>
+          <h2 className="text-lg font-semibold">Location &amp; Resume</h2>
           <p className="text-xs text-white/40">
-            Shown in the contact section.
+            Location shown in Contact; resume URL used by Hero and Footer download links.
           </p>
         </div>
       </div>
@@ -391,13 +405,31 @@ function LocationEditor() {
       {!loaded ? (
         <Loader2 size={18} className="animate-spin text-[#7FE7FF]" />
       ) : (
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-          <div className="flex-1">
+        <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             <Field
               label="Location text"
               value={location}
               onChange={setLocation}
               placeholder="Toronto, Canada"
+            />
+            <Field
+              label="Resume PDF URL"
+              value={resumeUrl}
+              onChange={setResumeUrl}
+              placeholder="/maya-chen-resume.pdf or https://..."
+            />
+            <Field
+              label="IANA Timezone (live hero clock)"
+              value={timezone}
+              onChange={setTimezone}
+              placeholder="America/Toronto"
+            />
+            <Field
+              label="Desk status (hero & contact)"
+              value={deskStatus}
+              onChange={setDeskStatus}
+              placeholder="Building design tooling"
             />
           </div>
           <Btn variant="primary" onClick={save} disabled={busy}>
@@ -406,6 +438,270 @@ function LocationEditor() {
           </Btn>
         </div>
       )}
+    </div>
+  );
+}
+
+export function WritingManager() {
+  const [posts, setPosts] = useState<WritingPostItem[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let cancelled = false;
+    supabase
+      .from('site_settings')
+      .select('value')
+      .eq('key', 'writing')
+      .maybeSingle()
+      .then(({ data, error: err }) => {
+        if (cancelled) return;
+        if (err) setError(err.message);
+        else {
+          const v = data?.value as { posts?: WritingPostItem[] } | null;
+          setPosts(Array.isArray(v?.posts) ? v.posts : []);
+        }
+        setLoaded(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const save = async (next: WritingPostItem[]) => {
+    setBusy(true);
+    setSaved(false);
+    setError('');
+    const { error: err } = await supabase.from('site_settings').upsert({
+      key: 'writing',
+      value: { posts: next },
+      updated_at: new Date().toISOString(),
+    });
+    if (err) setError(err.message);
+    else setSaved(true);
+    setBusy(false);
+  };
+
+  const addPost = () => {
+    setPosts((p) => [
+      ...p,
+      {
+        id: `post-${Date.now()}`,
+        cat: 'Engineering',
+        date: '2026',
+        read: '5 min',
+        title: '',
+        text: '',
+        body: '',
+        url: '',
+      },
+    ]);
+  };
+
+  const updatePost = (id: string, patch: Partial<WritingPostItem>) => {
+    setPosts((p) => p.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+  };
+
+  const removePost = (id: string) => {
+    setPosts((p) => p.filter((item) => item.id !== id));
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-[#4F8BFF]/25 to-[#8A5CFF]/15">
+            <BookOpen size={18} className="text-[#7FE7FF]" />
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold">Writing &amp; Process</h2>
+            <p className="text-xs text-white/40">
+              Manage Notes from the desk articles (empty hides the Writing section).
+            </p>
+          </div>
+        </div>
+        <div className="flex gap-2">
+          <Btn onClick={addPost}>
+            <Plus size={13} />
+            Add article
+          </Btn>
+          <Btn variant="primary" onClick={() => save(posts)} disabled={busy}>
+            {busy ? <Loader2 size={12} className="animate-spin" /> : null}
+            {saved ? 'Saved' : 'Save articles'}
+          </Btn>
+        </div>
+      </div>
+
+      <ErrorBanner message={error} />
+
+      {!loaded ? (
+        <Loader2 size={20} className="animate-spin text-[#7FE7FF]" />
+      ) : posts.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-white/10 px-4 py-8 text-center text-sm text-white/40">
+          No articles yet. Click &ldquo;Add article&rdquo; to publish your first note.
+        </div>
+      ) : (
+        <div className="flex flex-col gap-4">
+          {posts.map((post) => (
+            <div key={post.id} className="rounded-2xl glass-card p-4 space-y-3">
+              <div className="grid gap-3 sm:grid-cols-3">
+                <Field
+                  label="Category"
+                  value={post.cat}
+                  onChange={(v) => updatePost(post.id, { cat: v })}
+                  placeholder="Design Systems"
+                />
+                <Field
+                  label="Date"
+                  value={post.date}
+                  onChange={(v) => updatePost(post.id, { date: v })}
+                  placeholder="Mar 2025"
+                />
+                <Field
+                  label="Read time"
+                  value={post.read}
+                  onChange={(v) => updatePost(post.id, { read: v })}
+                  placeholder="6 min"
+                />
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field
+                  label="Title"
+                  value={post.title}
+                  onChange={(v) => updatePost(post.id, { title: v })}
+                  placeholder="Article title"
+                />
+                <Field
+                  label="External URL (optional)"
+                  value={post.url ?? ''}
+                  onChange={(v) => updatePost(post.id, { url: v })}
+                  placeholder="https://..."
+                />
+              </div>
+              <TextArea
+                label="Summary"
+                rows={2}
+                value={post.text}
+                onChange={(v) => updatePost(post.id, { text: v })}
+                placeholder="Short summary..."
+              />
+              <TextArea
+                label="Full article body (optional, opens in-site reader when External URL is blank)"
+                rows={5}
+                value={post.body ?? ''}
+                onChange={(v) => updatePost(post.id, { body: v })}
+                placeholder="Write paragraphs separated by blank lines. Use ## Heading for subheadings and > Quote for callouts."
+              />
+              <div className="flex justify-end">
+                <Btn variant="danger" onClick={() => removePost(post.id)}>
+                  <Trash2 size={12} />
+                  Remove
+                </Btn>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <ProcessEditor />
+    </div>
+  );
+}
+
+function ProcessEditor() {
+  const [steps, setSteps] = useState<ProcessStepItem[]>(DEFAULT_PROCESS_STEPS);
+  const [loaded, setLoaded] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let cancelled = false;
+    supabase
+      .from('site_settings')
+      .select('value')
+      .eq('key', 'process')
+      .maybeSingle()
+      .then(({ data, error: err }) => {
+        if (cancelled) return;
+        if (err) setError(err.message);
+        else {
+          const v = data?.value as { steps?: ProcessStepItem[] } | null;
+          if (Array.isArray(v?.steps) && v.steps.length > 0) {
+            setSteps(v.steps);
+          }
+        }
+        setLoaded(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const save = async () => {
+    setBusy(true);
+    setSaved(false);
+    setError('');
+    const { error: err } = await supabase.from('site_settings').upsert({
+      key: 'process',
+      value: { steps },
+      updated_at: new Date().toISOString(),
+    });
+    if (err) setError(err.message);
+    else setSaved(true);
+    setBusy(false);
+  };
+
+  return (
+    <div className="rounded-2xl glass-card p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-[#4F8BFF]/25 to-[#8A5CFF]/15">
+            <Layers size={16} className="text-[#7FE7FF]" />
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold">Process steps</h2>
+            <p className="text-xs text-white/40">
+              4 steps shown in &ldquo;How I work&rdquo;.
+            </p>
+          </div>
+        </div>
+        <Btn variant="primary" onClick={save} disabled={busy || !loaded}>
+          {busy ? <Loader2 size={12} className="animate-spin" /> : null}
+          {saved ? 'Saved' : 'Save steps'}
+        </Btn>
+      </div>
+      <ErrorBanner message={error} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        {steps.map((step, i) => (
+          <div key={i} className="rounded-xl border border-white/10 bg-white/[0.02] p-3 space-y-2.5">
+            <Field
+              label={`Step 0${i + 1} title`}
+              value={step.title}
+              onChange={(v) =>
+                setSteps((s) => s.map((item, idx) => (idx === i ? { ...item, title: v } : item)))
+              }
+            />
+            <TextArea
+              label="Description"
+              rows={2}
+              value={step.text}
+              onChange={(v) =>
+                setSteps((s) => s.map((item, idx) => (idx === i ? { ...item, text: v } : item)))
+              }
+            />
+            <Field
+              label="Deliverable footer"
+              value={step.out}
+              onChange={(v) =>
+                setSteps((s) => s.map((item, idx) => (idx === i ? { ...item, out: v } : item)))
+              }
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { ContentProvider } from '@/components/providers/content-provider';
 import { Portfolio } from '@/components/portfolio';
 
@@ -17,6 +17,13 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  const navigate = useCallback((path: string) => {
+    if (window.location.pathname !== path || window.location.hash) {
+      window.history.pushState(null, '', path);
+    }
+    setPathname(path);
+  }, []);
+
   const isAdmin = pathname === '/ab-admin' || pathname.startsWith('/ab-admin/');
 
   return (
@@ -32,7 +39,7 @@ export function App() {
           <AdminPage />
         </Suspense>
       ) : (
-        <Portfolio />
+        <Portfolio pathname={pathname} onNavigate={navigate} />
       )}
     </ContentProvider>
   );

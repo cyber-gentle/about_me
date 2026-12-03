@@ -11,6 +11,7 @@ import {
   UserRound,
   Github,
   Link2,
+  BookOpen,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { MessagesInbox } from '@/components/admin/messages-inbox';
@@ -23,6 +24,7 @@ import {
   SkillsManager,
   TechStackManager,
   TestimonialsManager,
+  WritingManager,
 } from '@/components/admin/managers';
 
 const TABS = [
@@ -34,6 +36,7 @@ const TABS = [
   { id: 'testimonials', label: 'Testimonials', icon: Quote },
   { id: 'about', label: 'About', icon: UserRound },
   { id: 'github', label: 'GitHub', icon: Github },
+  { id: 'writing', label: 'Writing & Process', icon: BookOpen },
   { id: 'contact', label: 'Contact', icon: Link2 },
 ] as const;
 
@@ -122,6 +125,7 @@ export function AdminDashboard({ email }: { email: string }) {
         {tab === 'testimonials' && <TestimonialsManager />}
         {tab === 'about' && <AboutManager />}
         {tab === 'github' && <GithubManager />}
+        {tab === 'writing' && <WritingManager />}
         {tab === 'contact' && <ContactManager />}
       </main>
     </div>

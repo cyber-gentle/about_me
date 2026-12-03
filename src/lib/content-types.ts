@@ -105,6 +105,26 @@ export type MessageItem = {
   created_at: string;
 };
 
+export type WritingPostItem = {
+  id: string;
+  cat: string;
+  date: string;
+  read: string;
+  title: string;
+  text: string;
+  body?: string;
+  url?: string;
+};
+
+export type ProcessStepItem = {
+  title: string;
+  text: string;
+  out: string;
+};
+
 export type SiteSettings = {
   location?: string;
+  resumeUrl?: string;
+  timezone?: string;
+  deskStatus?: string;
 };

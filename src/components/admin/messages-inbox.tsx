@@ -4,6 +4,18 @@ import { supabase } from '@/lib/supabase';
 import type { MessageItem } from '@/lib/content-types';
 import { Btn, DeleteConfirm, ErrorBanner } from '@/components/admin/crud';
 
+function parseBriefMessage(raw: string) {
+  const match = raw.match(/^\[([^\]]+)\]\s*\n+([\s\S]*)$/);
+  if (!match) {
+    return { badges: [] as string[], body: raw };
+  }
+  const badges = match[1]
+    .split('|')
+    .map((part) => part.trim())
+    .filter(Boolean);
+  return { badges, body: match[2] };
+}
+
 export function MessagesInbox() {
   const [messages, setMessages] = useState<MessageItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -134,9 +146,28 @@ export function MessagesInbox() {
                         {date}
                       </span>
                     </div>
-                    <p className="whitespace-pre-wrap text-sm leading-relaxed text-white/60">
-                      {m.message}
-                    </p>
+                    {(() => {
+                      const { badges, body } = parseBriefMessage(m.message);
+                      return (
+                        <>
+                          {badges.length > 0 && (
+                            <div className="mb-2.5 flex flex-wrap gap-1.5">
+                              {badges.map((badge) => (
+                                <span
+                                  key={badge}
+                                  className="rounded-full border border-[#7FE7FF]/30 bg-[#7FE7FF]/10 px-2.5 py-0.5 font-mono text-[11px] text-[#7FE7FF]"
+                                >
+                                  {badge}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          <p className="whitespace-pre-wrap text-sm leading-relaxed text-white/60">
+                            {body}
+                          </p>
+                        </>
+                      );
+                    })()}
                     <div className="mt-3 flex gap-2">
                       <Btn
                         onClick={() => setRead(m, !m.read)}
