@@ -1,4 +1,5 @@
 import { supabase, supabaseConfigured } from '@/lib/supabase';
+import { PREVIEW_CONTENT } from '@/lib/preview-defaults';
 import type {
   AboutPillarItem,
   AboutStatItem,
@@ -71,6 +72,10 @@ export type SiteContent = {
 };
 
 export async function loadSiteContent(): Promise<SiteContent> {
+  if (!supabaseConfigured) {
+    return PREVIEW_CONTENT;
+  }
+
   const [
     techs,
     skills,

@@ -141,6 +141,71 @@ const SOCIAL_ICON: Record<string, IconName> = {
   twitter: 'twitter',
 };
 
+function renderProjectVisual(image: string) {
+  if (image === 'preview:atlas') {
+    return (
+      <div className="atlas-ui" aria-hidden="true">
+        <div className="atlas-map">
+          <span className="map-line line-one" />
+          <span className="map-line line-two" />
+          <span className="map-dot dot-one" />
+          <span className="map-dot dot-two" />
+          <span className="map-dot dot-three" />
+        </div>
+        <div className="atlas-card">
+          <span className="visual-kicker">UP NEXT</span>
+          <strong>Fushimi Inari</strong>
+          <span>Kyoto · 9:30 AM</span>
+        </div>
+      </div>
+    );
+  }
+  if (image === 'preview:relay') {
+    return (
+      <div className="relay-ui" aria-hidden="true">
+        <div className="relay-sidebar">
+          <span className="relay-logo">R</span>
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="relay-content">
+          <div className="relay-topline">
+            <span>Weekly pulse</span>
+            <i />
+          </div>
+          <div className="relay-stats">
+            <strong>82%</strong>
+            <span>Projects on track</span>
+          </div>
+          <div className="relay-chart">
+            {[38, 52, 44, 68, 58, 79, 88].map((height, idx) => (
+              <i key={idx} style={{ height: `${height}%` }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if (image === 'preview:tide') {
+    return (
+      <div className="tide-ui" aria-hidden="true">
+        <div className="tide-phone">
+          <span className="tide-notch" />
+          <div className="tide-screen">
+            <span className="visual-kicker">DEEP FOCUS</span>
+            <strong>24:18</strong>
+            <div className="tide-button">Pause</div>
+          </div>
+        </div>
+        <span className="tide-orbit orbit-one" />
+        <span className="tide-orbit orbit-two" />
+      </div>
+    );
+  }
+  return null;
+}
+
 export function Portfolio() {
   const {
     techs,
@@ -468,26 +533,28 @@ export function Portfolio() {
                     style={{ '--stack': index } as CSSProperties}
                   >
                     <div className={`project-visual tone-${index % 3}`}>
-                      {project.image ? (
-                        <div className="project-photo-frame">
-                          <img src={project.image} alt={project.title} />
-                        </div>
-                      ) : (
-                        <div
-                          className={`project-fallback-card ${
-                            index % 2 ? 'alt' : ''
-                          }`}
-                          aria-hidden="true"
-                        >
-                          <span className="visual-kicker">PROJECT {num}</span>
-                          <span className="project-fallback-title">
-                            {project.title}
-                          </span>
-                          <span className="visual-kicker">
-                            {project.tech.slice(0, 3).join(' · ') || 'CASE STUDY'}
-                          </span>
-                        </div>
-                      )}
+                      {renderProjectVisual(project.image) ??
+                        (project.image ? (
+                          <div className="project-photo-frame">
+                            <img src={project.image} alt={project.title} />
+                          </div>
+                        ) : (
+                          <div
+                            className={`project-fallback-card ${
+                              index % 2 ? 'alt' : ''
+                            }`}
+                            aria-hidden="true"
+                          >
+                            <span className="visual-kicker">PROJECT {num}</span>
+                            <span className="project-fallback-title">
+                              {project.title}
+                            </span>
+                            <span className="visual-kicker">
+                              {project.tech.slice(0, 3).join(' · ') ||
+                                'CASE STUDY'}
+                            </span>
+                          </div>
+                        ))}
                     </div>
                     <div className="project-info">
                       <span className="project-number">{num}</span>
