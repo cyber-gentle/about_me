@@ -69,6 +69,8 @@ if (githubGraph) {
 
       const note = document.querySelector('#github-graph-note');
       if (note) note.textContent = `${total.toLocaleString('en-US')} PUBLIC COMMITS IN THE LAST YEAR`;
+      const statTotal = document.querySelector('#gh-stat-total');
+      if (statTotal) statTotal.textContent = total.toLocaleString('en-US');
 
       const pad = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
       const cells = Array.from({ length: pad }, () => null).concat(days);
