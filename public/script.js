@@ -99,7 +99,8 @@ if (githubGraph) {
           const cell = document.createElement('span');
           if (day) {
             cell.className = `gh-cell l${day.level}`;
-            cell.title = `${day.count === 1 ? '1 commit' : `${day.count} commits`} on ${day.date}`;
+            cell.dataset.date = day.date;
+            cell.dataset.count = String(day.count);
           } else {
             cell.className = 'gh-cell gh-cell--empty';
             cell.setAttribute('aria-hidden', 'true');
@@ -108,11 +109,40 @@ if (githubGraph) {
         });
       });
 
+      const tooltip = document.createElement('div');
+      tooltip.className = 'gh-tooltip';
+      tooltip.setAttribute('aria-hidden', 'true');
+
       const wrap = document.createElement('div');
       wrap.className = 'gh-graph-wrap';
       wrap.appendChild(labels);
       wrap.appendChild(grid);
+      wrap.appendChild(tooltip);
       githubGraph.replaceChildren(wrap);
+
+      const formatDate = (iso) => {
+        const date = new Date(`${iso}T00:00:00Z`);
+        const weekdays = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+        return `${weekdays[date.getUTCDay()]} · ${monthNames[date.getUTCMonth()]} ${date.getUTCDate()} ${date.getUTCFullYear()}`;
+      };
+      grid.addEventListener('mouseover', (event) => {
+        const cell = event.target.closest('.gh-cell');
+        if (!cell || cell.classList.contains('gh-cell--empty')) {
+          tooltip.classList.remove('is-visible');
+          return;
+        }
+        const count = Number(cell.dataset.count);
+        const countLabel = count === 0 ? 'NO COMMITS' : count === 1 ? '1 COMMIT' : `${count} COMMITS`;
+        tooltip.innerHTML = `<span>${countLabel}</span>${formatDate(cell.dataset.date)}`;
+        tooltip.classList.add('is-visible');
+        const x = cell.offsetLeft + cell.offsetWidth / 2;
+        const half = tooltip.offsetWidth / 2;
+        const maxLeft = grid.scrollWidth - half - 2;
+        tooltip.style.left = `${Math.max(half, Math.min(x, maxLeft))}px`;
+        tooltip.style.top = `${cell.offsetTop}px`;
+        tooltip.classList.toggle('gh-tooltip--below', cell.offsetTop < 30);
+      });
+      grid.addEventListener('mouseleave', () => tooltip.classList.remove('is-visible'));
     })
     .catch(() => { /* keep static heatmap fallback */ });
 }
