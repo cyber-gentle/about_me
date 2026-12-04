@@ -55,3 +55,64 @@ if (githubStats) {
     })
     .catch(() => { /* keep static fallback values */ });
 }
+
+const githubGraph = document.querySelector('#github-graph');
+if (githubGraph) {
+  fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=last`)
+    .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+    .then((data) => {
+      const days = data && Array.isArray(data.contributions) ? data.contributions : [];
+      if (!days.length) return;
+      const total = data.total && Number.isFinite(data.total.lastYear)
+        ? data.total.lastYear
+        : days.reduce((sum, day) => sum + day.count, 0);
+
+      const note = document.querySelector('#github-graph-note');
+      if (note) note.textContent = `${total.toLocaleString('en-US')} PUBLIC COMMITS IN THE LAST YEAR`;
+
+      const pad = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
+      const cells = Array.from({ length: pad }, () => null).concat(days);
+      while (cells.length % 7 !== 0) cells.push(null);
+      const weeks = [];
+      for (let index = 0; index < cells.length; index += 7) weeks.push(cells.slice(index, index + 7));
+
+      const monthNames = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const labels = document.createElement('div');
+      labels.className = 'gh-graph-months';
+      labels.style.setProperty('--gh-weeks', String(weeks.length));
+      weeks.forEach((weekDays, weekIndex) => {
+        const span = document.createElement('span');
+        const firstDay = weekDays.find((day) => day);
+        if (weekIndex > 0 && firstDay) {
+          const date = new Date(`${firstDay.date}T00:00:00Z`);
+          if (date.getUTCDate() <= 7) span.textContent = monthNames[date.getUTCMonth()];
+        }
+        labels.appendChild(span);
+      });
+
+      const grid = document.createElement('div');
+      grid.className = 'gh-graph-grid';
+      grid.setAttribute('role', 'img');
+      grid.setAttribute('aria-label', `Heatmap of ${total.toLocaleString('en-US')} public GitHub commits over the last year`);
+      weeks.forEach((weekDays) => {
+        weekDays.forEach((day) => {
+          const cell = document.createElement('span');
+          if (day) {
+            cell.className = `gh-cell l${day.level}`;
+            cell.title = `${day.count === 1 ? '1 commit' : `${day.count} commits`} on ${day.date}`;
+          } else {
+            cell.className = 'gh-cell gh-cell--empty';
+            cell.setAttribute('aria-hidden', 'true');
+          }
+          grid.appendChild(cell);
+        });
+      });
+
+      const wrap = document.createElement('div');
+      wrap.className = 'gh-graph-wrap';
+      wrap.appendChild(labels);
+      wrap.appendChild(grid);
+      githubGraph.replaceChildren(wrap);
+    })
+    .catch(() => { /* keep static heatmap fallback */ });
+}
