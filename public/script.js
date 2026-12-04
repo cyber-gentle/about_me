@@ -148,3 +148,14 @@ if (githubGraph) {
     })
     .catch(() => { /* keep static heatmap fallback */ });
 }
+
+const homeContribStat = document.querySelector('#home-contrib-stat');
+if (homeContribStat) {
+  fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=last`)
+    .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+    .then((data) => {
+      const total = data && data.total ? data.total.lastYear : undefined;
+      if (Number.isFinite(total)) homeContribStat.textContent = total.toLocaleString('en-US');
+    })
+    .catch(() => { /* keep static fallback */ });
+}
