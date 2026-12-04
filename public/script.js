@@ -39,3 +39,19 @@ window.addEventListener('scroll', () => {
 updateProgress();
 const year = document.querySelector('#current-year');
 if (year) year.textContent = String(new Date().getFullYear());
+
+const GITHUB_USER = 'cyber-gentle';
+const githubStats = document.querySelector('#github-stats');
+if (githubStats) {
+  fetch(`https://api.github.com/users/${GITHUB_USER}`)
+    .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+    .then((user) => {
+      const bio = document.querySelector('#github-bio');
+      if (bio && user.bio) bio.textContent = user.bio;
+      [['repos', user.public_repos], ['followers', user.followers], ['following', user.following]].forEach(([key, value]) => {
+        const cell = githubStats.querySelector(`[data-gh="${key}"]`);
+        if (cell && Number.isFinite(value)) cell.textContent = String(value);
+      });
+    })
+    .catch(() => { /* keep static fallback values */ });
+}
