@@ -79,3 +79,4 @@ body{background-image:linear-gradient(to bottom,transparent 32px,rgba(25,21,16,.
 .case-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}.case-links a{display:inline-flex;min-height:35px;align-items:center;gap:9px;padding:0 13px;border:2px solid var(--ink);background:var(--white);font-size:8px;font-weight:800;letter-spacing:.08em;transition:transform .18s,box-shadow .18s}.case-links a:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}.case-links a span{color:var(--coral);font-size:12px}
 .contact-location{color:#555651;cursor:default}
 .stat strong b{font-weight:inherit;color:inherit}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:marquee 80s linear infinite!important}}
