@@ -1,0 +1,41 @@
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#primary-navigation');
+function setMenuOpen(open) {
+  if (!menuButton || !navigation) return;
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  navigation.classList.toggle('is-open', open);
+}
+menuButton?.addEventListener('click', () => setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
+navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenuOpen(false); });
+document.addEventListener('click', (event) => {
+  if (navigation?.classList.contains('is-open') && !navigation.contains(event.target) && !menuButton?.contains(event.target)) setMenuOpen(false);
+});
+
+const filterButtons = document.querySelectorAll('.filter-button');
+const skillCards = document.querySelectorAll('.skill-card');
+filterButtons.forEach((button) => button.addEventListener('click', () => {
+  const category = button.dataset.filter;
+  filterButtons.forEach((candidate) => {
+    const selected = candidate === button;
+    candidate.classList.toggle('is-selected', selected);
+    candidate.setAttribute('aria-pressed', String(selected));
+  });
+  skillCards.forEach((card) => { card.hidden = category !== 'all' && card.dataset.category !== category; });
+}));
+
+const progressBar = document.querySelector('#scroll-progress-bar');
+let scrollQueued = false;
+function updateProgress() {
+  const range = document.documentElement.scrollHeight - window.innerHeight;
+  const value = range > 0 ? window.scrollY / range * 100 : 0;
+  if (progressBar) progressBar.style.width = `${Math.max(0, Math.min(100, value))}%`;
+  scrollQueued = false;
+}
+window.addEventListener('scroll', () => {
+  if (!scrollQueued) { window.requestAnimationFrame(updateProgress); scrollQueued = true; }
+}, { passive: true });
+updateProgress();
+const year = document.querySelector('#current-year');
+if (year) year.textContent = String(new Date().getFullYear());
