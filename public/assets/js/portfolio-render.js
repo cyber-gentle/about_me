@@ -156,7 +156,7 @@
     if (!Array.isArray(items)) return;
     const statusOf = (s) => s.status || (s.learning ? 'learning' : 'learned');
     const visible = items.filter((s) => statusOf(s) !== 'planned');
-    const groups = [['learned','USING NOW'],['used_learning','USED IN A PROJECT · STILL LEARNING'],['learning','CURRENTLY LEARNING']];
+    const groups = [['learned','USING NOW'],['used_learning','LEARNING'],['learning','CURRENTLY LEARNING']];
     const grid = one('#skill-grid');
     if (grid) {
       grid.replaceChildren();
@@ -169,7 +169,7 @@
           const h=el('h3','skill-tech-heading'); const image=safeUrl(s.logoUrl)||(/^[a-z0-9-]+\.svg$/i.test(s.localLogo||'')?`/assets/tech-logos/${s.localLogo}`:'');
           if(image){const icon=el('span','skill-tech-icon');const img=el('img');img.src=image;img.alt='';img.setAttribute('aria-hidden','true');img.loading='lazy';icon.append(img);h.append(icon);}
           h.append(document.createTextNode(s.title||'Skill'));card.append(h);
-          if(status!=='learned')card.append(el('span','skill-learning',status==='used_learning'?'USED IN A PROJECT · STILL LEARNING':'CURRENTLY LEARNING'));
+          if(status!=='learned')card.append(el('span','skill-learning',status==='used_learning'?'LEARNING':'CURRENTLY LEARNING'));
           card.append(el('p','',s.description||''));const foot=el('div','skill-card-foot');foot.append(el('span','',s.footer||''),el('b','',s.abbreviation||''));card.append(foot);grid.append(card);
         });
       });
@@ -186,7 +186,7 @@
       });
     }
     const home=one('.home-skills-grid');
-    if(home){home.replaceChildren();visible.slice(0,6).forEach((s)=>{const card=el('div','home-skill');const image=safeUrl(s.logoUrl)||(/^[a-z0-9-]+\.svg$/i.test(s.localLogo||'')?`/assets/tech-logos/${s.localLogo}`:'');if(image){const img=el('img');img.src=image;img.alt='';img.width=30;img.height=30;card.append(img);}card.append(el('strong','',s.title||'Skill'),el('span','',statusOf(s)==='used_learning'?'USED IN A PROJECT · STILL LEARNING':statusOf(s)==='learning'?'CURRENTLY LEARNING':(s.footer||'')));home.append(card);});}
+    if(home){home.replaceChildren();visible.slice(0,6).forEach((s)=>{const card=el('div','home-skill');const image=safeUrl(s.logoUrl)||(/^[a-z0-9-]+\.svg$/i.test(s.localLogo||'')?`/assets/tech-logos/${s.localLogo}`:'');if(image){const img=el('img');img.src=image;img.alt='';img.width=30;img.height=30;card.append(img);}card.append(el('strong','',s.title||'Skill'),el('span','',statusOf(s)==='used_learning'?'LEARNING':statusOf(s)==='learning'?'CURRENTLY LEARNING':(s.footer||'')));home.append(card);});}
   }
   function notes(items) {
     if (!Array.isArray(items)) return;
