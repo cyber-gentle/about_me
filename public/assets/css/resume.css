@@ -27,3 +27,5 @@
 .resume-side-block ul { padding-left: 18px; margin: 0; }
 .resume-side-block > a { display: inline-block; margin-top: 5px; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
 @media (max-width: 700px) { .resume-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-bottom: 55px; } .resume-aside { display: grid; grid-template-columns: minmax(0, 1fr); } .resume-actions .button { justify-content: center; } }
+
+.resume-cert-link { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
