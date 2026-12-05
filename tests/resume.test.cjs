@@ -5,6 +5,7 @@ const html = fs.readFileSync('public/resume/index.html','utf8');
 (async () => {
   const dom = new JSDOM(html,{url:'http://localhost/resume/',runScripts:'outside-only'}), w=dom.window, d=w.document;
   assert.match(d.querySelector('h1').textContent,/My experience/);
+  assert.match(d.querySelector('[aria-labelledby=resume-education]').textContent,/Full Stack AI Engineer Programme/);
   assert.match(d.querySelector('.resume-side-card').textContent,/Junior Backend Engineer \| Full-Stack AI Engineering Trainee/);
   assert.match(d.querySelector('.resume-side-card').textContent,/Computer Science student/);
   assert.equal(d.querySelector('a[download]').getAttribute('href'),'/Abraham-David-Resume.pdf');
