@@ -1,5 +1,12 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#primary-navigation');
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => document.body.classList.add('is-fonts-ready'));
+} else {
+  document.body.classList.add('is-fonts-ready');
+}
+
 function setMenuOpen(open) {
   if (!menuButton || !navigation) return;
   menuButton.setAttribute('aria-expanded', String(open));
