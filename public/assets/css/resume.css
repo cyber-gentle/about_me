@@ -1,6 +1,5 @@
 .resume-intro { padding-bottom: 50px; }
 .resume-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.resume-open { border: 1.5px solid var(--ink); background: transparent; }
 .resume-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .42fr); gap: clamp(32px, 7vw, 100px); padding-bottom: 80px; }
 .resume-section { padding: 30px 0 34px; border-top: 2px solid var(--ink); }
 .resume-section-label, .resume-side-kicker { font-size: 9px; font-weight: 800; letter-spacing: .13em; }
