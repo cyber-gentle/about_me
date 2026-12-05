@@ -254,9 +254,9 @@
       "title": "SQLite",
       "category": "data",
       "status": "learned",
-      "description": "",
+      "description": "Using SQLite and Turso to store and query budget data in Spendly.",
       "abbreviation": "SQLite",
-      "footer": "",
+      "footer": "SQL · DATA · SPENDLY",
       "learning": false,
       "localLogo": "",
       "logoUrl": ""
@@ -266,9 +266,9 @@
       "title": "Gemini API",
       "category": "web",
       "status": "learned",
-      "description": "",
+      "description": "Integrating Gemini in Spendly to explain spending and assist with budget changes.",
       "abbreviation": "Gemini API",
-      "footer": "",
+      "footer": "AI · API · SPENDLY",
       "learning": false,
       "localLogo": "",
       "logoUrl": ""
