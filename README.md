@@ -37,6 +37,8 @@ Open `http://localhost:8000/` for the static site or `/admin/` for the admin. A 
 
 ## Content and security
 
+- The portfolio and admin offer Light, Dark and System themes. The browser remembers the selection locally; on the same origin the choice is shared across both. Separate preview ports use separate browser storage.
+
 - With the configured public Supabase URL and publishable key in `public/assets/js/supabase-config.js`, the site reads the existing Supabase tables. Static content remains if requests fail.
 - `/admin/` signs in using the existing authorized Supabase Auth account. Never commit passwords, Supabase secret/service-role keys or Turnstile secrets. Only public keys belong in browser configuration.
 - Testimonials and their submission form are enabled via `SHOW_TESTIMONIAL`. Submitted testimonials are pending until admin approval. **The existing public insert policy has no effective spam protection**, so monitor and review submissions. The contact form is disabled until Turnstile, server-only keys and rate limiting are configured and tested. New submissions use the separate protected `portfolio_inquiries` inbox; the existing shared inbox and its open insert policy remain unchanged.
