@@ -8,7 +8,7 @@
   function apply() {
     document.documentElement.dataset.theme=preference==='system'?(media?.matches?'dark':'light'):preference;
     document.documentElement.dataset.themePreference=preference;
-    document.querySelectorAll('[data-theme-select]').forEach(select=>{select.value=preference;});
+    document.querySelectorAll('[data-theme-choice]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===preference)));
   }
   function change(value) {
     if(!choices.includes(value))return;
@@ -20,18 +20,24 @@
   if(media?.addEventListener)media.addEventListener('change',()=>{if(preference==='system')apply();});
   else if(media?.addListener)media.addListener(()=>{if(preference==='system')apply();});
   window.addEventListener('storage',event=>{if(event.key===key){preference=choices.includes(event.newValue)?event.newValue:'system';apply();}});
-  function control(className) {
-    const label=document.createElement('label'); label.className=`theme-control ${className}`;
-    const title=document.createElement('span');title.textContent='THEME';
-    const select=document.createElement('select');select.dataset.themeSelect='';select.setAttribute('aria-label','Color theme');
-    [['system','System'],['light','Light'],['dark','Dark']].forEach(([value,text])=>{const option=document.createElement('option');option.value=value;option.textContent=text;select.append(option);});
-    select.value=preference;select.addEventListener('change',()=>change(select.value));label.append(title,select);return label;
-  }
   function mount() {
-    const header=document.querySelector('.site-header'), nav=document.querySelector('.site-header .primary-nav'), admin=document.querySelector('.theme-admin .top');
-    if(header)header.append(control('theme-desktop'));
-    if(nav)nav.append(control('theme-mobile'));
-    if(admin){const group=document.createElement('div');group.className='admin-top-actions';const website=admin.querySelector('a[href="/"]:not(.brand)');if(website)group.append(website);group.append(control('theme-admin-control'));admin.append(group);}
+    const wrapper=document.createElement('div');wrapper.className='theme-float';
+    const trigger=document.createElement('button');trigger.type='button';trigger.className='theme-float-trigger';trigger.setAttribute('aria-label','Choose color theme');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','theme-panel');
+    const icon=document.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent='◐';trigger.append(icon);
+    const panel=document.createElement('div');panel.className='theme-panel';panel.id='theme-panel';panel.hidden=true;panel.setAttribute('role','group');panel.setAttribute('aria-label','Color theme');
+    const title=document.createElement('p');title.textContent='APPEARANCE';panel.append(title);
+    function setOpen(open,restoreFocus=false){panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(restoreFocus)trigger.focus();}
+    [['light','Light','☀'],['dark','Dark','☾'],['system','System','◐']].forEach(([value,text,symbol])=>{
+      const button=document.createElement('button');button.type='button';button.className='theme-option';button.dataset.themeChoice=value;
+      const icon=document.createElement('span');icon.className='theme-option-icon';icon.setAttribute('aria-hidden','true');icon.textContent=symbol;
+      const label=document.createElement('span');label.textContent=text;
+      const mark=document.createElement('span');mark.className='theme-option-mark';mark.setAttribute('aria-hidden','true');mark.textContent='✓';
+      button.append(icon,label,mark);button.addEventListener('click',()=>{change(value);setOpen(false,true);});panel.append(button);
+    });
+    trigger.addEventListener('click',()=>setOpen(panel.hidden));
+    document.addEventListener('click',event=>{if(!wrapper.contains(event.target))setOpen(false);});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){event.preventDefault();setOpen(false,true);}});
+    wrapper.append(panel,trigger);document.body.append(wrapper);apply();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();

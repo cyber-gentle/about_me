@@ -1,17 +1,21 @@
-/* The same preference is used by the portfolio and admin on the same origin. */
-.theme-control{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:800 9px/1.2 system-ui,sans-serif;letter-spacing:.08em}
-.theme-control select{width:auto;min-width:78px;min-height:34px;padding:4px 5px;border:1.5px solid var(--ink);border-radius:0;background:var(--white,#fffefa);color:var(--ink);font:700 10px/1.2 system-ui,sans-serif;cursor:pointer}
-.theme-control select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.theme-mobile{display:none}
-.admin-top-actions{display:flex;align-items:center;gap:20px}
-.theme-admin .theme-control select{background:var(--paper)}
-@media(min-width:701px) and (max-width:1100px){.theme-desktop>span{display:none}.theme-desktop select{min-width:66px;font-size:9px}.site-header .nav-item{padding-inline:5px;gap:4px}.site-header .header-actions{gap:4px;padding-left:5px}.site-header .header-actions a{padding-inline:6px}}
-@media(max-width:700px){.theme-desktop{display:none}.theme-mobile{display:flex;justify-content:space-between;min-height:46px;padding:5px 13px;border-top:1px solid var(--line)}.theme-mobile select{min-width:110px}.admin-top-actions{gap:10px}.theme-admin .top{flex-wrap:wrap;gap:12px}}
+/* Floating appearance control, shared by the portfolio and admin. */
+.theme-float{position:fixed;z-index:80;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:system-ui,-apple-system,sans-serif}
+.theme-float-trigger{display:grid;place-items:center;width:48px;height:48px;padding:0;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:25px;line-height:1;cursor:pointer}
+.theme-float-trigger:hover{transform:translate(-1px,-1px)}
+.theme-float-trigger:focus-visible,.theme-option:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.theme-panel{width:160px;padding:11px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.theme-panel[hidden]{display:none!important}
+.theme-panel p{margin:0 6px 8px;font-size:9px;font-weight:800;letter-spacing:.12em}
+.theme-option{display:flex;width:100%;align-items:center;gap:10px;padding:9px 7px;border:0;background:transparent;color:var(--ink);text-align:left;font:700 12px/1.2 system-ui,sans-serif;cursor:pointer}
+.theme-option:hover,.theme-option[aria-pressed="true"]{background:var(--yellow)}
+.theme-option-icon{width:17px;font-size:15px;text-align:center}
+.theme-option-mark{visibility:hidden;margin-left:auto}
+.theme-option[aria-pressed="true"] .theme-option-mark{visibility:visible}
+@media(max-width:700px){.theme-float{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.theme-float-trigger{width:44px;height:44px}}
 
 html[data-theme="dark"]{color-scheme:dark;--paper:#191b1c;--paper-2:#232526;--ink:#f3eee2;--muted:#c4bfb3;--line:#55544f;--yellow:#5c4b15;--coral:#ff9b86;--mint:#315044;--white:#292b2b}
 html[data-theme="dark"] body{background-color:var(--paper);background-image:linear-gradient(to bottom,transparent 31px,rgba(255,255,255,.045) 32px,transparent 33px)}
 html[data-theme="dark"] .site-header{background:rgba(25,27,28,.97)}
-html[data-theme="dark"] .theme-control select{background:#292b2b;color:#f3eee2}
 html[data-theme="dark"] .brand-badge,html[data-theme="dark"] .photo-sticker--bottom{background:#a24b38;color:#fff}
 html[data-theme="dark"] .hero-photo-wrap,html[data-theme="dark"] .resume-inline{background:var(--white)}
 html[data-theme="dark"] .photo-caption{background:rgba(25,27,28,.9);color:var(--ink)}
@@ -42,7 +46,5 @@ html[data-theme="dark"] .github-avatar{mix-blend-mode:normal}
 html[data-theme="dark"] .home-build-card h3 span,html[data-theme="dark"] .case-copy h3 span{color:#ffd4c9}
 html[data-theme="dark"] .home-build-card>a:hover{color:#ffd4c9}
 html[data-theme="dark"] .contact-section .section-kicker{color:var(--ink)}
-@media(min-width:1101px){.site-header{grid-template-columns:auto 1fr auto auto}.site-header>.theme-desktop{padding-left:12px}}
-@media(min-width:701px) and (max-width:1100px){.site-header>.theme-desktop{grid-column:1/-1;justify-self:end;padding:5px 0}.theme-desktop>span{display:inline}}
 html[data-theme="dark"] .hero-name-card{background:rgba(40,42,42,.85)}
 html[data-theme="dark"] .stats{background:rgba(255,255,255,.03)}
