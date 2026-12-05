@@ -200,7 +200,7 @@
     {
       "abbreviation": "LX",
       "category": "infra",
-      "description": "Basic understanding of Linux, including command-line navigation and file management.",
+      "description": "Command-line navigation and file management with Linux.",
       "footer": "LINUX · COMMAND LINE · BASICS",
       "learning": false,
       "localLogo": "linux.svg",
