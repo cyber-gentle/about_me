@@ -6,6 +6,7 @@ const html = fs.readFileSync('public/resume/index.html','utf8');
   const dom = new JSDOM(html,{url:'http://localhost/resume/',runScripts:'outside-only'}), w=dom.window, d=w.document;
   assert.match(d.querySelector('h1').textContent,/My experience/);
   assert.match(d.querySelector('.resume-side-card').textContent,/Junior Backend Engineer \| Full-Stack AI Engineering Trainee/);
+  assert.match(d.querySelector('.resume-side-card').textContent,/Computer Science student/);
   assert.equal(d.querySelector('a[download]').getAttribute('href'),'/Abraham-David-Resume.pdf');
   assert.equal(d.querySelector('.resume-open'),null);
   assert.match(fs.readFileSync('public/Abraham-David-Resume.pdf').subarray(0,5).toString(),/^%PDF-/);
