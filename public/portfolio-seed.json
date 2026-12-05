@@ -200,13 +200,13 @@
     {
       "abbreviation": "LX",
       "category": "infra",
-      "description": "Learning Linux command-line tools, file management and practical workflows for working with servers.",
-      "footer": "SHELL · SYSTEMS · SERVERS",
-      "learning": true,
+      "description": "Basic understanding of Linux, including command-line navigation and file management.",
+      "footer": "LINUX · COMMAND LINE · BASICS",
+      "learning": false,
       "localLogo": "linux.svg",
       "logoUrl": null,
       "title": "Linux",
-      "status": "learning"
+      "status": "learned"
     },
     {
       "abbreviation": "GIT",
