@@ -258,7 +258,7 @@
       "abbreviation": "SQLite",
       "footer": "SQL · DATA · SPENDLY",
       "learning": false,
-      "localLogo": "",
+      "localLogo": "sqlite.svg",
       "logoUrl": ""
     },
     {
@@ -270,7 +270,7 @@
       "abbreviation": "Gemini API",
       "footer": "AI · API · SPENDLY",
       "learning": false,
-      "localLogo": "",
+      "localLogo": "gemini.svg",
       "logoUrl": ""
     },
     {
