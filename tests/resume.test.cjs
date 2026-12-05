@@ -10,6 +10,7 @@ const html = fs.readFileSync('public/resume/index.html','utf8');
   assert.match(d.querySelector('.resume-side-card').textContent,/Junior Backend Engineer \| Full-Stack AI Engineering Trainee/);
   assert.match(d.querySelector('.resume-side-card').textContent,/Computer Science student/);
   assert.equal(d.querySelector('a[download]').getAttribute('href'),'/Abraham-David-Resume.pdf');
+  assert.doesNotMatch(d.querySelector('a[download]').textContent,/\(PDF\)/);
   assert.equal(d.querySelector('.resume-open'),null);
   assert.match(fs.readFileSync('public/Abraham-David-Resume.pdf').subarray(0,5).toString(),/^%PDF-/);
   w.PORTFOLIO_SUPABASE={url:'https://example.supabase.co',anonKey:'sb_publishable_test'};
