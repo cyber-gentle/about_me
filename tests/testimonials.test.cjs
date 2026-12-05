@@ -28,7 +28,7 @@ async function page(path, records) {
   w.PORTFOLIO_SUPABASE={url:'https://example.supabase.co',anonKey:'sb_publishable_test'};w.supabase={createClient:()=>client};
   const content=structuredClone(seed);content.projects.forEach((x,i)=>x.id='p'+i);content.skills.forEach((x,i)=>x.id='s'+i);content.testimonials=structuredClone(reviews);
   w.PortfolioData={loadWithClient:async()=>({content,updatedAt:'old-version'})};w.confirm=()=>true;w.eval(read('public/admin/admin.js'));await delay();
-  [...d.querySelectorAll('#tabs button')].find(x=>x.textContent==='WHAT PEOPLE SAY').click();assert.equal(d.querySelectorAll('#editor .card').length,2);
+  [...d.querySelectorAll('#tabs button')].find(x=>x.textContent==='TESTIMONIALS').click();assert.equal(d.querySelectorAll('#editor .card').length,2);
   d.querySelectorAll('#editor .card')[0].querySelectorAll('.card-actions button')[2].click();
   assert.equal(d.querySelectorAll('#editor .card').length,1);
   d.querySelector('#editor .add').click();let cards=d.querySelectorAll('#editor .card');assert.equal(cards.length,2);

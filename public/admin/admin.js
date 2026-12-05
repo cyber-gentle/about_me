@@ -7,7 +7,7 @@
   if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.url || '') || !config.anonKey || !window.supabase) { show('#setup', true); return; }
   const client = window.supabase.createClient(config.url, config.anonKey, {auth: {persistSession: true, autoRefreshToken: true}});
   const state = {data: null, updatedAt: null, dirty: false, tab: 'profile', deleted: {projects: [], skills: [], testimonials: []}, persisted: {projects: new Set(), skills: new Set(), testimonials: new Set()}, changed: new Set()};
-  const sections = [['profile','Profile'],['testimonials','What people say'],['contact','Contact'],['projects','Projects'],['skills','Skills'],['notes','Notes'],['messages','Messages']];
+  const sections = [['profile','Profile'],['testimonials','Testimonials'],['contact','Contact'],['projects','Projects'],['skills','Skills'],['notes','Notes'],['messages','Messages']];
   const message = (text) => { $('#app-status').textContent = text || ''; };
   const markDirty = () => { state.dirty = true; state.changed.add(state.tab); message('Unsaved changes'); };
   const specs = {
