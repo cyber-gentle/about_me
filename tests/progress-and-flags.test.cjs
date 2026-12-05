@@ -21,3 +21,16 @@ const sleep=()=>new Promise(r=>setTimeout(r,40));
   [...d.querySelectorAll('#tabs button')].find(x=>x.textContent==='SKILLS').click();const select=[...d.querySelectorAll('select')].find(x=>[...x.options].some(o=>o.value==='planned'));assert.equal(select.value,'planned');select.value='learning';select.dispatchEvent(new w.Event('input',{bubbles:true}));d.querySelector('#save').click();await sleep();assert.equal(fn,'save_portfolio_admin_v3');assert.equal(captured.p_data.skills[0].status,'learning');assert.deepEqual(Array.from(captured.p_data._changedSections),['skills']);dom.window.close();
   console.log('Skill statuses, planned visibility, feature flags and admin save passed');
 })().catch(e=>{console.error(e);process.exit(1)});
+
+// The current public configuration enables the testimonial navigation and form.
+{
+  const dom = new JSDOM(read('public/testimonials/index.html'), {url:'http://localhost/testimonials/',runScripts:'outside-only'});
+  const w=dom.window; w.fetch=async()=>({ok:false});
+  w.eval(read('public/assets/js/supabase-config.js'));
+  w.eval(read('public/assets/js/script.js'));
+  w.eval(read('public/assets/js/testimonial-submit.js'));
+  assert.equal(w.document.querySelector('#primary-navigation a[href="/testimonials/"]').hidden,false);
+  assert.equal(w.document.querySelector('#testimonials-public').hidden,false);
+  assert.equal(w.document.querySelector('#testimonial-form button').disabled,false);
+  dom.window.close();
+}
