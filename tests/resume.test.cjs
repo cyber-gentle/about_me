@@ -1,0 +1,25 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {JSDOM} = require('jsdom');
+const html = fs.readFileSync('public/resume/index.html','utf8');
+(async () => {
+  const dom = new JSDOM(html,{url:'http://localhost/resume/',runScripts:'outside-only'}), w=dom.window, d=w.document;
+  assert.match(d.querySelector('h1').textContent,/My experience/);
+  assert.equal(d.querySelector('a[download]').getAttribute('href'),'/Abraham-David-Resume.pdf');
+  assert.equal(d.querySelector('.resume-open').target,'_blank');
+  assert.match(fs.readFileSync('public/Abraham-David-Resume.pdf').subarray(0,5).toString(),/^%PDF-/);
+  w.PORTFOLIO_SUPABASE={url:'https://example.supabase.co',anonKey:'sb_publishable_test'};
+  w.PortfolioData={loadPublic:async()=>({profile:{resumeUrl:'https://example.org/new-resume.pdf'},skills:[{title:'Go',status:'learned'},{title:'Private planned skill',status:'planned'},{title:'TypeScript',status:'used_learning'}]})};
+  w.eval(fs.readFileSync('public/assets/js/portfolio-render.js','utf8')); await new Promise(r=>setTimeout(r,20));
+  assert.equal(d.querySelector('a[download]').href,'https://example.org/new-resume.pdf');
+  assert.equal(d.querySelector('.resume-open').href,'https://example.org/new-resume.pdf');
+  assert.equal(d.querySelector('.resume-button').getAttribute('href'),'/resume/');
+  assert.match(d.querySelector('#resume-skills').textContent,/TypeScript/);
+  assert.doesNotMatch(d.querySelector('#resume-skills').textContent,/Private planned skill/);
+  for (const page of ['','about','work','skills','notes','testimonials','contact']) {
+    const source=fs.readFileSync(`public/${page ? page+'/' : ''}index.html`,'utf8'), doc=new JSDOM(source).window.document;
+    assert.equal(doc.querySelector('.resume-button').getAttribute('href'),'/resume/');
+    assert.equal(doc.querySelector('.resume-nav-item').getAttribute('href'),'/resume/');
+  }
+  dom.window.close();console.log('Resume page, links, PDF and skill visibility passed');
+})().catch(e=>{console.error(e);process.exit(1)});

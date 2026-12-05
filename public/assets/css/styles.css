@@ -144,3 +144,8 @@ body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2
 /* Keep timeline tags on multiple lines inside the available column. */
 .timeline, .timeline-item > div { min-width: 0; }
 .timeline-tags { flex-wrap: wrap; }
+
+/* The resume is a header action on desktop and a menu item on mobile. */
+.resume-nav-item { display: none; }
+.resume-button[aria-current="page"] { box-shadow: 2px 2px 0 var(--ink); }
+@media (max-width:700px) { .resume-nav-item { display: flex; } }

@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {JSDOM} = require('jsdom');
-const pages = ['', 'about', 'work', 'skills', 'notes', 'testimonials', 'contact', 'admin'];
+const pages = ['', 'about', 'work', 'skills', 'notes', 'testimonials', 'contact', 'resume', 'admin'];
 for (const page of pages) {
   const html = path.join('public',page,'index.html');
   const dom = new JSDOM(fs.readFileSync(html,'utf8'));

@@ -35,6 +35,6 @@ async function test(route) {
   dom.window.close();console.log('Supabase render OK /'+(route?route+'/':''));
 }
 (async()=>{
-  for(const route of ['', 'about','work','skills','notes','testimonials','contact'])await test(route);
+  for(const route of ['', 'about','work','skills','notes','testimonials','contact','resume'])await test(route);
   const dom=new JSDOM(fs.readFileSync('public/index.html','utf8'),{url:'http://localhost/',runScripts:'outside-only'});let called=false;dom.window.fetch=()=>{called=true;throw Error('Unexpected request')};dom.window.eval(fs.readFileSync('public/assets/js/portfolio-render.js','utf8'));assert.equal(called,false);assert.ok(dom.window.document.querySelector('.hero-statement').textContent.trim());dom.window.close();
 })().catch(e=>{console.error(e);process.exit(1)});
