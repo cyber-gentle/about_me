@@ -1,6 +1,6 @@
 # Abraham David — portfolio
 
-A static portfolio with a same-site Supabase admin, an optional Vercel contact function. This version is on the local `portfolio-home-refresh` branch; it has not been pushed or deployed.
+A static portfolio with a same-site Supabase admin, an optional Vercel contact function. This version is on the local `portfolio_v1.2` branch; it has not been pushed or deployed.
 
 ## Structure
 
