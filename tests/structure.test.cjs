@@ -23,3 +23,12 @@ for (const page of pages) {
   dom.window.close();
 }
 console.log('Page URLs and local asset references passed');
+
+{
+  const notes=new JSDOM(fs.readFileSync('public/notes/index.html','utf8')).window.document;
+  const notebook=[...notes.querySelectorAll('.section-kicker')].find(el=>el.textContent.includes('THE NOTEBOOK'));
+  assert.equal(notebook.textContent.trim(),'THE NOTEBOOK');
+  assert.match(notes.querySelector('.route-intro .section-kicker').textContent,/04/);
+  const contact=new JSDOM(fs.readFileSync('public/contact/index.html','utf8')).window.document;
+  assert.equal(contact.querySelector('.route-intro .section-kicker').textContent.trim(),'LET’S TALK');
+}
