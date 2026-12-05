@@ -1,0 +1,48 @@
+# Abraham David — portfolio
+
+A static portfolio with a same-site Supabase admin, an optional Vercel contact function. This version is on the local `portfolio-home-refresh` branch; it has not been pushed or deployed.
+
+## Structure
+
+```text
+public/                    Website, served from the domain root
+  index.html               Home; other routes have their own index.html
+  about/ work/ skills/ notes/ testimonials/ contact/
+  admin/                   Supabase admin UI and its scoped CSS/JS
+  assets/css/              Shared site styles
+  assets/js/               Site scripts, integrations, public configuration
+  assets/tech-logos/       Technology icons
+  vendor/                  Vendored Supabase browser SDK and license
+  portfolio-seed.json      Bundled fallback for missing Supabase fields
+  favicon.svg, portrait, résumé  Existing public URLs retained for compatibility
+api/contact.js             Optional server-side Vercel contact function
+docs/                      Setup guides and project notes
+supabase/sql-history/      Records of SQL already applied to the existing project
+tests/                     Automated checks
+```
+
+The SQL history files are reference records, not a fresh-install script or Supabase CLI migrations. They have already been applied to the existing project; review and back up the database before any new migration.
+
+## Local development and tests
+
+Requires Node.js 20 or newer for the root tests. From the repository root:
+
+```sh
+npm ci
+npm test
+python3 -m http.server 8000 --directory public
+```
+
+Open `http://localhost:8000/` for the static site or `/admin/` for the admin. A static server does not run `api/contact.js`; Vercel is needed to test that server function.
+
+## Content and security
+
+- With the configured public Supabase URL and publishable key in `public/assets/js/supabase-config.js`, the site reads the existing Supabase tables. Static content remains if requests fail.
+- `/admin/` signs in using the existing authorized Supabase Auth account. Never commit passwords, Supabase secret/service-role keys or Turnstile secrets. Only public keys belong in browser configuration.
+- Testimonials are hidden from the website via `SHOW_TESTIMONIAL` by default. If enabled, submitted testimonials are pending until admin approval. **The existing public insert policy has no effective spam protection**, so monitor and review submissions. The contact form is disabled until Turnstile, server-only keys and rate limiting are configured and tested. New submissions use the separate protected `portfolio_inquiries` inbox; the existing shared inbox and its open insert policy remain unchanged.
+- Planned skills are hidden from portfolio pages but are not private: the source data is publicly readable. The portfolio-specific skill list is stored separately from the shared `tech_stack` table after its first admin save.
+- See `docs/SUPABASE-SETUP.md` for the existing-project mapping, moderation, privacy, database limitations and deployment checklist.
+
+## Deployment
+
+Deploy a preview first and check the existing Vercel project settings: the static website must serve `public/`, and the repository-root `api/` must be included if the optional contact function is enabled. Test actual login, saving, uploads, authorization and testimonial submissions before promoting to production. No deployment configuration was changed as part of this reorganization.

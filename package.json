@@ -1,0 +1,15 @@
+{
+  "name": "abraham-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static portfolio, Supabase admin, and test tooling",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "23.2.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

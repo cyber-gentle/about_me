@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {JSDOM}=require('jsdom');
+const read=p=>fs.readFileSync(p,'utf8');
+const seed=JSON.parse(read('public/portfolio-seed.json'));
+const sleep=()=>new Promise(r=>setTimeout(r,40));
+(async()=>{
+  let dom=new JSDOM(read('public/skills/index.html'),{url:'http://localhost/skills/',runScripts:'outside-only'}),w=dom.window,d=w.document;
+  w.PORTFOLIO_SUPABASE={url:'https://example.supabase.co',anonKey:'sb_publishable_test'};
+  const skills=[{id:'one',name:'JavaScript',short:'JS'},{id:'two',name:'TypeScript',short:'TS'},{id:'three',name:'Docker',short:'DK'}];
+  w.fetch=async u=>({ok:true,json:async()=>String(u).includes('portfolio-seed')?seed:String(u).includes('site_settings?')?[{value:{},updated_at:'now'}]:String(u).includes('tech_stack?')?skills:[]});
+  w.eval(read('public/assets/js/portfolio-data.js'));w.eval(read('public/assets/js/script.js'));w.eval(read('public/assets/js/portfolio-render.js'));await sleep();
+  const text=d.querySelector('#skill-grid').textContent;assert.match(text,/USING NOW/);assert.match(text,/USED IN A PROJECT · STILL LEARNING/);assert.match(text,/CURRENTLY LEARNING/);assert.doesNotMatch(text,/React Router/);assert.doesNotMatch(d.querySelector('#skill-grid').textContent,/\bNode\.js\b/);assert.equal(d.querySelectorAll('.skill-card').length,7);
+  let model=w.PortfolioData.compose({portfolioSkills:[{id:'one',title:'Secret planned',status:'planned'},{id:'two',title:'Published',status:'learned'}]},[],[],[],seed);assert.equal(model.skills.length,2);assert.equal(model.skills[0].status,'planned');dom.window.close();
+  for(const active of [false,true]){
+    dom=new JSDOM(read('public/testimonials/index.html'),{url:'http://localhost/testimonials/',runScripts:'outside-only'});w=dom.window;d=w.document;w.PORTFOLIO_FEATURES={SHOW_TESTIMONIAL:active};w.fetch=async()=>({ok:false});w.eval(read('public/assets/js/script.js'));assert.equal(d.querySelector('#testimonials-public').hidden,!active);assert.equal(d.querySelector('#testimonials-unavailable').hidden,active);assert.equal(d.querySelector('#primary-navigation a[href="/testimonials/"]').hidden,!active);dom.window.close();
+  }
+  const profile=structuredClone(seed);profile.projects.forEach((p,i)=>p.id='p'+i);profile.skills=[{id:'10000000-0000-4000-8000-000000000001',title:'React',category:'web',status:'planned'}];profile.testimonials=[];let captured,fn;
+  const client={auth:{getSession:async()=>({data:{session:{user:{email:'admin@example.com'}}}}),signOut:async()=>({})},rpc:async(name,args)=>{if(name==='is_admin')return {data:true,error:null};fn=name;captured=args;return {data:'new',error:null}}};
+  dom=new JSDOM(read('public/admin/index.html'),{url:'http://localhost/admin/',runScripts:'outside-only'});w=dom.window;d=w.document;w.PORTFOLIO_SUPABASE={url:'https://example.supabase.co',anonKey:'sb_publishable_test'};w.supabase={createClient:()=>client};w.PortfolioData={loadWithClient:async()=>({content:profile,updatedAt:'old'})};w.eval(read('public/admin/admin.js'));await sleep();
+  [...d.querySelectorAll('#tabs button')].find(x=>x.textContent==='SKILLS').click();const select=[...d.querySelectorAll('select')].find(x=>[...x.options].some(o=>o.value==='planned'));assert.equal(select.value,'planned');select.value='learning';select.dispatchEvent(new w.Event('input',{bubbles:true}));d.querySelector('#save').click();await sleep();assert.equal(fn,'save_portfolio_admin_v3');assert.equal(captured.p_data.skills[0].status,'learning');assert.deepEqual(Array.from(captured.p_data._changedSections),['skills']);dom.window.close();
+  console.log('Skill statuses, planned visibility, feature flags and admin save passed');
+})().catch(e=>{console.error(e);process.exit(1)});

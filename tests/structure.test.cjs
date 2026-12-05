@@ -1,0 +1,25 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {JSDOM} = require('jsdom');
+const pages = ['', 'about', 'work', 'skills', 'notes', 'testimonials', 'contact', 'admin'];
+for (const page of pages) {
+  const html = path.join('public',page,'index.html');
+  const dom = new JSDOM(fs.readFileSync(html,'utf8'));
+  const d = dom.window.document;
+  for (const node of d.querySelectorAll('script[src], link[href], a[href], img[src]')) {
+    const value = node.getAttribute('src') || node.getAttribute('href');
+    if (!value || !value.startsWith('/') || value.startsWith('//')) continue;
+    const pathname = value.split(/[?#]/)[0];
+    const target = path.join('public', pathname);
+    const resolved = fs.existsSync(target) && fs.statSync(target).isDirectory() ? path.join(target,'index.html') : target;
+    assert.ok(fs.existsSync(resolved), `${html}: ${value} not found at ${resolved}`);
+  }
+  if (page !== 'admin') {
+    const nav = d.querySelector('#primary-navigation');
+    assert.ok(nav, `${html}: missing navigation`);
+    assert.equal(nav.querySelectorAll('a[href="/testimonials/"]').length, 1, `${html}: testimonials link`);
+  }
+  dom.window.close();
+}
+console.log('Page URLs and local asset references passed');

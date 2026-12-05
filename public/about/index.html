@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#fbfaf5" />
   <meta name="description"
-    content="About Abraham David, a Full-Stack AI Engineer building thoughtful digital products." />
+    content="About Abraham David, a Full-Stack AI Engineer building useful software in Go and Python." />
   <title>About — Abraham David</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,8 +14,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Handjet:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Just+Me+Again+Down+Here&family=Bowlby+One+SC&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
-  <script src="/script.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/supabase-config.js" defer></script><script src="/assets/js/portfolio-data.js" defer></script><script src="/assets/js/script.js" defer></script><script src="/assets/js/portfolio-render.js" defer></script>
 </head>
 
 <body><a class="skip-link" href="#main">Skip to content</a>
@@ -28,7 +28,7 @@
           aria-hidden="true">⌂</span> HOME</a><a class="nav-item is-active" href="/about/" aria-current="page"><span
           aria-hidden="true">♙</span> ABOUT</a><a class="nav-item" href="/work/"><span aria-hidden="true">▦</span>
         BUILDS</a><a class="nav-item" href="/skills/"><span aria-hidden="true">◆</span> SKILLS</a><a class="nav-item"
-        href="/notes/"><span aria-hidden="true">▤</span> NOTES</a><a class="nav-item contact-nav-item"
+        href="/notes/"><span aria-hidden="true">▤</span> NOTES</a><a class="nav-item" href="/testimonials/" hidden><span aria-hidden="true">✳</span> TESTIMONIALS</a><a class="nav-item contact-nav-item"
         href="/contact/"><span aria-hidden="true">♥</span> CONTACT</a></nav>
     <div class="header-actions"><a class="resume-button" href="/Abraham-David-Resume.pdf" download><span
           aria-hidden="true">↓</span> RESUME</a><a class="contact-button" href="/contact/"><span
@@ -36,9 +36,10 @@
   </header>
   <main id="main" class="inner-page">
     <header class="route-intro page-wrap">
-      <div class="section-kicker"><span>01</span><span>ABOUT ME</span><i></i></div>
+      <div class="section-kicker"><b>ABOUT ME</b><i></i></div>
       <h1>Curiosity into<br /><span>useful software.</span></h1>
       <p>I’m a Full-Stack AI Engineer drawn to the space between a promising idea and a product people can rely on.</p>
+      <p class="about-opportunity">Seeking a remote internship in backend or full-stack development, with a focus on Go and Python.</p>
       <div class="route-intro-note">PROFILE / THOUGHTFUL BY DESIGN · USEFUL BY NATURE</div>
     </header>
     <section class="about-section page-wrap" aria-labelledby="about-title">
@@ -46,37 +47,33 @@
         <h2 id="about-title">I make the<br />complex feel<br /><span>possible.</span></h2>
         <div class="about-content">
           <p class="about-lead">Good software starts with a real problem, gets better when the details feel human.</p>
-          <p>I build backend systems and web apps in Go and JavaScript through project-based training drawn to the space
-            between a promising idea and a product people can rely on, from the first rough sketch to the final polish.
-          </p>
+          <p>I build backend systems and web apps in Go, Python and JavaScript through project-based training, from the first rough sketch to the final polish.</p>
         </div>
       </div>
       <div class="about-notes">
         <article>
           <h3>PASSION <span>✳</span></h3>
-          <p>I’m obsessed with performance, developer experience, and elegant architecture. Every millisecond matters,
-            and so does every line of code I write.</p>
+          <p>I care about clean code, readable APIs and software that works reliably.</p>
         </article>
         <article>
           <h3>JOURNEY <span>✳</span></h3>
-          <p>Started with Go and distributed systems, and have been building cloud-native applications ever since.</p>
+          <p>Started with Go through the 01Edu curriculum and now build applications with databases, payments and AI features.</p>
         </article>
         <article>
           <h3>CURRENT FOCUS <span>✳</span></h3>
-          <p>Learning through peer reviews and collaborative projects in the 01Edu curriculum—shipping production-ready
-            software with peers.</p>
+          <p>Learning through peer reviews and collaborative projects in the 01Edu curriculum, and building real projects with peers.</p>
         </article>
       </div>
       <div class="about-stats" aria-label="Quick stats">
-        <div><strong>1<span>+</span></strong><em>YEARS LEARNING</em></div>
-        <div><strong><span id="gh-stat-total">1,819</span><span>+</span></strong><em>GITHUB CONTRIBUTIONS — LIVE</em>
+        <div><strong class="years-learning">1<span>+</span></strong><em>YEARS LEARNING</em></div>
+        <div><strong><span id="gh-stat-total">Unavailable</span></strong><em>GITHUB CONTRIBUTIONS — LIVE</em>
         </div>
       </div>
       <div class="about-tags"><span>CURIOUS BY DEFAULT</span><b>✳</b><span>CAREFUL BY DESIGN</span><b>✳</b><span>BUILT
           TO BE USEFUL</span></div>
     </section>
     <section class="github-section section-rule page-wrap" aria-labelledby="github-title">
-      <div class="section-kicker"><span>02</span><span>ON GITHUB</span><i></i></div>
+      <div class="section-kicker"><b>ON GITHUB</b><i></i></div>
       <div class="github-grid">
         <h2 id="github-title">SHIPPED IN<br /><span>THE OPEN.</span></h2>
         <div class="github-card" id="github-card"><img class="github-avatar"
@@ -104,9 +101,8 @@
           </div>
         </div>
         <figure class="github-graph" id="github-graph-figure">
-          <figcaption>PUBLIC COMMIT ACTIVITY — LIVE</figcaption>
-          <div class="github-graph-body" id="github-graph"><img src="https://ghchart.rshah.org/ff684d/cyber-gentle"
-              alt="Contribution heatmap of Abraham David's public GitHub commits over the past year" loading="lazy" />
+          <figcaption>GITHUB CONTRIBUTION ACTIVITY — LIVE</figcaption>
+          <div class="github-graph-body" id="github-graph"><p class="github-graph-loading">Loading GitHub activity…</p>
           </div>
           <p class="github-graph-note" id="github-graph-note">LIVE FROM GITHUB · CORAL = MORE COMMITS</p>
         </figure>
@@ -114,7 +110,7 @@
     </section>
     <section class="experience-section section-rule page-wrap" aria-labelledby="experience-title">
       <div class="experience-intro">
-        <div class="section-kicker"><span>03</span><span>THE JOURNEY SO FAR</span></div>
+        <div class="section-kicker"><b>EDUCATION &amp; LEARNING</b></div>
         <h2 id="experience-title">MAKE.<br /><span>LEARN.</span><br />REPEAT.</h2>
         <p>Turning curiosity into useful software—one project at a time.</p>
       </div>
@@ -124,11 +120,8 @@
           <div>
             <p class="timeline-title">B.Sc. Computer Science</p>
             <p class="timeline-subtitle">UNIVERSITY OF THE PEOPLE · PASADENA, CA — REMOTE</p>
-            <p>Pursuing an accredited B.Sc. in Computer Science with a focus on distributed systems, algorithms, and
-              operating systems—building engineering skills through project-based coursework and remote global
-              collaboration.</p>
-            <div class="timeline-tags"><span>PYTHON</span><span>ALGORITHMS</span><span>DISTRIBUTED
-                SYSTEMS</span><span>DATABASES</span></div>
+            <p>Studying Computer Science, with coursework in programming, algorithms and data structures, through remote project-based learning.</p>
+            <div class="timeline-tags"><span>PYTHON</span><span>ALGORITHMS</span><span>DATA STRUCTURES</span></div>
           </div>
         </article>
         <article class="timeline-item"><span class="timeline-date">2026 — PRESENT</span><span
@@ -136,29 +129,23 @@
           <div>
             <p class="timeline-title">Full-Stack AI Engineering Trainee</p>
             <p class="timeline-subtitle">LEARN2EARN (TALENT NATION) · NIGERIA</p>
-            <p>Selected for an intensive, peer-to-peer full-stack and AI engineering fellowship powered by the 01Edu
-              curriculum—building production-ready software, system utilities, and AI-integrated applications from
-              scratch in a collaborative, project-based environment.</p>
-            <div class="timeline-tags"><span>GO</span><span>JAVASCRIPT</span><span>LINUX</span><span>AI
-                ENGINEERING</span></div>
+            <p>Peer-to-peer, project-based training in the 01Edu curriculum. I build Go and Python projects, including system utilities and AI-integrated applications, and take part in peer code reviews.</p>
+            <div class="timeline-tags"><span>GO</span><span>PYTHON</span><span>GIT</span><span>AI INTEGRATION</span></div>
           </div>
         </article>
-        <article class="timeline-item"><span class="timeline-date">2026 — PRESENT</span><span
+        <article class="timeline-item"><span class="timeline-date">OCT 2026 — FEB 2027</span><span
             class="timeline-dot timeline-dot--outline"></span>
           <div>
             <p class="timeline-title">Software Engineering Trainee</p>
             <p class="timeline-subtitle">TS ACADEMY · NIGERIA — REMOTE</p>
-            <p>Intensive, hands-on training in end-to-end software development—frontend architecture, backend APIs, and
-              database design—building and deploying full-stack web applications with industry-standard workflows and
-              agile best practices.</p>
-            <div class="timeline-tags"><span>JAVASCRIPT</span><span>REACT</span><span>NODE.JS</span><span>SQL</span>
+            <p>Full-stack software development training covering the following curriculum technologies and tools, including database, testing and deployment options.</p>
+            <div class="timeline-tags"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span><span>REACT</span><span>REACT ROUTER</span><span>GIT</span><span>GITHUB</span><span>NODE.JS</span><span>NPM</span><span>EXPRESS.JS</span><span>SQL</span><span>MONGODB OR POSTGRESQL</span><span>JWT</span><span>POSTMAN</span><span>RENDER</span><span>VERCEL</span><span>NETLIFY</span><span>JEST / MOCHA</span><span>TYPESCRIPT</span><span>DOCKER</span>
             </div>
           </div>
         </article>
       </div>
     </section>
-    <section class="education-section section-rule page-wrap" aria-labelledby="education-title">
-      <div class="section-kicker"><span>04</span><span>EDUCATION &amp; LEARNING</span></div>
+    <section class="education-section page-wrap" aria-labelledby="education-title">
       <div class="education-grid">
         <h2 id="education-title">ALWAYS<br /><span>IN PROGRESS.</span></h2>
         <div>
@@ -168,18 +155,6 @@
               &amp; responsible use</span><span>✦ &nbsp; Product craft &amp; usability</span></div>
         </div>
         <div class="learning-seal" aria-hidden="true"><span>LEARN</span><b>✳</b><span>MAKE</span></div>
-      </div>
-    </section>
-    <section class="testimonial-section section-rule page-wrap" aria-labelledby="testimonial-title">
-      <div class="section-kicker"><span>05</span><span>WHAT PEOPLE SAY</span><i></i></div>
-      <h2 id="testimonial-title">KIND WORDS<br /><span>FROM THE WORK.</span></h2>
-      <div class="testimonial-card">
-        <blockquote>Working with Abraham was a seamless experience from start to finish. He consistently delivered
-          high-quality work ahead of schedule, communicated proactively at every stage, and quickly adapted whenever
-          requirements shifted. Any team would be lucky to have him.</blockquote>
-        <div class="testimonial-who"><span class="testimonial-badge" aria-hidden="true">MM</span>
-          <div><strong>MUBARAK MOHAMMED</strong><span>PROJECT MANAGER</span></div><b aria-hidden="true">✳</b>
-        </div>
       </div>
     </section>
     <nav class="page-next page-wrap" aria-label="Next portfolio page"><span>CONTINUE THE INDEX</span><a

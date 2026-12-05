@@ -47,6 +47,6 @@ Keep the runtime static on port 3000 and keep publication disabled.
 
 - `public/index.html`: concise home/identity.
 - `public/about/index.html`, `public/work/index.html`, `public/skills/index.html`, `public/notes/index.html`, `public/contact/index.html`: five independent content pages.
-- `public/styles.css`, `public/script.js`: shared scrapbook styling and responsive navigation/filter behavior.
+- `public/assets/css/styles.css`, `public/assets/js/script.js`: shared scrapbook styling and responsive navigation/filter behavior.
 - `public/manus-routes.json`: six page routes.
 - Existing root assets: portrait, résumé PDF, favicon.
