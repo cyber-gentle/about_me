@@ -80,3 +80,11 @@ body{background-image:linear-gradient(to bottom,transparent 32px,rgba(25,21,16,.
 .stat strong b{font-weight:inherit;color:inherit}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:marquee 80s linear infinite!important}}
 body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2,1) both}body.is-fonts-ready .hero-photo-wrap{animation:photo-pop .6s .2s both}
+
+/* Larger colored logos with open, unframed headings. */
+.skill-card h3.skill-tech-heading{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;width:max-content;max-width:100%;margin:0 0 11px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.skill-tech-icon{display:grid;width:42px;height:42px;flex:0 0 42px;place-items:center;border-radius:0;background:transparent}
+.skill-tech-icon img{display:block;width:42px;height:42px;object-fit:contain;filter:none}
+/* JSON remains a neutral mark; REST APIs is represented by its title, not a product logo. */
+.skill-card-top .skill-logo{display:block;width:42px;height:42px;flex:0 0 42px;object-fit:contain;filter:grayscale(1) contrast(1.12)}
+@media(max-width:700px){.skill-card h3.skill-tech-heading{gap:7px;font-size:12px}.skill-tech-icon,.skill-tech-icon img{width:34px;height:34px;flex-basis:34px}.skill-card-top .skill-logo{width:38px;height:38px;flex-basis:38px}}
