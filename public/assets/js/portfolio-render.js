@@ -81,24 +81,52 @@
     const email = typeof data.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ? data.email : '';
     if (email) all('a[href^="mailto:"]').forEach((a) => { a.href = `mailto:${email}`; if (a.classList.contains('contact-email') || a.classList.contains('home-contact-email')) a.textContent = `${email} ↗`; });
     [['github', 'a[href="https://github.com/cyber-gentle"]'], ['linkedin', 'a[href^="https://www.linkedin.com/"]']].forEach(([key, selector]) => { const u = safeUrl(data[key]); if (u) all(selector).forEach((a) => { a.href = u; if (a.classList.contains('contact-email')) a.textContent = `${key.toUpperCase()} ↗`; }); });
-    // Only enable after the shared message policy is secured and Turnstile is configured.
-    if (supabaseEnabled && sb.secureContactReady === true && /^[a-zA-Z0-9_-]+$/.test(sb.turnstileSiteKey || '') && one('.contact-content')) {
-      one('#contact-placeholder')?.remove();
-      supabaseContactForm(one('.contact-content'));
+    // Enable only after the protected inbox, Turnstile, rate limiting and deployment are verified.
+    if (supabaseEnabled && sb.secureContactReady === true && /^[a-zA-Z0-9_-]+$/.test(sb.turnstileSiteKey || '') && one('#contact-form-slot')) {
+      supabaseContactForm(one('#contact-form-slot'));
     }
   }
   function supabaseContactForm(container) {
-    const form = el('form', 'cms-contact-form');
-    [['name','Name','text'],['email','Email','email'],['message','Message','textarea']].forEach(([name,label,type]) => {
-      const wrapper = el('label','',label), input = el(type === 'textarea' ? 'textarea' : 'input'); input.name = name; if (type !== 'textarea') input.type = type; else input.rows = 5; input.required = true; input.maxLength = name === 'message' ? 5000 : name === 'email' ? 254 : 150; wrapper.append(input); form.append(wrapper);
+    const form=el('form','cms-contact-form contact-step-form'); form.setAttribute('aria-label','Contact form');
+    const caption=el('div','contact-step-caption'); caption.setAttribute('aria-live','polite');
+    const first=el('div','contact-form-step'), second=el('div','contact-form-step'); second.hidden=true;
+    const label=el('label','','Message'), text=el('textarea'); text.name='message'; text.rows=5; text.maxLength=5000; text.required=true; text.placeholder='Tell me about your idea…'; label.append(text);
+    const next=el('button','button button--dark','NEXT (1/2) ↗'); next.type='button'; first.append(label,next);
+    [['name','Name','text',150],['email','Email','email',254]].forEach(([name,title,type,max])=>{
+      const wrapper=el('label','',title),input=el('input');input.name=name;input.type=type;input.autocomplete=name;input.maxLength=max;input.required=true;wrapper.append(input);second.append(wrapper);
     });
-    const trap = el('label','cms-honeypot','Leave this field empty'); const trapInput = el('input'); trapInput.name = 'website'; trapInput.tabIndex = -1; trapInput.autocomplete = 'off'; trap.append(trapInput); form.append(trap);
-    const captcha = el('div','cms-captcha'); form.append(captcha); const submit = el('button','button button--yellow','SEND MESSAGE ↗'); submit.type='submit'; form.append(submit);
-    const status = el('p','cms-form-note','Your message will be sent to a private inbox.'); status.setAttribute('role','status'); status.setAttribute('aria-live','polite'); form.append(status); container.append(form);
-    let token = '', widget;
-    const render = () => { if (!window.turnstile) return; widget = window.turnstile.render(captcha,{sitekey:sb.turnstileSiteKey,callback:(value)=>{token=value;},'expired-callback':()=>{token='';},'error-callback':()=>{token='';status.textContent='Spam check unavailable. Please use the email link.';}}); };
-    if (window.turnstile) render(); else { const script=el('script'); script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; script.async=true; script.defer=true; script.onload=render; script.onerror=()=>{status.textContent='Spam check unavailable. Please use the email link.';}; document.head.append(script); }
-    form.addEventListener('submit',async(event)=>{event.preventDefault();if(!token){status.textContent='Please complete the spam check.';return;}submit.disabled=true;status.textContent='Sending…';try{const values=new FormData(form);const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:values.get('name'),email:values.get('email'),message:values.get('message'),website:values.get('website'),token})});const result=await response.json();if(!response.ok)throw new Error(result.error||'Unable to send.');form.reset();status.textContent='Message sent. Thank you!';}catch(error){status.textContent=error.message||'Unable to send. Please use email instead.';}finally{token='';if(window.turnstile && widget != null)window.turnstile.reset(widget);submit.disabled=false;}});
+    const trap=el('label','cms-honeypot','Leave this field empty'),trapInput=el('input');trapInput.name='website';trapInput.tabIndex=-1;trapInput.autocomplete='off';trap.append(trapInput);second.append(trap);
+    const captcha=el('div','cms-captcha');second.append(captcha);
+    const actions=el('div','contact-step-actions'),back=el('button','contact-back','← BACK'),submit=el('button','button button--dark','SEND (2/2) ↗');back.type='button';submit.type='submit';actions.append(back,submit);second.append(actions);
+    const status=el('p','cms-form-note');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+    form.append(caption,first,second,status);container.replaceChildren(form);
+    function showStep(step,focus) {
+      first.hidden=step!==1;second.hidden=step!==2;
+      caption.replaceChildren(document.createTextNode(step===1?'YOUR MESSAGE':'YOUR DETAILS'),el('span','',step===1?'01 / 02':'02 / 02'));
+      if(focus)(step===1?text:second.querySelector('input[name="name"]')).focus();
+    }
+    showStep(1,false);
+    let token='',widget,loaded=false;
+    const render=()=>{if(!window.turnstile || widget!=null)return;widget=window.turnstile.render(captcha,{sitekey:sb.turnstileSiteKey,callback:value=>{token=value;},'expired-callback':()=>{token='';},'error-callback':()=>{token='';status.textContent='Spam check unavailable. Please use the email link.';}});};
+    function loadCaptcha(){
+      if(loaded)return;loaded=true;
+      if(window.turnstile){render();return;}
+      const script=el('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.defer=true;script.onload=render;script.onerror=()=>{loaded=false;status.textContent='Spam check unavailable. Please use the email link.';};document.head.append(script);
+    }
+    next.addEventListener('click',()=>{if(!text.reportValidity())return;status.textContent='';showStep(2,true);loadCaptcha();});
+    back.addEventListener('click',()=>{status.textContent='';showStep(1,true);});
+    form.addEventListener('submit',async(event)=>{
+      event.preventDefault();if(!form.reportValidity())return;
+      if(!token){status.textContent='Please complete the spam check.';return;}
+      submit.disabled=true;next.disabled=true;back.disabled=true;status.textContent='Sending…';
+      try {
+        const values=new FormData(form);
+        const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:values.get('name'),email:values.get('email'),message:values.get('message'),website:values.get('website'),token})});
+        const result=await response.json();if(!response.ok)throw new Error(result.error||'Unable to send.');
+        form.reset();showStep(1,false);status.textContent='Message sent. Thank you!';
+      } catch(error) { status.textContent=error.message||'Unable to send. Please use email instead.'; }
+      finally {token='';if(window.turnstile && widget!=null)window.turnstile.reset(widget);submit.disabled=false;next.disabled=false;back.disabled=false;}
+    });
   }
   function projects(items) {
     if (!Array.isArray(items)) return;
