@@ -66,3 +66,11 @@ for (const page of ['about', 'work', 'notes', 'testimonials']) {
   assert.ok(about.body.textContent.includes(expected));
   assert.equal(JSON.parse(fs.readFileSync('public/portfolio-seed.json','utf8')).profile.focus,expected);
 }
+
+{
+  const about=new JSDOM(fs.readFileSync('public/about/index.html','utf8')).window.document;
+  const portrait=about.querySelector('.about-route-intro .about-intro-photo img');
+  assert.equal(portrait.getAttribute('src'),'/assets/about-portrait.jpg');
+  assert.equal(portrait.getAttribute('width'),'720');assert.equal(portrait.getAttribute('height'),'1036');
+  assert.ok(portrait.getAttribute('alt'));assert.ok(fs.existsSync('public/assets/about-portrait.jpg'));
+}

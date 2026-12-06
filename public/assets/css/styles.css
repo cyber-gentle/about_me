@@ -235,3 +235,13 @@ body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2
 
 /* Pair the decorative opening quote with a closing mark. */
 .testimonial-card blockquote::after { content:'”';color:var(--coral);font-family:var(--display);font-size:36px;line-height:0;vertical-align:-9px;margin-left:5px }
+
+/* Portrait alongside the About introduction, preserving its original proportions. */
+.about-route-intro { display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,300px);column-gap:clamp(24px,4vw,60px) }
+.about-route-intro > .section-kicker { grid-column:1 / -1 }
+.about-route-intro > h1,.about-route-intro > p,.about-route-intro > .route-intro-note { grid-column:1 }
+.about-route-intro > h1 { font-size:clamp(58px,8vw,125px) }
+.about-route-intro > .route-intro-note { justify-self:start }
+.about-intro-photo { grid-column:2;grid-row:2 / span 4;align-self:center;justify-self:end;width:100%;max-width:300px;margin:24px 4px 8px 0;border:2px solid var(--ink);background:var(--white);box-shadow:7px 7px 0 var(--yellow) }
+.about-intro-photo img { display:block;width:100%;height:auto }
+@media(max-width:800px) { .about-route-intro { display:block }.about-route-intro > h1 { font-size:clamp(52px,12vw,94px) }.about-intro-photo { width:min(100%,300px);margin:32px 7px 8px 0 } }
