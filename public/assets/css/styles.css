@@ -177,3 +177,7 @@ body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2
 .contact-side-links { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 30px; padding-top: 23px; border-top: 1px solid #666; }
 .contact-side-links .contact-email { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 700px) { .contact-layout { grid-template-columns: minmax(0, 1fr); padding-bottom: 54px; } .contact-form-card, .contact-side { padding: 25px; } }
+
+/* Group the Talent Nation curriculum without implying the topics are completed skills. */
+.timeline-topic-label { margin-top: 18px; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+.timeline-topic-label + .timeline-tags { margin-top: 8px; }

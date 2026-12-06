@@ -39,3 +39,11 @@ console.log('Page URLs and local asset references passed');
   assert.match(education.textContent,/curriculum covers/);
   for(const topic of ['PYTHON','JAVA','SQL','DATA STRUCTURES','MACHINE LEARNING','ALGORITHMS','AI'])assert.ok(education.textContent.includes(topic),`Missing curriculum topic ${topic}`);
 }
+
+{
+  const about=new JSDOM(fs.readFileSync('public/about/index.html','utf8')).window.document;
+  const entry=[...about.querySelectorAll('.timeline-item')].find(el=>el.textContent.includes('LEARN2EARN'));
+  assert.match(entry.textContent,/curriculum topics/);
+  assert.equal(entry.querySelectorAll('.timeline-topic-label').length,3);
+  for(const topic of ['NUMPY','FASTAPI','GITHUB ACTIONS','REACT TESTING LIBRARY','FIGMA'])assert.ok(entry.textContent.includes(topic),`Missing Talent Nation topic ${topic}`);
+}
