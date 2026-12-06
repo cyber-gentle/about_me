@@ -99,7 +99,7 @@ if (githubGraph) {
         : days.reduce((sum, day) => sum + day.count, 0);
 
       const note = document.querySelector('#github-graph-note');
-      if (note) note.textContent = `${total.toLocaleString('en-US')} PUBLIC CONTRIBUTIONS IN THE LAST YEAR`;
+      if (note) note.textContent = `${total.toLocaleString('en-US')} CONTRIBUTIONS IN THE LAST YEAR`;
       const statTotal = document.querySelector('#gh-stat-total');
       if (statTotal) statTotal.textContent = total.toLocaleString('en-US');
 
@@ -126,7 +126,7 @@ if (githubGraph) {
       const grid = document.createElement('div');
       grid.className = 'gh-graph-grid';
       grid.setAttribute('role', 'img');
-      grid.setAttribute('aria-label', `Heatmap of ${total.toLocaleString('en-US')} public GitHub contributions over the last year`);
+      grid.setAttribute('aria-label', `Heatmap of ${total.toLocaleString('en-US')} GitHub contributions over the last year`);
       weeks.forEach((weekDays) => {
         weekDays.forEach((day) => {
           const cell = document.createElement('span');
@@ -165,7 +165,7 @@ if (githubGraph) {
           return;
         }
         const count = Number(cell.dataset.count);
-        const countLabel = count === 0 ? 'NO COMMITS' : count === 1 ? '1 COMMIT' : `${count} COMMITS`;
+        const countLabel = count === 0 ? 'NO CONTRIBUTIONS' : count === 1 ? '1 CONTRIBUTION' : `${count} CONTRIBUTIONS`;
         tooltip.innerHTML = `<span>${countLabel}</span>${formatDate(cell.dataset.date)}`;
         tooltip.classList.add('is-visible');
         const x = cell.offsetLeft + cell.offsetWidth / 2;
