@@ -62,7 +62,6 @@
     if (!grid) return;
     grid.replaceChildren();
     const filters = document.querySelectorAll('.testimonial-filters button');
-    const selectors = one('.testimonial-stack-selectors');
     const pagination = one('.testimonial-pagination');
     const previous = one('[data-page="previous"]', pagination);
     const next = one('[data-page="next"]', pagination);
@@ -71,7 +70,6 @@
     let currentPage = 0, currentFilter = 'all';
     const renderList = () => {
       grid.replaceChildren();
-      selectors.replaceChildren();
       grid.style.setProperty('--stack-depth', '0');
       const shown = valid.filter((data) => currentFilter === 'all' || (currentFilter === 'other' ? !['client','colleague','collaborator'].includes(data.relationship) : data.relationship === currentFilter));
       const pageCount = Math.ceil(shown.length / pageSize);
@@ -83,21 +81,20 @@
       if (!shown.length) { grid.append(el('p','testimonials-empty', currentFilter === 'all' ? 'No testimonials to share just yet.' : 'No testimonials in this category yet.')); return; }
       const pageItems = shown.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
       grid.style.setProperty('--stack-depth', String(pageItems.length - 1));
-      const cards = [], buttons = [];
+      const cards = [];
       const focusCard = (index) => {
         cards.forEach((card, i) => { card.classList.toggle('is-focused',i === index); if (i !== index && card.tagName === 'DETAILS') card.open = false; });
-        buttons.forEach((button, i) => button.setAttribute('aria-pressed',String(i === index)));
       };
       pageItems.forEach((data, index) => {
         const isLong = data.quote.length > 180;
         const card=el(isLong ? 'details' : 'article','testimonial-card');
         card.style.setProperty('--stack-index',String(index));
         card.style.setProperty('--stack-delay',`${index * 110}ms`);
-        const button=el('button','testimonial-stack-selector',data.name); button.type='button'; button.setAttribute('aria-label',`Focus testimonial from ${data.name}`); button.setAttribute('aria-pressed','false');
-        buttons.push(button); cards.push(card);
-        button.addEventListener('mouseenter',()=>focusCard(index)); button.addEventListener('focus',()=>focusCard(index)); button.addEventListener('click',()=>focusCard(index));
-        card.addEventListener('mouseenter',()=>focusCard(index)); card.addEventListener('focusin',()=>focusCard(index));
-        selectors.append(button);
+        cards.push(card);
+        if (!isLong) { card.tabIndex=0; card.setAttribute('aria-label', `Testimonial from ${data.name}`); }
+        card.addEventListener('mouseenter',()=>focusCard(index));
+        card.addEventListener('focusin',()=>focusCard(index));
+        card.addEventListener('pointerdown',()=>focusCard(index));
         const summary=el(isLong ? 'summary' : 'div','testimonial-summary');
         const who=el('div','testimonial-who');
         const badge=el('span','testimonial-badge',initials(data)); badge.setAttribute('aria-hidden','true');

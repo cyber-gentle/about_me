@@ -213,10 +213,7 @@ body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2
 .testimonial-page-status { font:700 11px var(--sans);color:var(--ink) }
 
 /* Five overlapping testimonials with a visible header on each card. */
-.testimonial-stack-selectors { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px }
-.testimonial-stack-selector { border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 10px;font:700 11px var(--sans);cursor:pointer }
-.testimonial-stack-selector[aria-pressed="true"] { background:var(--yellow) }
-.testimonial-stack-selector:focus-visible { outline:3px solid var(--coral);outline-offset:3px }
+.testimonials-grid .testimonial-card:focus-visible { outline:3px solid var(--coral);outline-offset:3px }
 .testimonial-stack-window { overflow:hidden;padding:8px 8px 14px }
 .testimonials-grid { --stack-step-x:10px;--stack-step-y:62px;display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0 calc(var(--stack-depth, 0) * var(--stack-step-x) + 8px) calc(var(--stack-depth, 0) * var(--stack-step-y) + 8px) 0 }
 .testimonials-grid .testimonial-card { grid-area:1 / 1;position:relative;align-self:start;z-index:calc(var(--stack-index) + 1);transform:translate(calc(var(--stack-index) * var(--stack-step-x)),calc(var(--stack-index) * var(--stack-step-y)));animation:testimonial-arrive .55s ease-out backwards;animation-delay:var(--stack-delay);transition:transform .2s ease,box-shadow .2s ease }
