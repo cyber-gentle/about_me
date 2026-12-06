@@ -55,7 +55,7 @@ console.log('Page URLs and local asset references passed');
   assert.match(fs.readFileSync('public/assets/css/theme.css','utf8'),/\[data-theme="dark"\]\s+\.route-intro--readable h1 span\s*\{[^}]*text-shadow:\s*none/);
 }
 
-for (const page of ['about', 'work', 'notes']) {
+for (const page of ['about', 'work', 'notes', 'testimonials']) {
   const doc = new JSDOM(fs.readFileSync(`public/${page}/index.html`, 'utf8')).window.document;
   assert.ok(doc.querySelector('.route-intro--readable h1 span'), `${page} heading should use the readability styling`);
 }
