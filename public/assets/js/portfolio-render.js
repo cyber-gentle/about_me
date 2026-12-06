@@ -73,8 +73,21 @@
         const quote=one('.testimonial-quote',card), button=one('.testimonial-read-more',card);
         if (!quote || !button) return;
         const expanded=card.classList.contains('is-expanded');
-        if (expanded) card.classList.remove('is-expanded');
-        const overflow=quote.clientHeight > 0 && quote.scrollHeight > quote.clientHeight + 1;
+        card.classList.remove('is-expanded','is-short');
+        // Compare actual line-box heights, not scrollHeight: oversized decorative
+        // quote marks may paint outside a short quote without adding text lines.
+        const bounds=quote.getBoundingClientRect();
+        let overflow=false;
+        if (bounds.width > 0 && bounds.height > 0) {
+          const measure=quote.cloneNode(true);
+          measure.removeAttribute('id');
+          Object.assign(measure.style,{position:'fixed',left:'-10000px',top:'0',width:`${bounds.width}px`,visibility:'hidden',pointerEvents:'none',display:'block',overflow:'visible',height:'auto'});
+          measure.style.setProperty('-webkit-line-clamp','unset');
+          quote.parentNode.append(measure);
+          overflow=measure.getBoundingClientRect().height > bounds.height + 1;
+          measure.remove();
+        }
+        card.classList.toggle('is-short',!overflow);
         if (expanded && overflow) card.classList.add('is-expanded');
         button.hidden=!overflow;
         const isExpanded=card.classList.contains('is-expanded');

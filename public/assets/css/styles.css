@@ -228,7 +228,7 @@ body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2
 
 /* Clamp by actual rendered lines, so the limit adapts to screen size. */
 .testimonials-grid .testimonial-card blockquote.testimonial-quote { display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;white-space:pre-wrap;margin:12px 0 0;padding:0;border:0;font-size:14px;line-height:1.5 }
-.testimonials-grid .testimonial-card.is-expanded blockquote.testimonial-quote { display:block;-webkit-line-clamp:unset;overflow:visible }
+.testimonials-grid .testimonial-card.is-expanded blockquote.testimonial-quote,.testimonials-grid .testimonial-card.is-short blockquote.testimonial-quote { display:block;-webkit-line-clamp:unset;overflow:visible }
 .testimonial-read-more { border:0;background:transparent;color:var(--coral);padding:10px 0 0;font:700 10px var(--sans);letter-spacing:.08em;cursor:pointer }
 .testimonial-read-more[hidden] { display:none }
 .testimonial-read-more:focus-visible { outline:3px solid var(--coral);outline-offset:3px }
