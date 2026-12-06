@@ -211,3 +211,17 @@ body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2
 .testimonial-pagination button:disabled { opacity:.45;cursor:not-allowed }
 .testimonial-pagination button:focus-visible { outline:3px solid var(--coral);outline-offset:3px }
 .testimonial-page-status { font:700 11px var(--sans);color:var(--ink) }
+
+/* Five overlapping testimonials, arriving from the right as a stack. */
+.testimonial-stack-selectors { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px }
+.testimonial-stack-selector { border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 10px;font:700 11px var(--sans);cursor:pointer }
+.testimonial-stack-selector[aria-pressed="true"] { background:var(--yellow) }
+.testimonial-stack-selector:focus-visible { outline:3px solid var(--coral);outline-offset:3px }
+.testimonial-stack-window { overflow:hidden;padding:8px 8px 14px }
+.testimonials-grid { display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0 48px 48px 0 }
+.testimonials-grid .testimonial-card { grid-area:1 / 1;position:relative;align-self:start;z-index:calc(var(--stack-index) + 1);transform:translate(calc(var(--stack-index) * 10px),calc(var(--stack-index) * 10px));animation:testimonial-arrive .55s ease-out backwards;animation-delay:var(--stack-delay);transition:transform .2s ease,box-shadow .2s ease }
+.testimonials-grid .testimonial-card.is-focused { z-index:10;transform:translate(calc(var(--stack-index) * 10px),calc(var(--stack-index) * 10px - 4px));box-shadow:6px 7px 0 var(--coral) }
+.testimonials-grid .testimonials-empty { grid-area:1 / 1 }
+@keyframes testimonial-arrive { from { transform:translate(calc(100vw + 80px),calc(var(--stack-index) * 10px));opacity:0 } to { transform:translate(calc(var(--stack-index) * 10px),calc(var(--stack-index) * 10px));opacity:1 } }
+@media (prefers-reduced-motion:reduce) { .testimonials-grid .testimonial-card { animation:none;transition:none } }
+@media (max-width:700px) { .testimonials-grid { padding-right:36px;padding-bottom:40px }.testimonials-grid .testimonial-card { transform:translate(calc(var(--stack-index) * 7px),calc(var(--stack-index) * 8px)) }.testimonials-grid .testimonial-card.is-focused { transform:translate(calc(var(--stack-index) * 7px),calc(var(--stack-index) * 8px - 4px)) } }

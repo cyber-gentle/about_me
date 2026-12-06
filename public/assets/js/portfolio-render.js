@@ -62,6 +62,7 @@
     if (!grid) return;
     grid.replaceChildren();
     const filters = document.querySelectorAll('.testimonial-filters button');
+    const selectors = one('.testimonial-stack-selectors');
     const pagination = one('.testimonial-pagination');
     const previous = one('[data-page="previous"]', pagination);
     const next = one('[data-page="next"]', pagination);
@@ -70,6 +71,7 @@
     let currentPage = 0, currentFilter = 'all';
     const renderList = () => {
       grid.replaceChildren();
+      selectors.replaceChildren();
       const shown = valid.filter((data) => currentFilter === 'all' || (currentFilter === 'other' ? !['client','colleague','collaborator'].includes(data.relationship) : data.relationship === currentFilter));
       const pageCount = Math.ceil(shown.length / pageSize);
       currentPage = Math.max(0, Math.min(currentPage, pageCount - 1));
@@ -78,8 +80,21 @@
       next.disabled = currentPage >= pageCount - 1;
       pageStatus.textContent = pageCount ? `Page ${currentPage + 1} of ${pageCount}` : '';
       if (!shown.length) { grid.append(el('p','testimonials-empty', currentFilter === 'all' ? 'No testimonials to share just yet.' : 'No testimonials in this category yet.')); return; }
-      shown.slice(currentPage * pageSize, (currentPage + 1) * pageSize).forEach((data) => {
+      const pageItems = shown.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+      const cards = [], buttons = [];
+      const focusCard = (index) => {
+        cards.forEach((card, i) => { card.classList.toggle('is-focused',i === index); if (i !== index) card.open = false; });
+        buttons.forEach((button, i) => button.setAttribute('aria-pressed',String(i === index)));
+      };
+      pageItems.forEach((data, index) => {
         const card=el('details','testimonial-card');
+        card.style.setProperty('--stack-index',String(index));
+        card.style.setProperty('--stack-delay',`${index * 110}ms`);
+        const button=el('button','testimonial-stack-selector',data.name); button.type='button'; button.setAttribute('aria-label',`Focus testimonial from ${data.name}`); button.setAttribute('aria-pressed','false');
+        buttons.push(button); cards.push(card);
+        button.addEventListener('mouseenter',()=>focusCard(index)); button.addEventListener('focus',()=>focusCard(index)); button.addEventListener('click',()=>focusCard(index));
+        card.addEventListener('mouseenter',()=>focusCard(index)); card.addEventListener('focusin',()=>focusCard(index));
+        selectors.append(button);
         const summary=el('summary','testimonial-summary');
         const who=el('div','testimonial-who');
         const badge=el('span','testimonial-badge',initials(data)); badge.setAttribute('aria-hidden','true');
@@ -90,6 +105,7 @@
         summary.append(who,el('p','testimonial-excerpt',short),el('span','testimonial-expand-label','READ TESTIMONIAL'));
         card.append(summary,el('blockquote','',data.quote)); grid.append(card);
       });
+      focusCard(pageItems.length - 1);
     };
     filters.forEach((button) => button.addEventListener('click', () => {
       filters.forEach((item) => { const active=item===button; item.classList.toggle('is-selected',active); item.setAttribute('aria-pressed',String(active)); });
