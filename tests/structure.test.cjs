@@ -43,6 +43,8 @@ console.log('Page URLs and local asset references passed');
 {
   const about=new JSDOM(fs.readFileSync('public/about/index.html','utf8')).window.document;
   const entry=[...about.querySelectorAll('.timeline-item')].find(el=>el.textContent.includes('LEARN2EARN'));
+  assert.match(entry.textContent,/training in the Talent Nation curriculum/);
+  assert.doesNotMatch(entry.textContent,/01Edu/);
   assert.match(entry.textContent,/curriculum topics/);
   assert.equal(entry.querySelectorAll('.timeline-topic-label').length,3);
   for(const topic of ['NUMPY','FASTAPI','GITHUB ACTIONS','REACT TESTING LIBRARY','FIGMA'])assert.ok(entry.textContent.includes(topic),`Missing Talent Nation topic ${topic}`);
