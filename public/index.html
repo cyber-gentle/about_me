@@ -18,8 +18,12 @@
   html.portfolio-loading body>*:not(#page-loading){visibility:hidden}
   html.portfolio-loading #page-loading{display:flex;visibility:visible;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:var(--paper,#fbfaf5);color:var(--ink,#171717);font:700 12px system-ui,sans-serif;letter-spacing:.12em}
   #page-loading .loading-mark{display:grid;place-items:center;width:52px;height:52px;border:2px solid currentColor;border-radius:50%;background:var(--yellow,#ffdf58);letter-spacing:0;font-size:17px}
+  .page-loading-track{width:min(220px,70vw);height:8px;border:1px solid currentColor;background:var(--paper-2,#f5f2e8);overflow:hidden}
+  .page-loading-track::after{content:'';display:block;width:40%;height:100%;background:var(--coral,#ff684d);animation:page-loading-move 1.25s ease-in-out infinite}
+  @keyframes page-loading-move{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+  @media(prefers-reduced-motion:reduce){.page-loading-track::after{animation:none;transform:translateX(75%)}}
 </style><script>document.documentElement.classList.add('portfolio-loading');window.portfolioLoadState={timedOut:false,finished:false,finish:function(reason){if(this.finished)return;this.finished=true;this.timedOut=reason==='timeout';clearTimeout(this.timer);document.documentElement.classList.remove('portfolio-loading');if(reason){var warning=document.getElementById('page-load-warning');if(warning)warning.hidden=false;var loading=document.getElementById('testimonials-loading');if(loading)loading.textContent='Testimonials could not be loaded. Please refresh to try again.'}}};window.portfolioLoadState.timer=setTimeout(function(){window.portfolioLoadState.finish('timeout')},8000);</script></head>
-<body class="theme-public"><div id="page-load-warning" role="status" hidden>Latest content could not be loaded. Showing the saved page; refresh to try again.</div><div id="page-loading" role="status" aria-live="polite"><span class="loading-mark" aria-hidden="true">AD</span><span>LOADING PORTFOLIO…</span></div>
+<body class="theme-public"><div id="page-load-warning" role="status" hidden>Latest content could not be loaded. Showing the saved page; refresh to try again.</div><div id="page-loading" role="status" aria-live="polite"><span class="loading-mark" aria-hidden="true">AD</span><span>LOADING PORTFOLIO…</span><span class="page-loading-track" role="progressbar" aria-label="Loading portfolio"></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <header class="site-header" id="top">
