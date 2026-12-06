@@ -27,7 +27,7 @@ async function test(route) {
   const d=w.document;
   if(!route){assert.equal(d.querySelector('.hero-statement').textContent,'Edited hero');assert.equal(d.querySelectorAll('.home-build-card').length,2);assert.equal(d.querySelectorAll('.home-skill').length,6);const titles=[...d.querySelectorAll('.home-skill strong')].map(x=>x.textContent);assert.ok(titles.includes('Python'));assert.ok(!titles.includes('TypeScript'));assert.equal(new Set(titles).size,6)}
   if(route==='about'){assert.equal(d.querySelector('.about-content p:nth-child(2)').textContent,'Edited biography');assert.equal(d.querySelector('.testimonial-section'),null)}
-  if(route==='work'){assert.equal(d.querySelectorAll('.case-card').length,3);assert.match(d.querySelector('.case-card:last-child h3').textContent,/New project/i);assert.ok(d.querySelector('.case-card .preview-window'));const sparkle=[...d.querySelectorAll('.case-card')].find(c=>c.querySelector('h3').textContent.includes('247Sparkle'));assert.equal(sparkle.querySelector('.case-preview img').getAttribute('src'),'/assets/projects/247sparkle-screenshot.jpg')}
+  if(route==='work'){assert.equal(d.querySelectorAll('.case-card').length,3);assert.match(d.querySelector('.case-card:last-child h3').textContent,/New project/i);const spendly=[...d.querySelectorAll('.case-card')].find(c=>c.querySelector('h3').textContent.includes('Spendly'));assert.equal(spendly.querySelector('.case-preview img').getAttribute('src'),projects[0].image||'/assets/projects/spendly-banner.jpg');const sparkle=[...d.querySelectorAll('.case-card')].find(c=>c.querySelector('h3').textContent.includes('247Sparkle'));assert.equal(sparkle.querySelector('.case-preview img').getAttribute('src'),'/assets/projects/247sparkle-screenshot.jpg')}
   if(route==='skills'){assert.equal(d.querySelectorAll('.skill-card').length,20);d.querySelector('[data-filter="data"]').click();assert.ok(d.querySelector('.skill-card:not([hidden])'))}
   if(route==='notes'){assert.equal(d.querySelectorAll('.article-grid article').length,3);assert.equal(d.querySelector('#third-note p').textContent,'Body')}
   if(route==='testimonials')assert.equal(d.querySelector('.testimonials-grid blockquote').textContent,reviews[0].quote);
@@ -36,5 +36,6 @@ async function test(route) {
 }
 (async()=>{
   for(const route of ['', 'about','work','skills','notes','testimonials','contact','resume'])await test(route);
+  projects[0].image='https://example.org/admin-spendly.jpg';await test('work');projects[0].image='';
   const dom=new JSDOM(fs.readFileSync('public/index.html','utf8'),{url:'http://localhost/',runScripts:'outside-only'});let called=false;dom.window.fetch=()=>{called=true;throw Error('Unexpected request')};dom.window.eval(fs.readFileSync('public/assets/js/portfolio-render.js','utf8'));assert.equal(called,false);assert.ok(dom.window.document.querySelector('.hero-statement').textContent.trim());dom.window.close();
 })().catch(e=>{console.error(e);process.exit(1)});

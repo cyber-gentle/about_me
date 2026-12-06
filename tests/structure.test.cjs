@@ -91,9 +91,18 @@ for (const page of ['about', 'work', 'notes', 'testimonials']) {
 
 {
   const work=new JSDOM(fs.readFileSync('public/work/index.html','utf8')).window.document;
-  const screenshot=work.querySelector('.case-preview--screenshot img');
+  const screenshot=work.querySelector('img[src="/assets/projects/247sparkle-screenshot.jpg"]');
   assert.equal(screenshot.getAttribute('src'),'/assets/projects/247sparkle-screenshot.jpg');
   assert.match(screenshot.getAttribute('alt'),/247Sparkle/);
   assert.match(screenshot.closest('.case-card').textContent,/PRISMA/);
   assert.ok(fs.existsSync('public/assets/projects/247sparkle-screenshot.jpg'));
+}
+
+{
+  const work=new JSDOM(fs.readFileSync('public/work/index.html','utf8')).window.document;
+  const banner=work.querySelector('img[src="/assets/projects/spendly-banner.jpg"]');
+  assert.ok(banner);
+  assert.match(banner.getAttribute('alt'),/Spendly/);
+  assert.match(banner.closest('.case-card').querySelector('h3').textContent,/Spendly/);
+  assert.ok(fs.existsSync('public/assets/projects/spendly-banner.jpg'));
 }
