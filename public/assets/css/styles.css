@@ -232,3 +232,6 @@ body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2
 .testimonial-read-more { border:0;background:transparent;color:var(--coral);padding:10px 0 0;font:700 10px var(--sans);letter-spacing:.08em;cursor:pointer }
 .testimonial-read-more[hidden] { display:none }
 .testimonial-read-more:focus-visible { outline:3px solid var(--coral);outline-offset:3px }
+
+/* Pair the decorative opening quote with a closing mark. */
+.testimonial-card blockquote::after { content:'”';color:var(--coral);font-family:var(--display);font-size:36px;line-height:0;vertical-align:-9px;margin-left:5px }

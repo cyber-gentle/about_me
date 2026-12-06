@@ -53,6 +53,6 @@ async function page(path, records) {
   d.querySelector('#editor .add').click();let cards=d.querySelectorAll('#editor .card');assert.equal(cards.length,2);
   const inputs=cards[1].querySelectorAll('textarea,input');['Fresh review','Casey Three','Manager'].forEach((value,i)=>{inputs[i].value=value;inputs[i].dispatchEvent(new w.Event('input',{bubbles:true}));});
   d.querySelector('#save').click();await delay();assert.deepEqual(Array.from(saved.p_data._changedSections),['testimonials']);assert.equal(saved.p_data.testimonials.length,2);assert.equal(saved.p_data.testimonials[1].name,'Casey Three');assert.deepEqual(Array.from(saved.p_deleted.testimonials),[reviews[0].id]);dom.window.close();
-  const css=read('public/assets/css/styles.css');assert.match(css,/@keyframes testimonial-arrive/);assert.match(css,/--stack-step-y:62px/);assert.match(css,/@media \(prefers-reduced-motion:reduce\) \{ \.testimonials-grid \.testimonial-card \{ animation:none/);
+  const css=read('public/assets/css/styles.css');assert.match(css,/@keyframes testimonial-arrive/);assert.match(css,/\.testimonial-card blockquote::after\s*\{[^}]*content:'”'/);assert.match(css,/--stack-step-y:62px/);assert.match(css,/@media \(prefers-reduced-motion:reduce\) \{ \.testimonials-grid \.testimonial-card \{ animation:none/);
   console.log('Testimonials page, preview, empty state, safe rendering and admin tests passed');
 })().catch(e=>{console.error(e);process.exit(1)});
