@@ -47,3 +47,10 @@ console.log('Page URLs and local asset references passed');
   assert.equal(entry.querySelectorAll('.timeline-topic-label').length,3);
   for(const topic of ['NUMPY','FASTAPI','GITHUB ACTIONS','REACT TESTING LIBRARY','FIGMA'])assert.ok(entry.textContent.includes(topic),`Missing Talent Nation topic ${topic}`);
 }
+
+{
+  const skills=new JSDOM(fs.readFileSync('public/skills/index.html','utf8')).window.document;
+  assert.match(skills.querySelector('.skills-route-intro h1').textContent,/Right tool for/);
+  assert.match(fs.readFileSync('public/assets/css/styles.css','utf8'),/\.skills-route-intro h1\s*\{[^}]*line-height:\s*1\.02/);
+  assert.match(fs.readFileSync('public/assets/css/theme.css','utf8'),/\[data-theme="dark"\]\s+\.skills-route-intro h1 span\s*\{[^}]*text-shadow:\s*none/);
+}
