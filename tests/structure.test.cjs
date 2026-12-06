@@ -37,5 +37,5 @@ console.log('Page URLs and local asset references passed');
   const about=new JSDOM(fs.readFileSync('public/about/index.html','utf8')).window.document;
   const education=[...about.querySelectorAll('.timeline-item')].find(el=>el.textContent.includes('B.Sc. Computer Science'));
   assert.match(education.textContent,/curriculum covers/);
-  for(const topic of ['PYTHON','JAVA','SQL','DATA STRUCTURES','MACHINE LEARNING','AI · ELECTIVE'])assert.ok(education.textContent.includes(topic),`Missing curriculum topic ${topic}`);
+  for(const topic of ['PYTHON','JAVA','SQL','DATA STRUCTURES','MACHINE LEARNING','ALGORITHMS','AI'])assert.ok(education.textContent.includes(topic),`Missing curriculum topic ${topic}`);
 }
