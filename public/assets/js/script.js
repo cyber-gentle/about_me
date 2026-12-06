@@ -4,8 +4,10 @@ const testimonialsVisible = window.PORTFOLIO_FEATURES?.SHOW_TESTIMONIAL === true
 document.querySelectorAll('#primary-navigation a[href="/testimonials/"]').forEach((a) => { a.hidden = !testimonialsVisible; });
 const testimonialContent = document.querySelector('#testimonials-public');
 const testimonialUnavailable = document.querySelector('#testimonials-unavailable');
+const testimonialLoading = document.querySelector('#testimonials-loading');
 if (testimonialContent) testimonialContent.hidden = !testimonialsVisible;
 if (testimonialUnavailable) testimonialUnavailable.hidden = testimonialsVisible;
+if (testimonialLoading) testimonialLoading.hidden = true;
 const current = new Date();
 const monthsLearning = (current.getFullYear() - 2025) * 12 + current.getMonth() - 9;
 document.querySelectorAll('.years-learning').forEach((item) => { const years=Math.max(0,Math.floor(monthsLearning/12)); item.textContent = years ? `${years}+` : '<1'; });
