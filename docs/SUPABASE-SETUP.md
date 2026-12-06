@@ -35,11 +35,11 @@ The `/testimonials/` page offers a “Worked with me? Add a testimonial” form 
 
 New contact form submissions are designed to enter the separate `portfolio_inquiries` table. Only the server-side service role can insert; approved admins can read and delete. The original `messages` table and its policies are unchanged and shown separately in the admin as **Existing messages**. Because its original anonymous insert policy remains open, the existing inbox can still receive unverified messages; do not treat those messages as CAPTCHA-verified.
 
-The contact page currently shows a disabled form and an email fallback. The private inbox migration has been applied and rollback-only role tests passed, but no real message, CAPTCHA, login or deployed Vercel function has been tested. Enable only after these steps:
+The contact form is enabled in the local configuration for preview testing, with an email fallback. The private inbox migration has been applied and rollback-only role tests passed, but no real message, CAPTCHA, login or deployed Vercel function has been tested. Do not promote to production until these steps are completed:
 
-1. Configure Cloudflare Turnstile for the deployed Vercel hostname. Add its **public site key** to `turnstileSiteKey` in `public/assets/js/supabase-config.js`; keep `secureContactReady` false during setup.
+1. Configure Cloudflare Turnstile for the deployed Vercel hostname. The **public site key** has been added to `turnstileSiteKey` in `public/assets/js/supabase-config.js`. Add the exact preview hostname to the widget before preview testing.
 2. Set `SUPABASE_URL`, `SUPABASE_SECRET_KEY` (or legacy `SUPABASE_SERVICE_ROLE_KEY`), and `TURNSTILE_SECRET_KEY` as **server-side Vercel environment variables only**. Never put secret keys or passwords in public files or chat. Secret Supabase keys bypass RLS.
-3. Ensure the Vercel project serves `public/` and deploys repository-root `api/contact.js` as a function. Configure WAF and rate limiting for `/api/contact`; Turnstile is not a complete rate limiter. Set `secureContactReady` to true in the public config and deploy a preview for testing.
+3. Ensure the Vercel project serves `public/` and deploys repository-root `api/contact.js` as a function. Configure WAF and rate limiting for `/api/contact`; Turnstile is not a complete rate limiter. The local `secureContactReady` flag is true for preview testing; deploy a preview only after permission and verify the rule applies there.
 4. Test successful submission, failed/expired CAPTCHA, direct anonymous insert rejection on `portfolio_inquiries`, admin read/delete, non-admin denial, rate limiting and error handling. Confirm legacy messages are still accessible separately. Delete any test messages. If any check fails, set `secureContactReady` false and redeploy; use email instead.
 
 ## Workspace tests

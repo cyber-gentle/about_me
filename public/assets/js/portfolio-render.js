@@ -242,7 +242,8 @@
       try {
         const values=new FormData(form);
         const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:values.get('name'),email:values.get('email'),message:values.get('message'),website:values.get('website'),token})});
-        const result=await response.json();if(!response.ok)throw new Error(result.error||'Unable to send.');
+        if(response.status===429)throw new Error('Too many requests. Please wait a minute and try again.');
+        const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Unable to send. Please use email instead.');
         form.reset();showStep(1,false);status.textContent='Message sent. Thank you!';
       } catch(error) { status.textContent=error.message||'Unable to send. Please use email instead.'; }
       finally {token='';if(window.turnstile && widget!=null)window.turnstile.reset(widget);submit.disabled=false;next.disabled=false;back.disabled=false;}

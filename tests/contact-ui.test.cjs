@@ -21,6 +21,8 @@ const wait = () => new Promise(r => setTimeout(r,25));
   form.querySelector('[name=name]').value='Alice';form.querySelector('[name=email]').value='alice@example.com';
   form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait();assert.equal(requests.length,0);assert.match(status.textContent,/spam check/i);
   captcha.callback('test-token');form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait();assert.equal(requests.length,1);assert.equal(requests[0].url,'/api/contact');assert.equal(requests[0].body.message,'My project');assert.match(status.textContent,/Please try again/);assert.equal(steps[1].hidden,false);
+  w.fetch=async()=>({ok:false,status:429,json:async()=>{throw new Error('not JSON')}});captcha.callback('rate-limit-token');form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait();assert.match(status.textContent,/Too many requests/);assert.equal(steps[1].hidden,false);
+  w.fetch=async(url,options)=>{requests.push({url,body:JSON.parse(options.body)});return {ok:true,json:async()=>({ok:true})}};
   ok=true;captcha.callback('new-token');form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait();assert.equal(requests.length,2);assert.match(status.textContent,/Message sent/);assert.equal(steps[0].hidden,false);assert.equal(textarea.value,'');
   dom.window.close();console.log('Contact two-step flow, validation, error and success passed');
 })().catch(e=>{console.error(e);process.exit(1)});
