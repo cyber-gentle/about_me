@@ -21,7 +21,7 @@
     const quote = String(values.get('quote') || '').trim();
     const relationship = String(values.get('relationship') || '');
     if (!name || !role || !quote || !['client','colleague','collaborator','other'].includes(relationship)) { status.textContent = 'Please complete your name, role, relationship and testimonial.'; return; }
-    if (values.get('website')) { form.reset(); status.textContent = 'Thank you for sharing your experience! Your testimonial will be reviewed before it appears.'; return; }
+    if (values.get('website')) { form.reset(); status.textContent = 'Thank you for sharing your experience! I really appreciate your feedback.'; return; }
     button.disabled = true;
     status.textContent = 'Sending your testimonial…';
     try {
@@ -32,7 +32,7 @@
       });
       if (!response.ok) throw new Error('Submission failed');
       form.reset();
-      status.textContent = 'Thank you for sharing your experience! Your testimonial will be reviewed before it appears.';
+      status.textContent = 'Thank you for sharing your experience! I really appreciate your feedback.';
     } catch (_) {
       status.textContent = 'Sorry, your testimonial could not be sent. Please try again or use the contact page.';
     } finally { button.disabled = false; }
