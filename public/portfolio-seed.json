@@ -46,7 +46,7 @@
       "category": "PERSONAL FINANCE",
       "demo": "https://spendli.vercel.app",
       "description": "A personal budget tracker with spending charts, monthly category budgets, and CSV\n            export—plus an AI assistant that explains your spending and only saves changes after you confirm.",
-      "details": "Spendly turns raw transactions into a picture you can act on: category budgets keep months honest,\n              Chart.js renders the trends, and the Gemini-powered assistant summarizes your spending in plain\n              language—never saving a change without your confirmation.",
+      "details": "Spendly turns raw transactions into a picture you can act on: category budgets keep months honest,\n              Chart.js renders the trends, and the AI-powered assistant summarizes your spending in plain\n              language—never saving a change without your confirmation.",
       "eyebrow": "A BUDGET TRACKER THAT EXPLAINS YOUR SPENDING",
       "github": "https://github.com/cyber-gentle/Budget-tracker",
       "imageUrl": null,
@@ -54,7 +54,7 @@
         "GO",
         "SQLITE (TURSO)",
         "CHART.JS",
-        "GEMINI API"
+        "AI POWERED"
       ],
       "title": "Spendly"
     },
@@ -267,9 +267,9 @@
       "title": "Gemini API",
       "category": "web",
       "status": "learned",
-      "description": "Integrating Gemini in Spendly to explain spending and assist with budget changes.",
+      "description": "Exploring how the Gemini API can support text generation and language-based features in applications.",
       "abbreviation": "Gemini API",
-      "footer": "AI · API · SPENDLY",
+      "footer": "AI · API · LANGUAGE",
       "learning": false,
       "localLogo": "gemini.svg",
       "logoUrl": ""

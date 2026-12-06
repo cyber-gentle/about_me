@@ -9,6 +9,7 @@ const html = fs.readFileSync('public/resume/index.html','utf8');
   assert.equal(d.querySelector('.resume-cert-link').href,'https://www.freecodecamp.org/certification/__gentle___/python-v9');
   assert.match(d.querySelector('.resume-side-card').textContent,/Junior Backend Engineer \| Full-Stack AI Engineering Trainee/);
   assert.match(d.querySelector('.resume-side-card').textContent,/Computer Science student/);
+  const spendly=[...d.querySelectorAll('.resume-entry')].find(e=>e.querySelector('h3')?.textContent==='Spendly');assert.match(spendly.textContent,/AI POWERED/);assert.doesNotMatch(spendly.textContent,/Gemini/i);
   assert.equal(d.querySelector('a[download]').getAttribute('href'),'/Abraham-David-Resume.pdf');
   assert.doesNotMatch(d.querySelector('a[download]').textContent,/\(PDF\)/);
   assert.match(d.querySelector('a[download]').textContent,/DOWNLOAD RÉSUMÉ/);
