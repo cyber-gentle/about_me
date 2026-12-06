@@ -50,7 +50,12 @@ console.log('Page URLs and local asset references passed');
 
 {
   const skills=new JSDOM(fs.readFileSync('public/skills/index.html','utf8')).window.document;
-  assert.match(skills.querySelector('.skills-route-intro h1').textContent,/Right tool for/);
-  assert.match(fs.readFileSync('public/assets/css/styles.css','utf8'),/\.skills-route-intro h1\s*\{[^}]*line-height:\s*1\.02/);
-  assert.match(fs.readFileSync('public/assets/css/theme.css','utf8'),/\[data-theme="dark"\]\s+\.skills-route-intro h1 span\s*\{[^}]*text-shadow:\s*none/);
+  assert.match(skills.querySelector('.route-intro--readable h1').textContent,/Right tool for/);
+  assert.match(fs.readFileSync('public/assets/css/styles.css','utf8'),/\.route-intro--readable h1\s*\{[^}]*line-height:\s*1\.02/);
+  assert.match(fs.readFileSync('public/assets/css/theme.css','utf8'),/\[data-theme="dark"\]\s+\.route-intro--readable h1 span\s*\{[^}]*text-shadow:\s*none/);
+}
+
+for (const page of ['about', 'work', 'notes']) {
+  const doc = new JSDOM(fs.readFileSync(`public/${page}/index.html`, 'utf8')).window.document;
+  assert.ok(doc.querySelector('.route-intro--readable h1 span'), `${page} heading should use the readability styling`);
 }

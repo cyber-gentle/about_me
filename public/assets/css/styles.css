@@ -182,5 +182,5 @@ body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2
 .timeline-topic-label { margin-top: 18px; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
 .timeline-topic-label + .timeline-tags { margin-top: 8px; }
 
-/* Give the two-line Skills heading enough space to remain legible. */
-.skills-route-intro h1 { line-height: 1.02; letter-spacing: -.015em; }
+/* Give these two-line page headings enough space to remain legible. */
+.route-intro--readable h1 { line-height: 1.02; letter-spacing: -.015em; }

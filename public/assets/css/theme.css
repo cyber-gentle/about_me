@@ -51,4 +51,4 @@ html[data-theme="dark"] .stats{background:rgba(255,255,255,.03)}
 /* Keep dark brand marks legible in dark mode without recoloring their SVGs. */
 html[data-theme="dark"] img[src$="/nextjs.svg"],html[data-theme="dark"] img[src$="/prisma.svg"],html[data-theme="dark"] img[src$="/sqlite.svg"],html[data-theme="dark"] img[src$="/gemini.svg"]{background:#fff;border-radius:6px;padding:3px}
 
-html[data-theme="dark"] .skills-route-intro h1 span { text-shadow: none; }
+html[data-theme="dark"] .route-intro--readable h1 span { text-shadow: none; }
