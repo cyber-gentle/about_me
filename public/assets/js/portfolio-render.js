@@ -72,6 +72,7 @@
     const renderList = () => {
       grid.replaceChildren();
       selectors.replaceChildren();
+      grid.style.setProperty('--stack-depth', '0');
       const shown = valid.filter((data) => currentFilter === 'all' || (currentFilter === 'other' ? !['client','colleague','collaborator'].includes(data.relationship) : data.relationship === currentFilter));
       const pageCount = Math.ceil(shown.length / pageSize);
       currentPage = Math.max(0, Math.min(currentPage, pageCount - 1));
@@ -81,6 +82,7 @@
       pageStatus.textContent = pageCount ? `Page ${currentPage + 1} of ${pageCount}` : '';
       if (!shown.length) { grid.append(el('p','testimonials-empty', currentFilter === 'all' ? 'No testimonials to share just yet.' : 'No testimonials in this category yet.')); return; }
       const pageItems = shown.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+      grid.style.setProperty('--stack-depth', String(pageItems.length - 1));
       const cards = [], buttons = [];
       const focusCard = (index) => {
         cards.forEach((card, i) => { card.classList.toggle('is-focused',i === index); if (i !== index) card.open = false; });

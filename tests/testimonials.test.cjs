@@ -24,9 +24,9 @@ async function page(path, records) {
   const many=Array.from({length:12},(_,i)=>({id:String(i),name:`Person ${i+1}`,role:'Engineer',quote:`Quote ${i+1}`,relationship:i<7?'client':'colleague',sort_order:i}));
   dom=await page('testimonials',many);d=dom.window.document;
   const pages=d.querySelector('.testimonial-pagination'),prev=pages.querySelector('[data-page=previous]'),next=pages.querySelector('[data-page=next]');
-  assert.equal(pages.hidden,false);assert.equal(prev.disabled,true);assert.equal(next.disabled,false);assert.equal(d.querySelectorAll('.testimonials-grid details').length,5);assert.equal(d.querySelectorAll('.testimonial-stack-selector').length,5);assert.match(pages.textContent,/Page 1 of 3/);
+  assert.equal(pages.hidden,false);assert.equal(prev.disabled,true);assert.equal(next.disabled,false);assert.equal(d.querySelectorAll('.testimonials-grid details').length,5);assert.equal(d.querySelectorAll('.testimonial-stack-selector').length,5);assert.equal(d.querySelector('.testimonials-grid').style.getPropertyValue('--stack-depth'),'4');assert.match(pages.textContent,/Page 1 of 3/);
   next.click();assert.match(d.querySelector('.testimonials-grid').textContent,/Person 6/);assert.match(pages.textContent,/Page 2 of 3/);
-  next.click();assert.equal(d.querySelectorAll('.testimonials-grid details').length,2);assert.equal(next.disabled,true);assert.match(pages.textContent,/Page 3 of 3/);
+  next.click();assert.equal(d.querySelectorAll('.testimonials-grid details').length,2);assert.equal(d.querySelector('.testimonials-grid').style.getPropertyValue('--stack-depth'),'1');assert.equal(next.disabled,true);assert.match(pages.textContent,/Page 3 of 3/);
   d.querySelector('[data-relationship=client]').click();assert.match(pages.textContent,/Page 1 of 2/);assert.equal(d.querySelectorAll('.testimonials-grid details').length,5);next.click();assert.equal(d.querySelectorAll('.testimonials-grid details').length,2);prev.click();assert.match(pages.textContent,/Page 1 of 2/);
   d.querySelector('[data-relationship=colleague]').click();assert.equal(pages.hidden,true);assert.equal(d.querySelectorAll('.testimonials-grid details').length,5);d.querySelector('[data-relationship=collaborator]').click();assert.equal(pages.hidden,true);assert.match(d.querySelector('.testimonials-grid').textContent,/No testimonials/);dom.window.close();
   dom=await page('about',reviews);d=dom.window.document;assert.equal(d.querySelector('.testimonial-section'),null);dom.window.close();
@@ -43,6 +43,6 @@ async function page(path, records) {
   d.querySelector('#editor .add').click();let cards=d.querySelectorAll('#editor .card');assert.equal(cards.length,2);
   const inputs=cards[1].querySelectorAll('textarea,input');['Fresh review','Casey Three','Manager'].forEach((value,i)=>{inputs[i].value=value;inputs[i].dispatchEvent(new w.Event('input',{bubbles:true}));});
   d.querySelector('#save').click();await delay();assert.deepEqual(Array.from(saved.p_data._changedSections),['testimonials']);assert.equal(saved.p_data.testimonials.length,2);assert.equal(saved.p_data.testimonials[1].name,'Casey Three');assert.deepEqual(Array.from(saved.p_deleted.testimonials),[reviews[0].id]);dom.window.close();
-  const css=read('public/assets/css/styles.css');assert.match(css,/@keyframes testimonial-arrive/);assert.match(css,/@media \(prefers-reduced-motion:reduce\) \{ \.testimonials-grid \.testimonial-card \{ animation:none/);
+  const css=read('public/assets/css/styles.css');assert.match(css,/@keyframes testimonial-arrive/);assert.match(css,/--stack-step-y:62px/);assert.match(css,/@media \(prefers-reduced-motion:reduce\) \{ \.testimonials-grid \.testimonial-card \{ animation:none/);
   console.log('Testimonials page, preview, empty state, safe rendering and admin tests passed');
 })().catch(e=>{console.error(e);process.exit(1)});
