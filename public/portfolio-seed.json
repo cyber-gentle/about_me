@@ -299,6 +299,30 @@
       "logoUrl": ""
     },
     {
+      "id": "445d4189-4d5b-4c90-8196-081a92d8c5b3",
+      "title": "Redis",
+      "category": "data",
+      "status": "learning",
+      "description": "Learning how Redis stores data in memory and supports caching and fast data retrieval.",
+      "abbreviation": "Redis",
+      "footer": "CACHE · DATA · IN-MEMORY",
+      "learning": true,
+      "localLogo": "redis.svg",
+      "logoUrl": ""
+    },
+    {
+      "id": "9cb2715f-0d4e-46b6-8a7c-51dbe8502b63",
+      "title": "FastAPI",
+      "category": "web",
+      "status": "learning",
+      "description": "Learning to build Python APIs with FastAPI, including routes, validation and interactive documentation.",
+      "abbreviation": "FastAPI",
+      "footer": "PYTHON · WEB · APIs",
+      "learning": true,
+      "localLogo": "fastapi.svg",
+      "logoUrl": ""
+    },
+    {
       "id": "efb1a92c-cc76-5a6d-814a-7c306d962484",
       "title": "React",
       "category": "web",
