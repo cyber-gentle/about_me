@@ -72,6 +72,7 @@ for (const page of ['about', 'work', 'notes', 'testimonials']) {
   const portrait=about.querySelector('.about-route-intro .about-intro-photo img');
   assert.equal(portrait.getAttribute('src'),'/assets/about-portrait.jpg');
   assert.equal(portrait.getAttribute('width'),'720');assert.equal(portrait.getAttribute('height'),'1036');
+  assert.match(portrait.dataset.supabaseSrc,/portfolio-media\/about-portrait\.jpg$/);
   assert.ok(portrait.getAttribute('alt'));assert.ok(fs.existsSync('public/assets/about-portrait.jpg'));
 }
 
@@ -93,6 +94,7 @@ for (const page of ['about', 'work', 'notes', 'testimonials']) {
   const work=new JSDOM(fs.readFileSync('public/work/index.html','utf8')).window.document;
   const screenshot=work.querySelector('img[src="/assets/projects/247sparkle-screenshot.jpg"]');
   assert.equal(screenshot.getAttribute('src'),'/assets/projects/247sparkle-screenshot.jpg');
+  assert.match(screenshot.dataset.supabaseSrc,/portfolio-media\/247sparkle-screenshot\.jpg$/);
   assert.match(screenshot.getAttribute('alt'),/247Sparkle/);
   assert.match(screenshot.closest('.case-card').textContent,/PRISMA/);
   assert.ok(fs.existsSync('public/assets/projects/247sparkle-screenshot.jpg'));
@@ -102,6 +104,7 @@ for (const page of ['about', 'work', 'notes', 'testimonials']) {
   const work=new JSDOM(fs.readFileSync('public/work/index.html','utf8')).window.document;
   const banner=work.querySelector('img[src="/assets/projects/spendly-banner.jpg"]');
   assert.ok(banner);
+  assert.match(banner.dataset.supabaseSrc,/portfolio-media\/spendly-banner\.jpg$/);
   assert.match(banner.getAttribute('alt'),/Spendly/);
   assert.match(banner.closest('.case-card').querySelector('h3').textContent,/Spendly/);
   assert.ok(fs.existsSync('public/assets/projects/spendly-banner.jpg'));

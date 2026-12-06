@@ -1,3 +1,16 @@
+// Local files remain usable without JavaScript and if a Storage image fails to load.
+// Delegation also handles project previews cloned by the CMS renderer.
+document.addEventListener('error', (event) => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || !image.dataset.localFallback) return;
+  const fallback = image.dataset.localFallback;
+  if (image.getAttribute('src') !== fallback) image.setAttribute('src', fallback);
+}, true);
+document.querySelectorAll('img[data-supabase-src]').forEach((image) => {
+  image.dataset.localFallback = image.getAttribute('src');
+  image.setAttribute('src', image.dataset.supabaseSrc);
+});
+
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#primary-navigation');
 const testimonialsVisible = window.PORTFOLIO_FEATURES?.SHOW_TESTIMONIAL === true;
