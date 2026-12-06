@@ -225,3 +225,6 @@ body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2
 @keyframes testimonial-arrive { from { transform:translate(calc(100vw + 80px),calc(var(--stack-index) * var(--stack-step-y)));opacity:0 } to { transform:translate(calc(var(--stack-index) * var(--stack-step-x)),calc(var(--stack-index) * var(--stack-step-y)));opacity:1 } }
 @media (prefers-reduced-motion:reduce) { .testimonials-grid .testimonial-card { animation:none;transition:none } }
 @media (max-width:700px) { .testimonials-grid { --stack-step-x:6px;--stack-step-y:58px } }
+
+.testimonials-grid article .testimonial-summary { cursor:default }
+.testimonials-grid .testimonial-card blockquote.testimonial-short-quote { margin:12px 0 0;padding:0;border:0;font-size:14px;line-height:1.5 }

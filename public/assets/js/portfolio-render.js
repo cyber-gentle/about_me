@@ -85,11 +85,12 @@
       grid.style.setProperty('--stack-depth', String(pageItems.length - 1));
       const cards = [], buttons = [];
       const focusCard = (index) => {
-        cards.forEach((card, i) => { card.classList.toggle('is-focused',i === index); if (i !== index) card.open = false; });
+        cards.forEach((card, i) => { card.classList.toggle('is-focused',i === index); if (i !== index && card.tagName === 'DETAILS') card.open = false; });
         buttons.forEach((button, i) => button.setAttribute('aria-pressed',String(i === index)));
       };
       pageItems.forEach((data, index) => {
-        const card=el('details','testimonial-card');
+        const isLong = data.quote.length > 180;
+        const card=el(isLong ? 'details' : 'article','testimonial-card');
         card.style.setProperty('--stack-index',String(index));
         card.style.setProperty('--stack-delay',`${index * 110}ms`);
         const button=el('button','testimonial-stack-selector',data.name); button.type='button'; button.setAttribute('aria-label',`Focus testimonial from ${data.name}`); button.setAttribute('aria-pressed','false');
@@ -97,15 +98,21 @@
         button.addEventListener('mouseenter',()=>focusCard(index)); button.addEventListener('focus',()=>focusCard(index)); button.addEventListener('click',()=>focusCard(index));
         card.addEventListener('mouseenter',()=>focusCard(index)); card.addEventListener('focusin',()=>focusCard(index));
         selectors.append(button);
-        const summary=el('summary','testimonial-summary');
+        const summary=el(isLong ? 'summary' : 'div','testimonial-summary');
         const who=el('div','testimonial-who');
         const badge=el('span','testimonial-badge',initials(data)); badge.setAttribute('aria-hidden','true');
         const person=el('div'); person.append(el('strong','',data.name),el('span','',data.role));
         const relation=el('span','testimonial-relationship',({client:'Client',colleague:'Colleague',collaborator:'Collaborator',other:'Other'})[data.relationship] || 'Uncategorized');
         who.append(badge,person,relation);
-        const short = data.quote.length > 120 ? data.quote.slice(0,120).trimEnd()+'…' : data.quote;
-        summary.append(who,el('p','testimonial-excerpt',short),el('span','testimonial-expand-label','READ TESTIMONIAL'));
-        card.append(summary,el('blockquote','',data.quote)); grid.append(card);
+        if (isLong) {
+          const excerpt = data.quote.slice(0,180).trimEnd()+'…';
+          summary.append(who,el('p','testimonial-excerpt',excerpt),el('span','testimonial-expand-label','READ MORE'));
+          card.append(summary,el('blockquote','',data.quote));
+        } else {
+          summary.append(who,el('blockquote','testimonial-short-quote',data.quote));
+          card.append(summary);
+        }
+        grid.append(card);
       });
       focusCard(pageItems.length - 1);
     };
