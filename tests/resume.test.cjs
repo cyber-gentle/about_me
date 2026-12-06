@@ -27,3 +27,10 @@ const html = fs.readFileSync('public/resume/index.html','utf8');
   }
   dom.window.close();console.log('Resume page, links, PDF and skill visibility passed');
 })().catch(e=>{console.error(e);process.exit(1)});
+
+{
+  const repoResume=fs.readFileSync('docs/resume.md','utf8');
+  assert.doesNotMatch(repoResume,/hello@abrahamdavid\.dev|2\+ years of full-stack engineering experience|5\+ projects built/i);
+  assert.match(repoResume,/info\.abdavid@gmail\.com/);
+  assert.match(repoResume,/Junior Backend Engineer \| Full-Stack AI Engineering Trainee/);
+}

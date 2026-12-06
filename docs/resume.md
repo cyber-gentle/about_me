@@ -1,20 +1,25 @@
 # Abraham David
 
-**Full-Stack AI Engineer**
+**Junior Backend Engineer | Full-Stack AI Engineering Trainee**
 
-I craft intelligent solutions with Python, Go, and modern web technologies. I bring product thinking and engineering craft together to turn complex ideas into useful, dependable software.
+Computer Science student
 
-## Profile
+I build backend systems and web applications while learning through hands-on projects and collaboration.
 
-- 2+ years of full-stack engineering experience
-- 5+ projects built across AI, backend systems, and modern web technologies
-- Focus areas: applied AI, product engineering, APIs, system design, and human-centered software
+## Technical skills
 
-## Technical strengths
+Go, Python, Git, SQLite, REST APIs, JavaScript and Linux. Currently learning TypeScript, Next.js, PostgreSQL, MySQL and Docker.
 
-**Languages:** Python, Go, TypeScript  
-**Engineering:** Full-stack product development, API design, system thinking, prototyping  
-**AI:** Applied AI, LLM-enabled products, human-centered AI systems
+## Selected projects
+
+- **Spendly:** A personal budget tracker with spending charts, category budgets and CSV export.
+- **247Sparkle:** An on-demand laundry, cleaning and fumigation platform with booking and order tracking.
+
+## Learning
+
+- B.Sc. Computer Science — University of the People
+- Full Stack AI Engineer Programme — Learn2Earn (Talent Nation)
+- Software Development — TS Academy
 
 ## Working principles
 
@@ -22,4 +27,6 @@ Thoughtful by design. Useful by nature. Build with care, learn continuously, and
 
 ## Contact
 
-hello@abrahamdavid.dev
+info.abdavid@gmail.com
+
+[GitHub](https://github.com/cyber-gentle) · [LinkedIn](https://www.linkedin.com/in/dev-abraham-david)
