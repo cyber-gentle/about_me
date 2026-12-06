@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="robots" content="noindex,nofollow" />
+  <title>Portfolio admin — Abraham David</title><link rel="icon" href="/favicon.svg" /><link rel="stylesheet" href="/ab-admin/admin.css" />
+  <script src="/assets/js/supabase-config.js" defer></script><script src="/vendor/supabase.js" defer></script><script src="/assets/js/portfolio-data.js" defer></script><script src="/ab-admin/admin.js" defer></script>
+<link rel="stylesheet" href="/assets/css/theme.css" /><script src="/assets/js/theme.js"></script></head>
+<body class="theme-admin">
+  <header class="top"><a href="/" class="brand"><span>AD</span> PORTFOLIO ADMIN</a><a href="/">VIEW WEBSITE ↗</a></header>
+  <main class="wrap">
+    <section id="setup" class="notice" hidden><h1>Admin setup needed</h1><p>Connect your Supabase project to enable sign-in. See <code>docs/SUPABASE-SETUP.md</code> in the project files.</p></section>
+    <section id="login" class="login" hidden>
+      <div class="eyebrow">PRIVATE WORKSPACE ✳</div><h1>Welcome <em>back.</em></h1><p>Sign in with your approved administrator account.</p>
+      <form id="login-form"><label>Email<input type="email" id="email" autocomplete="username" required /></label><label>Password<input type="password" id="password" autocomplete="current-password" required /></label><button class="button" type="submit">SIGN IN ↗</button><p class="status" id="login-status" role="status" aria-live="polite"></p></form>
+      <p class="help">No public sign-ups. An administrator must be approved in Supabase.</p>
+    </section>
+    <section id="app" hidden>
+      <div class="app-head"><div><div class="eyebrow">YOUR PORTFOLIO / CONTROL ROOM ✳</div><h1>Make it <em>yours.</em></h1><p id="signed-in"></p></div><div class="actions"><button type="button" id="reload" class="secondary">RELOAD</button><button type="button" id="sign-out" class="secondary">SIGN OUT</button><button type="button" id="save" class="button">SAVE CHANGES ↗</button></div></div>
+      <p id="app-status" class="status" role="status" aria-live="polite"></p>
+      <div class="admin-layout"><nav id="tabs" class="tabs" aria-label="Admin sections"></nav><div id="editor" class="editor"></div></div>
+    </section>
+  </main><footer class="footer">MADE WITH INTENT. FINISHED WITH CARE. ✳</footer>
+</body></html>

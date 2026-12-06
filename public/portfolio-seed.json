@@ -1,0 +1,482 @@
+{
+  "contact": {
+    "email": "info.abdavid@gmail.com",
+    "github": "https://github.com/cyber-gentle",
+    "introduction": "I’m glad to hear about thoughtful teams, ambitious ideas, and opportunities to build something useful.",
+    "linkedin": "https://www.linkedin.com/in/dev-abraham-david",
+    "location": "Otukpo, Benue State, Nigeria · Open to remote"
+  },
+  "notes": [
+    {
+      "anchor": "note-ai",
+      "category": "AI · PRODUCT",
+      "paragraphs": [
+        "The most useful intelligence rarely announces itself. It notices where someone is stuck, brings the right context closer, and helps a good decision feel easier to make. That is a different ambition from adding a chat box to every screen.",
+        "For me, the question is not “where can AI fit?” It is “what would become simpler if the system understood a little more?” Start there, keep the person in control, and let the clever parts stay quiet."
+      ],
+      "summary": "The best product moments often arrive not with more information, but with a little less friction.",
+      "title": "AI should make the next step clearer."
+    },
+    {
+      "anchor": "note-craft",
+      "category": "ENGINEERING · CRAFT",
+      "paragraphs": [
+        "Every API, loading state, and error message is a small conversation with someone who is trying to get something done. Thoughtful engineering means taking that conversation seriously—even when nobody will see the code that makes it possible.",
+        "Reliability is a kind of respect. So is a clear button, a useful default, or a system that fails honestly and recovers gracefully. The details add up to trust."
+      ],
+      "summary": "Good systems let people focus on what they came to do.",
+      "title": "Build for the person on the other side."
+    }
+  ],
+  "profile": {
+    "aboutIntro": "I’m a Full-Stack AI Engineer drawn to the space between a promising idea and a product people can rely on.",
+    "aboutLead": "Good software starts with a real problem, gets better when the details feel human.",
+    "bio": "I build backend systems and web apps in Go, Python and JavaScript through project-based training, from the first rough sketch to the final polish.",
+    "focus": "Currently learning through TS Academy and 01Edu, while following the Talent Nation curriculum, building projects and collaborating with peers.",
+    "heroStatement": "I engineer fast, reliable backends and AI workflows in Go and Python , pairing them with clean, lightweight web interfaces, turning ideas into end-to-end products that ship.",
+    "homeBio": "I’m Abraham, a Full-Stack AI Engineer building backend systems and web apps while learning through hands-on projects and collaboration.",
+    "name": "Abraham David",
+    "portraitAlt": "Portrait of Abraham David in a dark suit and glasses",
+    "portraitUrl": null,
+    "resumeUrl": null,
+    "role": "Full-Stack AI Engineer"
+  },
+  "projects": [
+    {
+      "category": "PERSONAL FINANCE",
+      "demo": "https://spendli.vercel.app",
+      "description": "A personal budget tracker with spending charts, monthly category budgets, and CSV\n            export—plus an AI assistant that explains your spending and only saves changes after you confirm.",
+      "details": "Spendly turns raw transactions into a picture you can act on: category budgets keep months honest,\n              Chart.js renders the trends, and the AI-powered assistant summarizes your spending in plain\n              language—never saving a change without your confirmation.",
+      "eyebrow": "A BUDGET TRACKER THAT EXPLAINS YOUR SPENDING",
+      "github": "https://github.com/cyber-gentle/Budget-tracker",
+      "imageUrl": null,
+      "tags": [
+        "GO",
+        "SQLITE (TURSO)",
+        "CHART.JS",
+        "AI POWERED"
+      ],
+      "title": "Spendly"
+    },
+    {
+      "category": "ON-DEMAND SERVICES",
+      "demo": "https://two47sparkle.onrender.com/",
+      "description": "An on-demand laundry, cleaning, and fumigation platform with customer booking,\n            Paystack checkout, and live order tracking—plus separate portals for riders, partners, and admins.",
+      "details": "247Sparkle runs the full journey for a home-service business: customers book and pay online, orders move\n              through live status tracking, and every role—rider, partner, admin—gets a portal shaped around what they\n              actually need to do.",
+      "eyebrow": "LAUNDRY, CLEANING & FUMIGATION FOR OTUKPO",
+      "github": "https://github.com/cyber-gentle/247sparkle",
+      "imageUrl": null,
+      "tags": [
+        "NEXT.JS",
+        "TYPESCRIPT",
+        "POSTGRESQL",
+        "PRISMA",
+        "PAYSTACK"
+      ],
+      "title": "247Sparkle"
+    }
+  ],
+  "skills": [
+    {
+      "abbreviation": "Go",
+      "category": "languages",
+      "description": "Practical, efficient building blocks for backend services and system tools that stay dependable.",
+      "footer": "SERVICES · SYSTEMS · APIs",
+      "learning": false,
+      "localLogo": "go.svg",
+      "logoUrl": null,
+      "title": "Go",
+      "status": "learned"
+    },
+    {
+      "abbreviation": "JS",
+      "category": "languages",
+      "description": "Building web interfaces and application features with JavaScript.",
+      "footer": "WEB · TOOLS · FULL-STACK",
+      "learning": false,
+      "localLogo": "javascript.svg",
+      "logoUrl": null,
+      "title": "JavaScript",
+      "status": "learned"
+    },
+    {
+      "abbreviation": "TS",
+      "category": "languages",
+      "description": "Using TypeScript in 247Sparkle to add clearer types to application code while continuing to learn.",
+      "footer": "TYPES · WEB · PRODUCT",
+      "learning": true,
+      "localLogo": "typescript.svg",
+      "logoUrl": null,
+      "title": "TypeScript",
+      "status": "used_learning"
+    },
+    {
+      "abbreviation": "Py",
+      "category": "languages",
+      "description": "Clear, capable foundations for AI work, automation, and coursework.",
+      "footer": "AI · AUTOMATION · CS",
+      "learning": false,
+      "localLogo": "python.svg",
+      "logoUrl": null,
+      "title": "Python",
+      "status": "learned"
+    },
+    {
+      "abbreviation": "<>",
+      "category": "web",
+      "description": "Semantic, accessible structure—the honest skeleton of every page.",
+      "footer": "STRUCTURE · A11Y",
+      "learning": false,
+      "localLogo": "html5.svg",
+      "logoUrl": null,
+      "title": "HTML",
+      "status": "learned"
+    },
+    {
+      "abbreviation": "{}",
+      "category": "web",
+      "description": "Layout, motion, and detail—the craft that makes interfaces feel considered.",
+      "footer": "LAYOUT · DESIGN",
+      "learning": false,
+      "localLogo": "css3.svg",
+      "logoUrl": null,
+      "title": "CSS",
+      "status": "learned"
+    },
+    {
+      "abbreviation": "⌒",
+      "category": "web",
+      "description": "Clear boundaries and predictable contracts between client and server.",
+      "footer": "ENDPOINTS · DESIGN",
+      "learning": false,
+      "localLogo": "",
+      "logoUrl": null,
+      "title": "REST APIs",
+      "status": "learned"
+    },
+    {
+      "abbreviation": "{}",
+      "category": "web",
+      "description": "Lightweight data exchange that keeps systems talking plainly.",
+      "footer": "DATA · EXCHANGE",
+      "learning": false,
+      "localLogo": "json.svg",
+      "logoUrl": null,
+      "title": "JSON",
+      "status": "learned"
+    },
+    {
+      "abbreviation": "MY",
+      "category": "data",
+      "description": "Learning to design relational tables and write SQL queries for storing and retrieving data with MySQL.",
+      "footer": "SQL · DATA · RELATIONAL",
+      "learning": true,
+      "localLogo": "mysql.svg",
+      "logoUrl": null,
+      "title": "MySQL",
+      "status": "learning"
+    },
+    {
+      "abbreviation": "PG",
+      "category": "data",
+      "description": "Working with PostgreSQL in 247Sparkle to store and query application data while learning relational database design.",
+      "footer": "SQL · DATA · RELATIONAL",
+      "learning": true,
+      "localLogo": "postgresql.svg",
+      "logoUrl": null,
+      "title": "PostgreSQL",
+      "status": "used_learning"
+    },
+    {
+      "abbreviation": "DK",
+      "category": "infra",
+      "description": "Learning how containers package applications and their dependencies for consistent development and deployment.",
+      "footer": "CONTAINERS · DEPLOYMENT",
+      "learning": true,
+      "localLogo": "docker.svg",
+      "logoUrl": null,
+      "title": "Docker",
+      "status": "learning"
+    },
+    {
+      "abbreviation": "LX",
+      "category": "infra",
+      "description": "Command-line navigation and file management with Linux.",
+      "footer": "LINUX · COMMAND LINE · BASICS",
+      "learning": false,
+      "localLogo": "linux.svg",
+      "logoUrl": null,
+      "title": "Linux",
+      "status": "learned"
+    },
+    {
+      "abbreviation": "GIT",
+      "category": "infra",
+      "description": "Version everything; keep history readable and collaboration calm.",
+      "footer": "VCS · WORKFLOW",
+      "learning": false,
+      "localLogo": "git.svg",
+      "logoUrl": null,
+      "title": "Git",
+      "status": "learned"
+    },
+    {
+      "abbreviation": "GH",
+      "category": "infra",
+      "description": "Where the work lives: PRs, reviews, and open-source collaboration.",
+      "footer": "REPOS · COLLABORATION",
+      "learning": false,
+      "localLogo": "github.svg",
+      "logoUrl": null,
+      "title": "GitHub",
+      "status": "learned"
+    },
+    {
+      "abbreviation": "VS",
+      "category": "infra",
+      "description": "The daily editor, tuned with the extensions that keep work moving.",
+      "footer": "EDITOR · WORKFLOW",
+      "learning": false,
+      "localLogo": "vscode.svg",
+      "logoUrl": null,
+      "title": "VS Code",
+      "status": "learned"
+    }
+  ],
+  "testimonial": {
+    "quote": "Working with Abraham was a seamless experience from start to finish. He consistently delivered\n          high-quality work ahead of schedule, communicated proactively at every stage, and quickly adapted whenever\n          requirements shifted. Any team would be lucky to have him.",
+    "name": "MUBARAK MOHAMMED",
+    "role": "PROJECT MANAGER",
+    "initials": "MM"
+  },
+  "additionalSkills": [
+    {
+      "id": "79ec53d1-93f7-5847-9691-d01205fdc373",
+      "title": "SQLite",
+      "category": "data",
+      "status": "learned",
+      "description": "Using SQLite and Turso to store and query budget data in Spendly.",
+      "abbreviation": "SQLite",
+      "footer": "SQL · DATA · SPENDLY",
+      "learning": false,
+      "localLogo": "sqlite.svg",
+      "logoUrl": ""
+    },
+    {
+      "id": "7fdbd907-a1b1-50e0-8e6c-e76f81c64761",
+      "title": "Gemini API",
+      "category": "web",
+      "status": "learned",
+      "description": "Exploring how the Gemini API can support text generation and language-based features in applications.",
+      "abbreviation": "Gemini API",
+      "footer": "AI · API · LANGUAGE",
+      "learning": false,
+      "localLogo": "gemini.svg",
+      "logoUrl": ""
+    },
+    {
+      "id": "fe5a9cc4-00e8-5ed3-b43d-70bdc0815101",
+      "title": "Next.js",
+      "category": "web",
+      "status": "used_learning",
+      "description": "Using Next.js to build the pages and application features behind 247Sparkle, while learning its full-stack patterns.",
+      "abbreviation": "Next.js",
+      "footer": "WEB · REACT · FULL-STACK",
+      "learning": true,
+      "localLogo": "nextjs.svg",
+      "logoUrl": ""
+    },
+    {
+      "id": "101708ec-9a42-58cc-8d8a-74f46432aa0a",
+      "title": "Prisma",
+      "category": "data",
+      "status": "learning",
+      "description": "Using Prisma in 247Sparkle to work with the application database, while learning how its models and queries fit together.",
+      "abbreviation": "Prisma",
+      "footer": "ORM · DATA · TYPESCRIPT",
+      "learning": true,
+      "localLogo": "prisma.svg",
+      "logoUrl": ""
+    },
+    {
+      "id": "445d4189-4d5b-4c90-8196-081a92d8c5b3",
+      "title": "Redis",
+      "category": "data",
+      "status": "learning",
+      "description": "Learning how Redis stores data in memory and supports caching and fast data retrieval.",
+      "abbreviation": "Redis",
+      "footer": "CACHE · DATA · IN-MEMORY",
+      "learning": true,
+      "localLogo": "redis.svg",
+      "logoUrl": ""
+    },
+    {
+      "id": "9cb2715f-0d4e-46b6-8a7c-51dbe8502b63",
+      "title": "FastAPI",
+      "category": "web",
+      "status": "learning",
+      "description": "Learning to build Python APIs with FastAPI, including routes, validation and interactive documentation.",
+      "abbreviation": "FastAPI",
+      "footer": "PYTHON · WEB · APIs",
+      "learning": true,
+      "localLogo": "fastapi.svg",
+      "logoUrl": ""
+    },
+    {
+      "id": "efb1a92c-cc76-5a6d-814a-7c306d962484",
+      "title": "React",
+      "category": "web",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "React",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "4c0b0a01-7fce-5b45-b20c-db003e02a045",
+      "title": "React Router",
+      "category": "web",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "React Router",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "2371c933-4e39-5ba1-9c88-4bfa0b84884c",
+      "title": "Node.js",
+      "category": "web",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "Node.js",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "a8eb9545-4427-5386-a52d-c7d60719ee7c",
+      "title": "npm",
+      "category": "infra",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "npm",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "b04417e4-8d93-5082-a963-66b9e66d18a3",
+      "title": "Express.js",
+      "category": "web",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "Express.js",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "0c9d6033-a084-55ff-a814-566eda4da8c5",
+      "title": "SQL",
+      "category": "data",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "SQL",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "d35e5d75-b412-5128-9683-f4440af9faba",
+      "title": "MongoDB",
+      "category": "data",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "MongoDB",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "e01b7d42-e517-5492-9375-a434b4673500",
+      "title": "Postman",
+      "category": "infra",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "Postman",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "1190122b-6dfa-5475-9568-831708b92917",
+      "title": "Render",
+      "category": "infra",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "Render",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "ba7131a2-ac8f-51ea-817d-d42d8ed3f0bd",
+      "title": "Vercel",
+      "category": "infra",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "Vercel",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "acae4460-9bb3-538a-aa0e-b5e26a3f3369",
+      "title": "Netlify",
+      "category": "infra",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "Netlify",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "72c27943-7431-587b-a787-cccdffe991a4",
+      "title": "Jest",
+      "category": "infra",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "Jest",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "0df87fbe-d41d-53de-bfbe-436729c500af",
+      "title": "Mocha",
+      "category": "infra",
+      "status": "planned",
+      "description": "",
+      "abbreviation": "Mocha",
+      "footer": "",
+      "learning": true,
+      "localLogo": "",
+      "logoUrl": ""
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {JSDOM} = require('jsdom');
+const read = path => fs.readFileSync(path,'utf8');
+const wait = () => new Promise(r => setTimeout(r,25));
+(async () => {
+  const dom=new JSDOM(read('public/contact/index.html'),{url:'https://example.com/contact/',runScripts:'outside-only'}),w=dom.window,d=w.document;
+  assert.equal(d.querySelector('#contact-placeholder fieldset').disabled,true);
+  w.PORTFOLIO_SUPABASE={url:'https://example.supabase.co',anonKey:'sb_publishable_test',secureContactReady:true,turnstileSiteKey:'public-key'};
+  w.PortfolioData={loadPublic:async()=>({contact:{email:'hello@example.com'}})};
+  let captcha,requests=[],ok=false;
+  w.turnstile={render:(node,options)=>{captcha=options;return 'widget';},reset:()=>{}};
+  w.fetch=async(url,options)=>{requests.push({url,body:JSON.parse(options.body)});return {ok,json:async()=>ok?{ok:true}:{error:'Please try again.'}}};
+  w.eval(read('public/assets/js/portfolio-render.js'));await wait();
+  assert.equal(d.querySelector('#contact-placeholder'),null);
+  const form=d.querySelector('#contact-form-slot form'),steps=form.querySelectorAll('.contact-form-step'),textarea=form.querySelector('textarea');
+  const next=steps[0].querySelector('button'),back=steps[1].querySelector('.contact-back'),status=form.querySelector('[role="status"]');
+  assert.equal(steps[1].hidden,true);next.click();assert.equal(steps[1].hidden,true);
+  textarea.value='My project';next.click();assert.equal(steps[0].hidden,true);assert.equal(steps[1].hidden,false);assert.equal(typeof captcha.callback,'function');
+  back.click();assert.equal(steps[1].hidden,true);assert.equal(textarea.value,'My project');next.click();
+  form.querySelector('[name=name]').value='Alice';form.querySelector('[name=email]').value='alice@example.com';
+  form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait();assert.equal(requests.length,0);assert.match(status.textContent,/spam check/i);
+  captcha.callback('test-token');form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait();assert.equal(requests.length,1);assert.equal(requests[0].url,'/api/contact');assert.equal(requests[0].body.message,'My project');assert.match(status.textContent,/Please try again/);assert.equal(steps[1].hidden,false);
+  w.fetch=async()=>({ok:false,status:429,json:async()=>{throw new Error('not JSON')}});captcha.callback('rate-limit-token');form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait();assert.match(status.textContent,/Too many requests/);assert.equal(steps[1].hidden,false);
+  w.fetch=async(url,options)=>{requests.push({url,body:JSON.parse(options.body)});return {ok:true,json:async()=>({ok:true})}};
+  ok=true;captcha.callback('new-token');form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait();assert.equal(requests.length,2);assert.match(status.textContent,/Message sent/);assert.equal(steps[0].hidden,false);assert.equal(textarea.value,'');
+  dom.window.close();console.log('Contact two-step flow, validation, error and success passed');
+})().catch(e=>{console.error(e);process.exit(1)});

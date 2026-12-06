@@ -4,16 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#fbfaf5" />
-  <meta name="description" content="Abraham David — Full-Stack AI Engineer. Building intelligent software and digital products with Python, Go, and modern web technologies." />
+  <meta name="description" content="Abraham David — Full-Stack AI Engineer. Building web apps and AI-powered features with Go and Python." />
   <title>Abraham David — Full-Stack AI Engineer</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Handjet:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Just+Me+Again+Down+Here&family=Bowlby+One+SC&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=fallback" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
-  <script src="/script.js" defer></script>
-</head>
-<body>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/supabase-config.js" defer></script><script src="/assets/js/portfolio-data.js" defer></script><script src="/assets/js/script.js" defer></script><script src="/assets/js/portfolio-render.js" defer></script>
+<link rel="stylesheet" href="/assets/css/theme.css" /><script src="/assets/js/theme.js"></script><style>
+  #page-loading{display:none}
+  #page-load-warning:not([hidden]){padding:12px 20px;text-align:center;background:var(--yellow,#ffdf58);color:var(--ink,#171717);font:600 13px system-ui,sans-serif}
+  html.portfolio-loading body>*:not(#page-loading){visibility:hidden}
+  html.portfolio-loading #page-loading{display:flex;visibility:visible;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:var(--paper,#fbfaf5);color:var(--ink,#171717);font:700 12px system-ui,sans-serif;letter-spacing:.12em}
+  #page-loading .loading-mark{display:grid;place-items:center;width:52px;height:52px;border:2px solid currentColor;border-radius:50%;background:var(--yellow,#ffdf58);letter-spacing:0;font-size:17px}
+  .page-loading-track{width:min(220px,70vw);height:8px;border:1px solid currentColor;background:var(--paper-2,#f5f2e8);overflow:hidden}
+  .page-loading-track::after{content:'';display:block;width:40%;height:100%;background:var(--coral,#ff684d);animation:page-loading-move 1.25s ease-in-out infinite alternate}
+  @keyframes page-loading-move{from{transform:translateX(0)}to{transform:translateX(150%)}}
+  @media(prefers-reduced-motion:reduce){.page-loading-track::after{animation:none;transform:translateX(75%)}}
+</style><script>document.documentElement.classList.add('portfolio-loading');window.portfolioLoadState={timedOut:false,finished:false,finish:function(reason){if(this.finished)return;this.finished=true;this.timedOut=reason==='timeout';clearTimeout(this.timer);document.documentElement.classList.remove('portfolio-loading');if(reason){var warning=document.getElementById('page-load-warning');if(warning)warning.hidden=false;var loading=document.getElementById('testimonials-loading');if(loading)loading.textContent='Testimonials could not be loaded. Please refresh to try again.'}}};window.portfolioLoadState.timer=setTimeout(function(){window.portfolioLoadState.finish('timeout')},8000);</script></head>
+<body class="theme-public"><div id="page-load-warning" role="status" hidden>Latest content could not be loaded. Showing the saved page; refresh to try again.</div><div id="page-loading" role="status" aria-live="polite"><span class="loading-mark" aria-hidden="true">AD</span><span>LOADING…</span><span class="page-loading-track" role="progressbar" aria-label="Loading"></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <header class="site-header" id="top">
@@ -24,10 +34,10 @@
       <a class="nav-item" href="/about/"><span aria-hidden="true">♙</span> ABOUT</a>
       <a class="nav-item" href="/work/"><span aria-hidden="true">▦</span> BUILDS</a>
       <a class="nav-item" href="/skills/"><span aria-hidden="true">◆</span> SKILLS</a>
-      <a class="nav-item" href="/notes/"><span aria-hidden="true">▤</span> NOTES</a>
-      <a class="nav-item contact-nav-item" href="/contact/"><span aria-hidden="true">♥</span> CONTACT</a>
+      <a class="nav-item" href="/notes/"><span aria-hidden="true">▤</span> NOTES</a><a class="nav-item" href="/testimonials/" hidden><span aria-hidden="true">✳</span> TESTIMONIALS</a>
+      <a class="nav-item resume-nav-item" href="/resume/"><span aria-hidden="true">↓</span> RÉSUMÉ</a><a class="nav-item contact-nav-item" href="/contact/"><span aria-hidden="true">♥</span> CONTACT</a>
     </nav>
-    <div class="header-actions"><a class="resume-button" href="/Abraham-David-Resume.pdf" download><span aria-hidden="true">↓</span> RESUME</a><a class="contact-button" href="/contact/"><span aria-hidden="true">♥</span> CONTACT</a></div>
+    <div class="header-actions"><a class="resume-button" href="/resume/"><span aria-hidden="true">↓</span> RÉSUMÉ</a><a class="contact-button" href="/contact/"><span aria-hidden="true">♥</span> CONTACT</a></div>
   </header>
   <main id="main">
     <section class="hero hero-collage page-wrap" aria-labelledby="hero-title">
@@ -45,19 +55,69 @@
           <figcaption class="photo-caption"><span>ABRAHAM DAVID</span><span>01 / 01</span></figcaption>
           <span class="photo-tape" aria-hidden="true"></span>
         </figure>
-        <span class="hero-note hero-note--right">GO · JAVASCRIPT<br />BACKEND · CLOUD</span>
+        <span class="hero-note hero-note--right">GO · PYTHON · JAVASCRIPT<br />BACKEND</span>
         <span class="hero-doodle hero-doodle--one" aria-hidden="true">✳</span>
         <span class="hero-doodle hero-doodle--two" aria-hidden="true">✦</span>
       </div>
       <p class="hero-status"><span class="status-dot"></span> AVAILABLE FOR NEW OPPORTUNITIES</p>
       <p class="hero-statement">I engineer fast, reliable backends and AI workflows in <span>Go and Python</span>, pairing them with clean, lightweight web interfaces, turning ideas into end-to-end products that ship.</p>
-      <div class="hero-actions"><a class="button button--dark" href="/work/">SEE MY WORK <span aria-hidden="true">↘</span></a><a class="text-action" href="/about/">READ BIO <span aria-hidden="true">↗</span></a><a class="resume-inline" href="/Abraham-David-Resume.pdf" download>RESUME <span aria-hidden="true">↓</span></a><a class="text-action" href="/contact/">GET IN TOUCH <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-actions"><a class="button button--dark" href="/work/">SEE MY WORK <span aria-hidden="true">↘</span></a><a class="text-action" href="/about/">READ BIO <span aria-hidden="true">↗</span></a><a class="resume-inline" href="/resume/">RÉSUMÉ <span aria-hidden="true">↓</span></a><a class="text-action" href="/contact/">GET IN TOUCH <span aria-hidden="true">↗</span></a></div>
       <p class="hero-signoff">DESIGN. BUILD. <em>INNOVATE.</em></p>
     </section>
     <section class="marquee" aria-label="Areas of focus"><div class="marquee-track"><span>FULL-STACK ENGINEERING <i>✦</i> APPLIED AI <i>✦</i> PRODUCT THINKING <i>✦</i> PYTHON <i>✦</i> GO <i>✦</i> FULL-STACK ENGINEERING <i>✦</i> APPLIED AI <i>✦</i> PRODUCT THINKING <i>✦</i> PYTHON <i>✦</i> GO <i>✦</i></span><span aria-hidden="true">FULL-STACK ENGINEERING <i>✦</i> APPLIED AI <i>✦</i> PRODUCT THINKING <i>✦</i> PYTHON <i>✦</i> GO <i>✦</i> FULL-STACK ENGINEERING <i>✦</i> APPLIED AI <i>✦</i> PRODUCT THINKING <i>✦</i> PYTHON <i>✦</i> GO <i>✦</i></span></div></section>
-    <section class="stats page-wrap" aria-label="Portfolio highlights"><div class="stat"><strong>2</strong><span>BUILDS SHIPPED</span></div><div class="stat"><strong>1<span>+</span></strong><span>YEARS LEARNING</span></div><div class="stat"><strong><b id="home-contrib-stat">1,819</b><span>+</span></strong><span>GITHUB CONTRIBUTIONS</span></div></section>
-    <section class="home-directory section-rule page-wrap" aria-labelledby="directory-title"><div class="section-heading-row"><div><div class="section-kicker"><span>INDEX</span><span>THE PORTFOLIO, BY CHAPTER</span></div><h2 id="directory-title">PICK A <span>PAGE.</span></h2></div><p>Every part has its own<br />place in the index.</p></div><nav class="directory-grid" aria-label="Portfolio pages"><a href="/about/"><b>01</b><strong>ABOUT</strong><span>A little about the person behind the builds. ↗</span></a><a href="/work/"><b>02</b><strong>BUILDS</strong><span>Real projects with source and live demos. ↗</span></a><a href="/skills/"><b>03</b><strong>SKILLS</strong><span>The tools and ways of working I reach for. ↗</span></a><a href="/notes/"><b>04</b><strong>NOTES</strong><span>Ideas on useful AI and careful engineering. ↗</span></a><a href="/contact/"><b>05</b><strong>CONTACT</strong><span>Have an idea? Let’s talk. ↗</span></a></nav></section>
+    <section class="stats page-wrap" aria-label="Portfolio highlights"><div class="stat"><strong>2</strong><span>BUILDS SHIPPED</span></div><div class="stat"><strong class="years-learning">1<span>+</span></strong><span>YEARS LEARNING</span></div><div class="stat"><strong><b id="home-contrib-stat">Unavailable</b></strong><span>GITHUB CONTRIBUTIONS</span></div></section>
+    <section class="home-preview home-about section-rule page-wrap" aria-labelledby="home-about-title">
+      <div class="home-preview-heading"><span class="home-label">A LITTLE ABOUT ME <span aria-hidden="true">✳</span></span><span class="home-scribble">hello, again!</span></div>
+      <div class="home-about-grid">
+        <h2 id="home-about-title">CURIOUS BY NATURE.<br /><span>USEFUL BY DESIGN.</span></h2>
+        <div class="home-about-copy">
+          <p class="home-lead">Good software starts with a real problem and gets better when the details feel human.</p>
+          <p>I’m Abraham, a Full-Stack AI Engineer building backend systems and web apps while learning through hands-on projects and collaboration.</p>
+          <a class="home-more" href="/about/">MORE ABOUT ME <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="home-pill-row"><span>BACKEND &amp; APIs</span><span>APPLIED AI</span><span>THOUGHTFUL PRODUCTS</span></div>
+    </section>
+
+    <section class="home-preview home-toolbox section-rule page-wrap" aria-labelledby="home-skills-title">
+      <div class="home-preview-heading"><span class="home-label">WHAT I BUILD WITH <span aria-hidden="true">✳</span></span><span class="home-scribble">always learning ↘</span></div>
+      <div class="home-section-title"><h2 id="home-skills-title">THE <span>TOOLBOX.</span></h2><p>Right tool for the real problem.<br />A few of the tools I reach for.</p></div>
+      <div class="home-skills-grid">
+        <div class="home-skill"><img src="/assets/tech-logos/go.svg" alt="" width="30" height="30" /><strong>Go</strong><span>BACKEND &amp; SYSTEMS</span></div>
+        <div class="home-skill"><img src="/assets/tech-logos/javascript.svg" alt="" width="30" height="30" /><strong>JavaScript</strong><span>WEB &amp; FULL-STACK</span></div>
+        <div class="home-skill"><img src="/assets/tech-logos/python.svg" alt="" width="30" height="30" /><strong>Python</strong><span>AI &amp; AUTOMATION</span></div>
+        <div class="home-skill"><img src="/assets/tech-logos/html5.svg" alt="" width="30" height="30" /><strong>HTML</strong><span>WEB &amp; SEMANTICS</span></div>
+        <div class="home-skill"><img src="/assets/tech-logos/css3.svg" alt="" width="30" height="30" /><strong>CSS</strong><span>STYLING &amp; LAYOUT</span></div>
+        <div class="home-skill"><img src="/assets/tech-logos/git.svg" alt="" width="30" height="30" /><strong>Git</strong><span>VERSION CONTROL</span></div>
+      </div>
+      <a class="home-more" href="/skills/">EXPLORE ALL SKILLS <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="home-preview home-builds section-rule page-wrap" aria-labelledby="home-builds-title">
+      <div class="home-preview-heading"><span class="home-label">A FEW THINGS I'VE MADE <span aria-hidden="true">✳</span></span><span class="home-scribble">made to be useful!</span></div>
+      <div class="home-section-title"><h2 id="home-builds-title">FEATURED <span>BUILDS.</span></h2><p>Real projects, from idea to interface.<br />Source and live demos on the Builds page.</p></div>
+      <div class="home-build-grid">
+        <article class="home-build-card home-build-card--coral">
+          <div class="home-build-top"><span>PERSONAL FINANCE</span><span aria-hidden="true">✳</span></div>
+          <h3>Spendly<span>.</span></h3><p>A budget tracker with spending charts, category budgets and an AI assistant that helps make sense of your spending.</p>
+          <div class="home-build-tags"><span>GO</span><span>SQLITE</span><span>AI POWERED</span></div>
+          <a href="/work/" aria-label="Explore Spendly on the Builds page">EXPLORE THE BUILD <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="home-build-card home-build-card--yellow">
+          <div class="home-build-top"><span>ON-DEMAND SERVICES</span><span aria-hidden="true">✳</span></div>
+          <h3>247Sparkle<span>.</span></h3><p>A laundry and cleaning platform with customer booking, checkout and order tracking, plus dedicated team portals.</p>
+          <div class="home-build-tags"><span>NEXT.JS</span><span>TYPESCRIPT</span><span>POSTGRESQL</span></div>
+          <a href="/work/" aria-label="Explore 247Sparkle on the Builds page">EXPLORE THE BUILD <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <a class="home-more" href="/work/">SEE ALL BUILDS <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="home-preview home-contact section-rule page-wrap" aria-labelledby="home-contact-title">
+      <div class="home-preview-heading"><span class="home-label">LET’S TALK <span aria-hidden="true">✳</span></span><span class="home-scribble">good things start here</span></div>
+      <div class="home-contact-grid"><h2 id="home-contact-title">HAVE AN IDEA?<br /><span>LET’S BUILD.</span></h2><div><p>I’m open to thoughtful teams, ambitious ideas and opportunities to build something useful.</p><a class="button button--yellow" href="/contact/">GET IN TOUCH <span aria-hidden="true">↗</span></a><a class="home-contact-email" href="mailto:info.abdavid@gmail.com">info.abdavid@gmail.com ↗</a></div></div>
+    </section>
   </main>
-  <footer class="site-footer page-wrap"><span>© <span id="current-year">2026</span> Abraham David</span><span>PYTHON · GO · MODERN WEB · AI</span><a href="/">AD ↗</a></footer>
+  <footer class="site-footer page-wrap"><span>© <span id="current-year">2026</span> Abraham David</span><span>PYTHON · GO · MODERN WEB · AI</span><a href="/ab-admin/">ADMIN ↗</a><a href="/">AD ↗</a></footer>
 </body>
 </html>

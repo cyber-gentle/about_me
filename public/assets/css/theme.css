@@ -1,0 +1,54 @@
+/* Floating appearance control, shared by the portfolio and admin. */
+.theme-float{position:fixed;z-index:80;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:system-ui,-apple-system,sans-serif}
+.theme-float-trigger{display:grid;place-items:center;width:48px;height:48px;padding:0;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:25px;line-height:1;cursor:pointer}
+.theme-float-trigger:hover{transform:translate(-1px,-1px)}
+.theme-float-trigger:focus-visible,.theme-option:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.theme-panel{width:160px;padding:11px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.theme-panel[hidden]{display:none!important}
+.theme-panel p{margin:0 6px 8px;font-size:9px;font-weight:800;letter-spacing:.12em}
+.theme-option{display:flex;width:100%;align-items:center;gap:10px;padding:9px 7px;border:0;background:transparent;color:var(--ink);text-align:left;font:700 12px/1.2 system-ui,sans-serif;cursor:pointer}
+.theme-option:hover,.theme-option[aria-pressed="true"]{background:var(--yellow)}
+.theme-option-icon{width:17px;font-size:15px;text-align:center}
+.theme-option-mark{visibility:hidden;margin-left:auto}
+.theme-option[aria-pressed="true"] .theme-option-mark{visibility:visible}
+@media(max-width:700px){.theme-float{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.theme-float-trigger{width:44px;height:44px}}
+
+html[data-theme="dark"]{color-scheme:dark;--paper:#191b1c;--paper-2:#232526;--ink:#f3eee2;--muted:#c4bfb3;--line:#55544f;--yellow:#5c4b15;--coral:#ff9b86;--mint:#315044;--white:#292b2b}
+html[data-theme="dark"] body{background-color:var(--paper);background-image:linear-gradient(to bottom,transparent 31px,rgba(255,255,255,.045) 32px,transparent 33px)}
+html[data-theme="dark"] .site-header{background:rgba(25,27,28,.97)}
+html[data-theme="dark"] .brand-badge,html[data-theme="dark"] .photo-sticker--bottom{background:#a24b38;color:#fff}
+html[data-theme="dark"] .hero-photo-wrap,html[data-theme="dark"] .resume-inline{background:var(--white)}
+html[data-theme="dark"] .photo-caption{background:rgba(25,27,28,.9);color:var(--ink)}
+html[data-theme="dark"] .photo-caption i{color:#d2cbbd}
+html[data-theme="dark"] .button--dark{background:#f3eee2;color:#191b1c}
+html[data-theme="dark"] .skills-section,html[data-theme="dark"] .experience-section,html[data-theme="dark"] .blog-section,html[data-theme="dark"] .home-directory,html[data-theme="dark"] .home-toolbox,html[data-theme="dark"] .testimonial-share{background:rgba(255,255,255,.035)}
+html[data-theme="dark"] .location-note,html[data-theme="dark"] .about-content>p:not(.about-lead),html[data-theme="dark"] .section-heading-row>p,html[data-theme="dark"] .filter-button span,html[data-theme="dark"] .skill-card p,html[data-theme="dark"] .skill-card-foot,html[data-theme="dark"] .skills-footnote,html[data-theme="dark"] .experience-intro>p,html[data-theme="dark"] .timeline-date,html[data-theme="dark"] .timeline-subtitle,html[data-theme="dark"] .timeline-item>div>p:last-of-type,html[data-theme="dark"] .education-grid>div:nth-child(2)>p,html[data-theme="dark"] .education-topics span,html[data-theme="dark"] .blog-card>p,html[data-theme="dark"] .article-grid p,html[data-theme="dark"] .site-footer,html[data-theme="dark"] .hero-signoff,html[data-theme="dark"] .route-intro>p,html[data-theme="dark"] .page-next>span,html[data-theme="dark"] .directory-grid>a>span,html[data-theme="dark"] .github-bio,html[data-theme="dark"] .github-stats dt,html[data-theme="dark"] .gh-graph-months,html[data-theme="dark"] .gh-graph-note,html[data-theme="dark"] .about-notes p,html[data-theme="dark"] .about-stats em,html[data-theme="dark"] .testimonial-who span,html[data-theme="dark"] .home-about-copy p,html[data-theme="dark"] .home-section-title>p,html[data-theme="dark"] .home-skill>span,html[data-theme="dark"] .testimonials-empty,html[data-theme="dark"] .testimonial-share-intro>p,html[data-theme="dark"] .resume-section p,html[data-theme="dark"] .resume-section li,html[data-theme="dark"] .resume-side-block p,html[data-theme="dark"] .resume-side-block li,html[data-theme="dark"] .resume-date{color:#d2cbbd}
+html[data-theme="dark"] .home-about-copy .home-lead,html[data-theme="dark"] .home-contact-grid p{color:var(--ink)}
+html[data-theme="dark"] .case-card--coral,html[data-theme="dark"] .home-build-card--coral,html[data-theme="dark"] .home-contact{background:#77392e;color:var(--ink)}
+html[data-theme="dark"] .home-contact .home-label span,html[data-theme="dark"] .home-contact h2 span{color:#ffd4c9}
+html[data-theme="dark"] .case-preview,html[data-theme="dark"] .case-preview--lumen,html[data-theme="dark"] .case-preview--relay,html[data-theme="dark"] .case-preview--forma{background:#252928}
+html[data-theme="dark"] .relay-dashboard,html[data-theme="dark"] .forma-dashboard{background:#292b2b}
+html[data-theme="dark"] .preview-main small,html[data-theme="dark"] .preview-input,html[data-theme="dark"] .relay-dashboard>p,html[data-theme="dark"] .relay-top em,html[data-theme="dark"] .relay-bottom b,html[data-theme="dark"] .forma-dashboard>small,html[data-theme="dark"] .forma-dashboard>div i,html[data-theme="dark"] .forma-dashboard>div b{color:#d2cbbd}
+html[data-theme="dark"] .contact-side,html[data-theme="dark"] .contact-section{background:#272c2d;color:var(--ink)}
+html[data-theme="dark"] .contact-side>p,html[data-theme="dark"] .contact-content>p,html[data-theme="dark"] .contact-email,html[data-theme="dark"] .contact-location,html[data-theme="dark"] .contact-open{color:#ddd7c9}
+html[data-theme="dark"] .contact-card-intro{color:var(--ink)}
+html[data-theme="dark"] .github-card,html[data-theme="dark"] .github-graph{color:var(--ink)}
+html[data-theme="dark"] .testimonial-form input,html[data-theme="dark"] .testimonial-form textarea{background:var(--white);color:var(--ink)}
+
+html[data-theme="dark"] .theme-admin .top,html[data-theme="dark"] .theme-admin .card{background:var(--paper)}
+html[data-theme="dark"] .theme-admin .login,html[data-theme="dark"] .theme-admin .notice,html[data-theme="dark"] .theme-admin .editor,html[data-theme="dark"] .theme-admin input,html[data-theme="dark"] .theme-admin textarea,html[data-theme="dark"] .theme-admin select,html[data-theme="dark"] .theme-admin .secondary,html[data-theme="dark"] .theme-admin .tabs button,html[data-theme="dark"] .theme-admin .small-button{background:#292b2b;color:var(--ink)}
+html[data-theme="dark"] .theme-admin .button,html[data-theme="dark"] .theme-admin .tabs button.active{background:var(--yellow);color:var(--ink)}
+html[data-theme="dark"] .theme-admin .login p,html[data-theme="dark"] .theme-admin .notice p,html[data-theme="dark"] .theme-admin .app-head p,html[data-theme="dark"] .theme-admin .section-intro,html[data-theme="dark"] .theme-admin .file-help{color:#d2cbbd}
+html[data-theme="dark"] .theme-admin .pending-reviews{background:#3b351f}
+html[data-theme="dark"] .theme-admin .status,html[data-theme="dark"] .theme-admin .small-button.danger{color:#ffad9b}
+html[data-theme="dark"] .theme-admin .brand span{background:#a24b38;color:#fff}
+html[data-theme="dark"] .github-avatar{mix-blend-mode:normal}
+html[data-theme="dark"] .home-build-card h3 span,html[data-theme="dark"] .case-copy h3 span{color:#ffd4c9}
+html[data-theme="dark"] .home-build-card>a:hover{color:#ffd4c9}
+html[data-theme="dark"] .contact-section .section-kicker{color:var(--ink)}
+html[data-theme="dark"] .hero-name-card{background:rgba(40,42,42,.85)}
+html[data-theme="dark"] .stats{background:rgba(255,255,255,.03)}
+/* Keep dark brand marks legible in dark mode without recoloring their SVGs. */
+html[data-theme="dark"] img[src$="/nextjs.svg"],html[data-theme="dark"] img[src$="/prisma.svg"],html[data-theme="dark"] img[src$="/sqlite.svg"],html[data-theme="dark"] img[src$="/gemini.svg"]{background:#fff;border-radius:6px;padding:3px}
+
+html[data-theme="dark"] .route-intro--readable h1 span { text-shadow: none; }

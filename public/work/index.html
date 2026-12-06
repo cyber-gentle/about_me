@@ -14,11 +14,21 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Handjet:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Just+Me+Again+Down+Here&family=Bowlby+One+SC&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
-  <script src="/script.js" defer></script>
-</head>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/supabase-config.js" defer></script><script src="/assets/js/portfolio-data.js" defer></script><script src="/assets/js/script.js" defer></script><script src="/assets/js/portfolio-render.js" defer></script>
+<link rel="stylesheet" href="/assets/css/theme.css" /><script src="/assets/js/theme.js"></script><style>
+  #page-loading{display:none}
+  #page-load-warning:not([hidden]){padding:12px 20px;text-align:center;background:var(--yellow,#ffdf58);color:var(--ink,#171717);font:600 13px system-ui,sans-serif}
+  html.portfolio-loading body>*:not(#page-loading){visibility:hidden}
+  html.portfolio-loading #page-loading{display:flex;visibility:visible;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:var(--paper,#fbfaf5);color:var(--ink,#171717);font:700 12px system-ui,sans-serif;letter-spacing:.12em}
+  #page-loading .loading-mark{display:grid;place-items:center;width:52px;height:52px;border:2px solid currentColor;border-radius:50%;background:var(--yellow,#ffdf58);letter-spacing:0;font-size:17px}
+  .page-loading-track{width:min(220px,70vw);height:8px;border:1px solid currentColor;background:var(--paper-2,#f5f2e8);overflow:hidden}
+  .page-loading-track::after{content:'';display:block;width:40%;height:100%;background:var(--coral,#ff684d);animation:page-loading-move 1.25s ease-in-out infinite alternate}
+  @keyframes page-loading-move{from{transform:translateX(0)}to{transform:translateX(150%)}}
+  @media(prefers-reduced-motion:reduce){.page-loading-track::after{animation:none;transform:translateX(75%)}}
+</style><script>document.documentElement.classList.add('portfolio-loading');window.portfolioLoadState={timedOut:false,finished:false,finish:function(reason){if(this.finished)return;this.finished=true;this.timedOut=reason==='timeout';clearTimeout(this.timer);document.documentElement.classList.remove('portfolio-loading');if(reason){var warning=document.getElementById('page-load-warning');if(warning)warning.hidden=false;var loading=document.getElementById('testimonials-loading');if(loading)loading.textContent='Testimonials could not be loaded. Please refresh to try again.'}}};window.portfolioLoadState.timer=setTimeout(function(){window.portfolioLoadState.finish('timeout')},8000);</script></head>
 
-<body><a class="skip-link" href="#main">Skip to content</a>
+<body class="theme-public"><div id="page-load-warning" role="status" hidden>Latest content could not be loaded. Showing the saved page; refresh to try again.</div><div id="page-loading" role="status" aria-live="polite"><span class="loading-mark" aria-hidden="true">AD</span><span>LOADING…</span><span class="page-loading-track" role="progressbar" aria-label="Loading"></span></div><a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <header class="site-header" id="top"><a class="brand" href="/" aria-label="Abraham David home"><span
         class="brand-badge">AD</span><span class="brand-name">ABRAHAM<br />DAVID</span></a><button class="menu-toggle"
@@ -28,15 +38,15 @@
           aria-hidden="true">⌂</span> HOME</a><a class="nav-item" href="/about/"><span aria-hidden="true">♙</span>
         ABOUT</a><a class="nav-item is-active" href="/work/" aria-current="page"><span aria-hidden="true">▦</span>
         BUILDS</a><a class="nav-item" href="/skills/"><span aria-hidden="true">◆</span> SKILLS</a><a class="nav-item"
-        href="/notes/"><span aria-hidden="true">▤</span> NOTES</a><a class="nav-item contact-nav-item"
+        href="/notes/"><span aria-hidden="true">▤</span> NOTES</a><a class="nav-item" href="/testimonials/" hidden><span aria-hidden="true">✳</span> TESTIMONIALS</a><a class="nav-item resume-nav-item" href="/resume/"><span aria-hidden="true">↓</span> RÉSUMÉ</a><a class="nav-item contact-nav-item"
         href="/contact/"><span aria-hidden="true">♥</span> CONTACT</a></nav>
-    <div class="header-actions"><a class="resume-button" href="/Abraham-David-Resume.pdf" download><span
-          aria-hidden="true">↓</span> RESUME</a><a class="contact-button" href="/contact/"><span
+    <div class="header-actions"><a class="resume-button" href="/resume/"><span
+          aria-hidden="true">↓</span> RÉSUMÉ</a><a class="contact-button" href="/contact/"><span
           aria-hidden="true">♥</span> CONTACT</a></div>
   </header>
   <main id="main" class="inner-page">
-    <header class="route-intro page-wrap">
-      <div class="section-kicker"><span>02</span><span>BUILDS</span><i></i></div>
+    <header class="route-intro page-wrap route-intro--readable">
+      <div class="section-kicker builds-page-label"><b>BUILDS</b><i></i></div>
       <h1>Ideas worth<br /><span>making real.</span></h1>
       <p>Real projects I’ve built end to end—source on GitHub, live for you to try.</p>
       <div class="route-intro-note">TWO BUILDS / REAL PROJECTS—SOURCE AND LIVE DEMOS INCLUDED</div>
@@ -53,29 +63,20 @@
           <h3>Spendly<span>.</span></h3>
           <p class="case-description">A personal budget tracker with spending charts, monthly category budgets, and CSV
             export—plus an AI assistant that explains your spending and only saves changes after you confirm.</p>
-          <div class="case-tags"><span>GO</span><span>SQLITE (TURSO)</span><span>CHART.JS</span><span>GEMINI API</span>
+          <div class="case-tags"><span>GO</span><span>SQLITE (TURSO)</span><span>CHART.JS</span><span>AI POWERED</span>
           </div>
           <details class="case-details">
             <summary>EXPLORE THE BUILD <span>↘</span></summary>
             <p>Spendly turns raw transactions into a picture you can act on: category budgets keep months honest,
-              Chart.js renders the trends, and the Gemini-powered assistant summarizes your spending in plain
+              Chart.js renders the trends, and the AI-powered assistant summarizes your spending in plain
               language—never saving a change without your confirmation.</p>
           </details>
           <div class="case-links"><a href="https://github.com/cyber-gentle/Budget-tracker" target="_blank"
               rel="noopener">GITHUB <span>↗</span></a><a href="https://spendli.vercel.app" target="_blank"
               rel="noopener">LIVE DEMO <span>↗</span></a></div>
         </div>
-        <div class="case-preview" aria-label="Spendly budget tracker interface">
-          <div class="preview-window">
-            <div class="preview-bar"><span>◉</span><span>◉</span><span>◉</span><b>SPENDLY / OCTOBER</b></div>
-            <div class="preview-body">
-              <div class="preview-sidebar"><i></i><i></i><i></i><i></i></div>
-              <div class="preview-main"><small>BUDGET HEALTHY</small><strong>₦128,400<br />left this month.</strong>
-                <div class="preview-input">✎ &nbsp; Tell Spendly what you spent</div>
-                <div class="preview-pills"><i>Food</i><i>Transport</i></div>
-              </div><span class="preview-star">✳</span>
-            </div>
-          </div><span class="preview-sticker">CHARTS THAT<br />EXPLAIN THEMSELVES</span>
+        <div class="case-preview case-preview--screenshot case-preview--spendly">
+          <img src="/assets/projects/spendly-banner.jpg" data-supabase-src="https://wbkkqejbihdnwqychgsq.supabase.co/storage/v1/object/public/portfolio-media/spendly-banner.jpg" alt="Spendly personal finance tracker banner showing a dashboard and AI budget assistant" width="1672" height="941" loading="lazy" />
         </div>
       </article>
       <article class="case-card case-card--yellow">
@@ -85,7 +86,7 @@
           <h3>247Sparkle<span>.</span></h3>
           <p class="case-description">An on-demand laundry, cleaning, and fumigation platform with customer booking,
             Paystack checkout, and live order tracking—plus separate portals for riders, partners, and admins.</p>
-          <div class="case-tags"><span>NEXT.JS</span><span>TYPESCRIPT</span><span>POSTGRESQL</span><span>PAYSTACK</span>
+          <div class="case-tags"><span>NEXT.JS</span><span>TYPESCRIPT</span><span>POSTGRESQL</span><span>PRISMA</span><span>PAYSTACK</span>
           </div>
           <details class="case-details">
             <summary>EXPLORE THE BUILD <span>↘</span></summary>
@@ -97,17 +98,8 @@
               rel="noopener">GITHUB <span>↗</span></a><a href="https://two47sparkle.onrender.com/" target="_blank"
               rel="noopener">LIVE DEMO <span>↗</span></a></div>
         </div>
-        <div class="case-preview" aria-label="247Sparkle order tracking interface">
-          <div class="preview-window">
-            <div class="preview-bar"><span>◉</span><span>◉</span><span>◉</span><b>247SPARKLE / ORDERS</b></div>
-            <div class="preview-body">
-              <div class="preview-sidebar"><i></i><i></i><i></i><i></i></div>
-              <div class="preview-main"><small>ORDER #1042</small><strong>Your laundry is<br />on the way.</strong>
-                <div class="preview-input">⏱ &nbsp; Arriving in about 25 minutes</div>
-                <div class="preview-pills"><i>Track</i><i>Rebook</i></div>
-              </div><span class="preview-star">✳</span>
-            </div>
-          </div><span class="preview-sticker">BOOKED.<br />TRACKED. DONE.</span>
+        <div class="case-preview case-preview--screenshot">
+          <img src="/assets/projects/247sparkle-screenshot.jpg" data-supabase-src="https://wbkkqejbihdnwqychgsq.supabase.co/storage/v1/object/public/portfolio-media/247sparkle-screenshot.jpg" alt="Screenshot of the 247Sparkle laundry and cleaning website homepage" width="1440" height="900" loading="lazy" />
         </div>
       </article>
     </section>

@@ -1,5 +1,29 @@
+// Local files remain usable without JavaScript and if a Storage image fails to load.
+// Delegation also handles project previews cloned by the CMS renderer.
+document.addEventListener('error', (event) => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || !image.dataset.localFallback) return;
+  const fallback = image.dataset.localFallback;
+  if (image.getAttribute('src') !== fallback) image.setAttribute('src', fallback);
+}, true);
+document.querySelectorAll('img[data-supabase-src]').forEach((image) => {
+  image.dataset.localFallback = image.getAttribute('src');
+  image.setAttribute('src', image.dataset.supabaseSrc);
+});
+
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#primary-navigation');
+const testimonialsVisible = window.PORTFOLIO_FEATURES?.SHOW_TESTIMONIAL === true;
+document.querySelectorAll('#primary-navigation a[href="/testimonials/"]').forEach((a) => { a.hidden = !testimonialsVisible; });
+const testimonialContent = document.querySelector('#testimonials-public');
+const testimonialUnavailable = document.querySelector('#testimonials-unavailable');
+const testimonialLoading = document.querySelector('#testimonials-loading');
+if (testimonialContent) testimonialContent.hidden = !testimonialsVisible;
+if (testimonialUnavailable) testimonialUnavailable.hidden = testimonialsVisible;
+if (testimonialLoading) testimonialLoading.hidden = true;
+const current = new Date();
+const monthsLearning = (current.getFullYear() - 2025) * 12 + current.getMonth() - 9;
+document.querySelectorAll('.years-learning').forEach((item) => { const years=Math.max(0,Math.floor(monthsLearning/12)); item.textContent = years ? `${years}+` : '<1'; });
 
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => document.body.classList.add('is-fonts-ready'));
@@ -21,7 +45,6 @@ document.addEventListener('click', (event) => {
 });
 
 const filterButtons = document.querySelectorAll('.filter-button');
-const skillCards = document.querySelectorAll('.skill-card');
 filterButtons.forEach((button) => button.addEventListener('click', () => {
   const category = button.dataset.filter;
   filterButtons.forEach((candidate) => {
@@ -29,7 +52,8 @@ filterButtons.forEach((button) => button.addEventListener('click', () => {
     candidate.classList.toggle('is-selected', selected);
     candidate.setAttribute('aria-pressed', String(selected));
   });
-  skillCards.forEach((card) => { card.hidden = category !== 'all' && card.dataset.category !== category; });
+  document.querySelectorAll('.skill-card').forEach((card) => { card.hidden = category !== 'all' && card.dataset.category !== category; });
+  document.querySelectorAll('.skill-group-heading').forEach((heading) => { heading.hidden = ![...document.querySelectorAll('.skill-card')].some((card) => !card.hidden && card.dataset.skillGroup === heading.dataset.skillGroup); });
 }));
 
 const progressBar = document.querySelector('#scroll-progress-bar');
@@ -69,13 +93,13 @@ if (githubGraph) {
     .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
     .then((data) => {
       const days = data && Array.isArray(data.contributions) ? data.contributions : [];
-      if (!days.length) return;
+      if (!days.length) throw new Error('No contribution data');
       const total = data.total && Number.isFinite(data.total.lastYear)
         ? data.total.lastYear
         : days.reduce((sum, day) => sum + day.count, 0);
 
       const note = document.querySelector('#github-graph-note');
-      if (note) note.textContent = `${total.toLocaleString('en-US')} PUBLIC COMMITS IN THE LAST YEAR`;
+      if (note) note.textContent = `${total.toLocaleString('en-US')} CONTRIBUTIONS IN THE LAST YEAR`;
       const statTotal = document.querySelector('#gh-stat-total');
       if (statTotal) statTotal.textContent = total.toLocaleString('en-US');
 
@@ -102,7 +126,7 @@ if (githubGraph) {
       const grid = document.createElement('div');
       grid.className = 'gh-graph-grid';
       grid.setAttribute('role', 'img');
-      grid.setAttribute('aria-label', `Heatmap of ${total.toLocaleString('en-US')} public GitHub commits over the last year`);
+      grid.setAttribute('aria-label', `Heatmap of ${total.toLocaleString('en-US')} GitHub contributions over the last year`);
       weeks.forEach((weekDays) => {
         weekDays.forEach((day) => {
           const cell = document.createElement('span');
@@ -141,7 +165,7 @@ if (githubGraph) {
           return;
         }
         const count = Number(cell.dataset.count);
-        const countLabel = count === 0 ? 'NO COMMITS' : count === 1 ? '1 COMMIT' : `${count} COMMITS`;
+        const countLabel = count === 0 ? 'NO CONTRIBUTIONS' : count === 1 ? '1 CONTRIBUTION' : `${count} CONTRIBUTIONS`;
         tooltip.innerHTML = `<span>${countLabel}</span>${formatDate(cell.dataset.date)}`;
         tooltip.classList.add('is-visible');
         const x = cell.offsetLeft + cell.offsetWidth / 2;
@@ -153,7 +177,7 @@ if (githubGraph) {
       });
       grid.addEventListener('mouseleave', () => tooltip.classList.remove('is-visible'));
     })
-    .catch(() => { /* keep static heatmap fallback */ });
+    .catch(() => { githubGraph.textContent = 'Unable to fetch graph'; const note=document.querySelector('#github-graph-note'); if(note) note.textContent=''; const total=document.querySelector('#gh-stat-total'); if(total) total.textContent='Unavailable'; });
 }
 
 const homeContribStat = document.querySelector('#home-contrib-stat');
@@ -162,7 +186,8 @@ if (homeContribStat) {
     .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
     .then((data) => {
       const total = data && data.total ? data.total.lastYear : undefined;
-      if (Number.isFinite(total)) homeContribStat.textContent = total.toLocaleString('en-US');
+      if (!Number.isFinite(total)) throw new Error('No contribution total');
+      homeContribStat.textContent = total.toLocaleString('en-US');
     })
-    .catch(() => { /* keep static fallback */ });
+    .catch(() => { homeContribStat.textContent = 'Unavailable'; });
 }

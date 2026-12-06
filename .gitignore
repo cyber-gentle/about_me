@@ -4,3 +4,8 @@ dist/
 .DS_Store
 *.local
 .env
+
+# Local Vercel metadata and environment secrets
+.vercel/
+.env.*
+!.env.example

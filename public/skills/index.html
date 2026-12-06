@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#fbfaf5" />
-  <meta name="description" content="Abraham David's engineering, AI, product, and systems capabilities." />
+  <meta name="description" content="Tools Abraham David uses and is still learning: Go, Python, JavaScript, REST APIs, SQL databases and Git." />
   <title>Skills — Abraham David</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,108 +12,129 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Handjet:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Just+Me+Again+Down+Here&family=Bowlby+One+SC&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
-  <script src="/script.js" defer></script>
-</head>
-<body><a class="skip-link" href="#main">Skip to content</a>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/supabase-config.js" defer></script><script src="/assets/js/portfolio-data.js" defer></script><script src="/assets/js/script.js" defer></script><script src="/assets/js/portfolio-render.js" defer></script>
+<link rel="stylesheet" href="/assets/css/theme.css" /><script src="/assets/js/theme.js"></script><style>
+  #page-loading{display:none}
+  #page-load-warning:not([hidden]){padding:12px 20px;text-align:center;background:var(--yellow,#ffdf58);color:var(--ink,#171717);font:600 13px system-ui,sans-serif}
+  html.portfolio-loading body>*:not(#page-loading){visibility:hidden}
+  html.portfolio-loading #page-loading{display:flex;visibility:visible;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:var(--paper,#fbfaf5);color:var(--ink,#171717);font:700 12px system-ui,sans-serif;letter-spacing:.12em}
+  #page-loading .loading-mark{display:grid;place-items:center;width:52px;height:52px;border:2px solid currentColor;border-radius:50%;background:var(--yellow,#ffdf58);letter-spacing:0;font-size:17px}
+  .page-loading-track{width:min(220px,70vw);height:8px;border:1px solid currentColor;background:var(--paper-2,#f5f2e8);overflow:hidden}
+  .page-loading-track::after{content:'';display:block;width:40%;height:100%;background:var(--coral,#ff684d);animation:page-loading-move 1.25s ease-in-out infinite alternate}
+  @keyframes page-loading-move{from{transform:translateX(0)}to{transform:translateX(150%)}}
+  @media(prefers-reduced-motion:reduce){.page-loading-track::after{animation:none;transform:translateX(75%)}}
+</style><script>document.documentElement.classList.add('portfolio-loading');window.portfolioLoadState={timedOut:false,finished:false,finish:function(reason){if(this.finished)return;this.finished=true;this.timedOut=reason==='timeout';clearTimeout(this.timer);document.documentElement.classList.remove('portfolio-loading');if(reason){var warning=document.getElementById('page-load-warning');if(warning)warning.hidden=false;var loading=document.getElementById('testimonials-loading');if(loading)loading.textContent='Testimonials could not be loaded. Please refresh to try again.'}}};window.portfolioLoadState.timer=setTimeout(function(){window.portfolioLoadState.finish('timeout')},8000);</script></head>
+<body class="theme-public"><div id="page-load-warning" role="status" hidden>Latest content could not be loaded. Showing the saved page; refresh to try again.</div><div id="page-loading" role="status" aria-live="polite"><span class="loading-mark" aria-hidden="true">AD</span><span>LOADING…</span><span class="page-loading-track" role="progressbar" aria-label="Loading"></span></div><a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <header class="site-header" id="top"><a class="brand" href="/" aria-label="Abraham David home"><span class="brand-badge">AD</span><span class="brand-name">ABRAHAM<br />DAVID</span></a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
-    <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation"><a class="nav-item" href="/"><span aria-hidden="true">⌂</span> HOME</a><a class="nav-item" href="/about/"><span aria-hidden="true">♙</span> ABOUT</a><a class="nav-item is-active" href="/work/"><span aria-hidden="true">▦</span> BUILDS</a><a class="nav-item" href="/skills/"><span aria-hidden="true">◆</span> SKILLS</a><a class="nav-item" href="/notes/"><span aria-hidden="true">▤</span> NOTES</a><a class="nav-item contact-nav-item" href="/contact/"><span aria-hidden="true">♥</span> CONTACT</a></nav>
-    <div class="header-actions"><a class="resume-button" href="/Abraham-David-Resume.pdf" download><span aria-hidden="true">↓</span> RESUME</a><a class="contact-button" href="/contact/"><span aria-hidden="true">♥</span> CONTACT</a></div>
+    <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation"><a class="nav-item" href="/"><span aria-hidden="true">⌂</span> HOME</a><a class="nav-item" href="/about/"><span aria-hidden="true">♙</span> ABOUT</a><a class="nav-item" href="/work/"><span aria-hidden="true">▦</span> BUILDS</a><a class="nav-item is-active" href="/skills/" aria-current="page"><span aria-hidden="true">◆</span> SKILLS</a><a class="nav-item" href="/notes/"><span aria-hidden="true">▤</span> NOTES</a><a class="nav-item" href="/testimonials/" hidden><span aria-hidden="true">✳</span> TESTIMONIALS</a><a class="nav-item resume-nav-item" href="/resume/"><span aria-hidden="true">↓</span> RÉSUMÉ</a><a class="nav-item contact-nav-item" href="/contact/"><span aria-hidden="true">♥</span> CONTACT</a></nav>
+    <div class="header-actions"><a class="resume-button" href="/resume/"><span aria-hidden="true">↓</span> RÉSUMÉ</a><a class="contact-button" href="/contact/"><span aria-hidden="true">♥</span> CONTACT</a></div>
   </header>
   <main id="main" class="inner-page">
-    <header class="route-intro page-wrap">
-      <div class="section-kicker"><span>03</span><span>TOOLS &amp; PRACTICE</span><i></i></div>
+    <header class="route-intro page-wrap route-intro--readable">
+      <div class="section-kicker"><b>TOOLS &amp; PRACTICE</b><i></i></div>
       <h1>Right tool for<br /><span>the real problem.</span></h1>
-      <p>Always learning what comes next. Here's a snapshot of the languages, product instincts, and engineering practices I bring to the work.</p>
+      <p>A snapshot of the tools I use now and the ones I'm still learning.</p>
       <div class="route-intro-note">A LIVING TOOLKIT — NOT A FINISH LINE</div>
     </header>
     <section class="skills-section section-rule page-wrap" aria-labelledby="skills-title">
       <div class="section-heading-row">
         <div>
-          <div class="section-kicker"><span>01</span><span>WHAT I BUILD WITH</span></div>
+          <div class="section-kicker"><b>WHAT I BUILD WITH</b></div>
           <h2 id="skills-title">THE TOOLBOX<span>↘</span></h2>
         </div>
         <p>Right tool for the real problem.<br />Always learning what comes next.</p>
       </div>
-      <div class="skill-filters" role="group" aria-label="Filter skills"><button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">ALL <span>15</span></button><button class="filter-button" type="button" data-filter="languages" aria-pressed="false">LANGUAGES <span>04</span></button><button class="filter-button" type="button" data-filter="web" aria-pressed="false">WEB &amp; APIS <span>04</span></button><button class="filter-button" type="button" data-filter="data" aria-pressed="false">DATA <span>02</span></button><button class="filter-button" type="button" data-filter="infra" aria-pressed="false">INFRA &amp; TOOLS <span>05</span></button></div>
+      <div class="skill-filters" role="group" aria-label="Filter skills"><button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">ALL <span>21</span></button><button class="filter-button" type="button" data-filter="languages" aria-pressed="false">LANGUAGES <span>04</span></button><button class="filter-button" type="button" data-filter="web" aria-pressed="false">WEB &amp; APIS <span>07</span></button><button class="filter-button" type="button" data-filter="data" aria-pressed="false">DATA <span>05</span></button><button class="filter-button" type="button" data-filter="infra" aria-pressed="false">INFRA &amp; TOOLS <span>05</span></button></div>
       <div class="skill-grid" id="skill-grid" aria-live="polite">
-        <article class="skill-card" data-category="languages">
+        <article data-skill-group="learned" class="skill-card" data-category="languages">
           <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/go.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>Go</h3>
           <p>Practical, efficient building blocks for backend services and system tools that stay dependable.</p>
           <div class="skill-card-foot"><span>SERVICES · SYSTEMS · APIs</span><b>Go</b></div>
         </article>
-        <article class="skill-card" data-category="languages">
+        <article data-skill-group="learned" class="skill-card" data-category="languages">
           <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/javascript.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>JavaScript</h3>
-          <p>The versatile layer for web apps, tooling, and everything in between.</p>
+          <p>Building web interfaces and application features with JavaScript.</p>
           <div class="skill-card-foot"><span>WEB · TOOLS · FULL-STACK</span><b>JS</b></div>
         </article>
-        <article class="skill-card" data-category="languages">
-          <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/typescript.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>TypeScript</h3>
-          <p>Strong, expressive types for applications that grow with care.</p>
-          <div class="skill-card-foot"><span>TYPES · PRODUCT · WEB</span><b>TS</b></div>
-        </article>
-        <article class="skill-card skill-card--yellow" data-category="languages">
+        <article data-skill-group="learned" class="skill-card skill-card--yellow" data-category="languages">
           <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/python.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>Python</h3>
           <p>Clear, capable foundations for AI work, automation, and coursework.</p>
           <div class="skill-card-foot"><span>AI · AUTOMATION · CS</span><b>Py</b></div>
         </article>
-        <article class="skill-card" data-category="web">
+        <article data-skill-group="learned" class="skill-card" data-category="web">
           <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/html5.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>HTML</h3>
           <p>Semantic, accessible structure—the honest skeleton of every page.</p>
           <div class="skill-card-foot"><span>STRUCTURE · A11Y</span><b>&lt;&gt;</b></div>
         </article>
-        <article class="skill-card" data-category="web">
+        <article data-skill-group="learned" class="skill-card" data-category="web">
           <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/css3.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>CSS</h3>
           <p>Layout, motion, and detail—the craft that makes interfaces feel considered.</p>
           <div class="skill-card-foot"><span>LAYOUT · DESIGN</span><b>{}</b></div>
         </article>
-        <article class="skill-card" data-category="web">
+        <article data-skill-group="learned" class="skill-card" data-category="web">
           <h3>REST APIs</h3>
           <p>Clear boundaries and predictable contracts between client and server.</p>
           <div class="skill-card-foot"><span>ENDPOINTS · DESIGN</span><b>⌒</b></div>
         </article>
-        <article class="skill-card" data-category="web">
+        <article data-skill-group="learned" class="skill-card" data-category="web">
           <div class="skill-card-top"><img class="skill-logo" src="/assets/tech-logos/json.svg" alt="" aria-hidden="true" width="34" height="34" decoding="async" loading="lazy" /></div>
           <h3>JSON</h3>
           <p>Lightweight data exchange that keeps systems talking plainly.</p>
           <div class="skill-card-foot"><span>DATA · EXCHANGE</span><b>{}</b></div>
         </article>
-        <article class="skill-card" data-category="data">
-          <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/mysql.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>MySQL</h3>
-          <p>Relational foundations for structured, dependable application data.</p>
-          <div class="skill-card-foot"><span>SQL · RELATIONAL</span><b>MY</b></div>
-        </article>
-        <article class="skill-card skill-card--mint" data-category="data">
-          <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/postgresql.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>PostgreSQL</h3>
-          <p>An advanced relational engine for serious, scalable application data.</p>
-          <div class="skill-card-foot"><span>SQL · SCALABLE</span><b>PG</b></div>
-        </article>
-        <article class="skill-card" data-category="infra">
-          <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/docker.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>Docker</h3>
-          <p>Package anything to run the same everywhere—repeatable by design.</p>
-          <div class="skill-card-foot"><span>CONTAINERS · DEPLOYS</span><b>DK</b></div>
-        </article>
-        <article class="skill-card" data-category="infra">
-          <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/linux.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>Linux</h3>
-          <p>Comfortable at the command line—the home of servers and system tools.</p>
-          <div class="skill-card-foot"><span>SHELL · SERVERS</span><b>LX</b></div>
-        </article>
-        <article class="skill-card" data-category="infra">
+        <article data-skill-group="learned" class="skill-card" data-category="infra">
           <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/git.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>Git</h3>
           <p>Version everything; keep history readable and collaboration calm.</p>
           <div class="skill-card-foot"><span>VCS · WORKFLOW</span><b>GIT</b></div>
         </article>
-        <article class="skill-card" data-category="infra">
+        <article data-skill-group="learned" class="skill-card" data-category="infra">
           <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/github.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>GitHub</h3>
           <p>Where the work lives: PRs, reviews, and open-source collaboration.</p>
           <div class="skill-card-foot"><span>REPOS · COLLABORATION</span><b>GH</b></div>
         </article>
-        <article class="skill-card" data-category="infra">
+        <article data-skill-group="learned" class="skill-card" data-category="infra">
           <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/vscode.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>VS Code</h3>
           <p>The daily editor, tuned with the extensions that keep work moving.</p>
           <div class="skill-card-foot"><span>EDITOR · WORKFLOW</span><b>VS</b></div>
         </article>
+        <article data-skill-group="learned" class="skill-card" data-category="data"><h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/sqlite.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>SQLite</h3><p>Using SQLite and Turso to store and query budget data in Spendly.</p><div class="skill-card-foot"><span>SQL · DATA · SPENDLY</span><b>SQLite</b></div></article>
+        <article data-skill-group="learned" class="skill-card" data-category="web"><h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/gemini.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>Gemini API</h3><p>Exploring how the Gemini API can support text generation and language-based features in applications.</p><div class="skill-card-foot"><span>AI · API · LANGUAGE</span><b>Gemini</b></div></article>
+        <article data-skill-group="learned" class="skill-card" data-category="infra">
+          <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/linux.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>Linux</h3>
+          <p>Command-line navigation and file management with Linux.</p>
+          <div class="skill-card-foot"><span>LINUX · COMMAND LINE · BASICS</span><b>LX</b></div>
+        </article>
+        <h3 class="skill-group-heading" data-skill-group="learning">LEARNING</h3>
+        <article data-skill-group="learning" class="skill-card" data-category="languages">
+          <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/typescript.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>TypeScript</h3>
+          <span class="skill-learning">LEARNING</span>
+          <p>Using TypeScript in 247Sparkle to add clearer types to application code while continuing to learn.</p>
+          <div class="skill-card-foot"><span>TYPES · WEB · PRODUCT</span><b>TS</b></div>
+        </article>
+        <article data-skill-group="learning" class="skill-card" data-category="data">
+          <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/mysql.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>MySQL</h3>
+          <span class="skill-learning">LEARNING</span>
+          <p>Learning to design relational tables and write SQL queries for storing and retrieving data with MySQL.</p>
+          <div class="skill-card-foot"><span>SQL · DATA · RELATIONAL</span><b>MY</b></div>
+        </article>
+        <article data-skill-group="learning" class="skill-card skill-card--mint" data-category="data">
+          <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/postgresql.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>PostgreSQL</h3>
+          <span class="skill-learning">LEARNING</span>
+          <p>Working with PostgreSQL in 247Sparkle to store and query application data while learning relational database design.</p>
+          <div class="skill-card-foot"><span>SQL · DATA · RELATIONAL</span><b>PG</b></div>
+        </article>
+        <article data-skill-group="learning" class="skill-card" data-category="infra">
+          <h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/docker.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>Docker</h3>
+          <span class="skill-learning">LEARNING</span>
+          <p>Learning how containers package applications and their dependencies for consistent development and deployment.</p>
+          <div class="skill-card-foot"><span>CONTAINERS · DEPLOYMENT</span><b>DK</b></div>
+        </article>
+        <article data-skill-group="learning" class="skill-card" data-category="web"><h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/nextjs.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>Next.js</h3><span class="skill-learning">LEARNING</span><p>Using Next.js to build the pages and application features behind 247Sparkle, while learning its full-stack patterns.</p><div class="skill-card-foot"><span>WEB · REACT · FULL-STACK</span><b>Next.js</b></div></article>
+        <article data-skill-group="learning" class="skill-card" data-category="data"><h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/prisma.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>Prisma</h3><span class="skill-learning">LEARNING</span><p>Using Prisma in 247Sparkle to work with the application database, while learning how its models and queries fit together.</p><div class="skill-card-foot"><span>ORM · DATA · TYPESCRIPT</span><b>Prisma</b></div></article>
+        <article data-skill-group="learning" class="skill-card" data-category="data"><h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/redis.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>Redis</h3><span class="skill-learning">LEARNING</span><p>Learning how Redis stores data in memory and supports caching and fast data retrieval.</p><div class="skill-card-foot"><span>CACHE · DATA · IN-MEMORY</span><b>Redis</b></div></article>
+        <article data-skill-group="learning" class="skill-card" data-category="web"><h3 class="skill-tech-heading"><span class="skill-tech-icon"><img src="/assets/tech-logos/fastapi.svg" alt="" aria-hidden="true" width="14" height="14" decoding="async" loading="lazy" /></span>FastAPI</h3><span class="skill-learning">LEARNING</span><p>Learning to build Python APIs with FastAPI, including routes, validation and interactive documentation.</p><div class="skill-card-foot"><span>PYTHON · WEB · APIs</span><b>FastAPI</b></div></article>
       </div>
       <p class="skills-footnote"><span>✳</span> A living toolkit—not a finish line.</p>
     </section>

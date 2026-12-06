@@ -1,0 +1,121 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {JSDOM} = require('jsdom');
+const pages = ['', 'about', 'work', 'skills', 'notes', 'testimonials', 'contact', 'resume', 'ab-admin'];
+for (const page of pages) {
+  const html = path.join('public',page,'index.html');
+  const dom = new JSDOM(fs.readFileSync(html,'utf8'));
+  const d = dom.window.document;
+  for (const node of d.querySelectorAll('script[src], link[href], a[href], img[src]')) {
+    const value = node.getAttribute('src') || node.getAttribute('href');
+    if (!value || !value.startsWith('/') || value.startsWith('//')) continue;
+    const pathname = value.split(/[?#]/)[0];
+    const target = path.join('public', pathname);
+    const resolved = fs.existsSync(target) && fs.statSync(target).isDirectory() ? path.join(target,'index.html') : target;
+    assert.ok(fs.existsSync(resolved), `${html}: ${value} not found at ${resolved}`);
+  }
+  if (page !== 'ab-admin') {
+    const nav = d.querySelector('#primary-navigation');
+    assert.ok(nav, `${html}: missing navigation`);
+    assert.equal(nav.querySelectorAll('a[href="/testimonials/"]').length, 1, `${html}: testimonials link`);
+  }
+  dom.window.close();
+}
+console.log('Page URLs and local asset references passed');
+
+{
+  const notes=new JSDOM(fs.readFileSync('public/notes/index.html','utf8')).window.document;
+  const notebook=[...notes.querySelectorAll('.section-kicker')].find(el=>el.textContent.includes('THE NOTEBOOK'));
+  assert.equal(notebook.textContent.trim(),'THE NOTEBOOK');
+  assert.match(notes.querySelector('.route-intro .section-kicker').textContent,/04/);
+  const contact=new JSDOM(fs.readFileSync('public/contact/index.html','utf8')).window.document;
+  assert.equal(contact.querySelector('.route-intro .section-kicker').textContent.trim(),'LET’S TALK');
+}
+
+{
+  const about=new JSDOM(fs.readFileSync('public/about/index.html','utf8')).window.document;
+  const education=[...about.querySelectorAll('.timeline-item')].find(el=>el.textContent.includes('B.Sc. Computer Science'));
+  assert.match(education.textContent,/curriculum covers/);
+  for(const topic of ['PYTHON','JAVA','SQL','DATA STRUCTURES','MACHINE LEARNING','ALGORITHMS','AI'])assert.ok(education.textContent.includes(topic),`Missing curriculum topic ${topic}`);
+}
+
+{
+  const about=new JSDOM(fs.readFileSync('public/about/index.html','utf8')).window.document;
+  const entry=[...about.querySelectorAll('.timeline-item')].find(el=>el.textContent.includes('LEARN2EARN'));
+  assert.match(entry.textContent,/training in the Talent Nation curriculum/);
+  assert.doesNotMatch(entry.textContent,/01Edu/);
+  assert.match(entry.textContent,/curriculum topics/);
+  assert.equal(entry.querySelectorAll('.timeline-topic-label').length,3);
+  for(const topic of ['NUMPY','FASTAPI','GITHUB ACTIONS','REACT TESTING LIBRARY','FIGMA'])assert.ok(entry.textContent.includes(topic),`Missing Talent Nation topic ${topic}`);
+}
+
+{
+  const skills=new JSDOM(fs.readFileSync('public/skills/index.html','utf8')).window.document;
+  assert.match(skills.querySelector('.route-intro--readable h1').textContent,/Right tool for/);
+  assert.match(fs.readFileSync('public/assets/css/styles.css','utf8'),/\.route-intro--readable h1\s*\{[^}]*line-height:\s*1\.02/);
+  assert.match(fs.readFileSync('public/assets/css/theme.css','utf8'),/\[data-theme="dark"\]\s+\.route-intro--readable h1 span\s*\{[^}]*text-shadow:\s*none/);
+}
+
+for (const page of ['about', 'work', 'notes', 'testimonials', 'contact', 'resume']) {
+  const doc = new JSDOM(fs.readFileSync(`public/${page}/index.html`, 'utf8')).window.document;
+  assert.ok(doc.querySelector('.route-intro--readable h1 span'), `${page} heading should use the readability styling`);
+}
+
+{
+  const about=new JSDOM(fs.readFileSync('public/about/index.html','utf8')).window.document;
+  const expected='Currently learning through TS Academy and 01Edu, while following the Talent Nation curriculum, building projects and collaborating with peers.';
+  assert.ok(about.body.textContent.includes(expected));
+  assert.equal(JSON.parse(fs.readFileSync('public/portfolio-seed.json','utf8')).profile.focus,expected);
+}
+
+{
+  const about=new JSDOM(fs.readFileSync('public/about/index.html','utf8')).window.document;
+  const portrait=about.querySelector('.about-route-intro .about-intro-photo img');
+  assert.equal(portrait.getAttribute('src'),'/assets/about-portrait.jpg');
+  assert.equal(portrait.getAttribute('width'),'720');assert.equal(portrait.getAttribute('height'),'1036');
+  assert.match(portrait.dataset.supabaseSrc,/portfolio-media\/about-portrait\.jpg$/);
+  assert.ok(portrait.getAttribute('alt'));assert.ok(fs.existsSync('public/assets/about-portrait.jpg'));
+}
+
+{
+  assert.equal(fs.existsSync('public/admin'),false,'old admin route should not remain');
+  const home = new JSDOM(fs.readFileSync('public/index.html','utf8')).window.document;
+  assert.ok(home.querySelector('a[href="/ab-admin/"]'));
+  const admin = new JSDOM(fs.readFileSync('public/ab-admin/index.html','utf8')).window.document;
+  assert.ok(admin.querySelector('script[src="/ab-admin/admin.js"]'));
+  assert.ok(admin.querySelector('link[href="/ab-admin/admin.css"]'));
+}
+
+{
+  const home=new JSDOM(fs.readFileSync('public/index.html','utf8')).window.document;
+  assert.match(home.querySelector('.hero-note--right').textContent,/GO · PYTHON · JAVASCRIPT/);
+}
+
+{
+  const work=new JSDOM(fs.readFileSync('public/work/index.html','utf8')).window.document;
+  const screenshot=work.querySelector('img[src="/assets/projects/247sparkle-screenshot.jpg"]');
+  assert.equal(screenshot.getAttribute('src'),'/assets/projects/247sparkle-screenshot.jpg');
+  assert.match(screenshot.dataset.supabaseSrc,/portfolio-media\/247sparkle-screenshot\.jpg$/);
+  assert.match(screenshot.getAttribute('alt'),/247Sparkle/);
+  assert.match(screenshot.closest('.case-card').textContent,/PRISMA/);
+  assert.ok(fs.existsSync('public/assets/projects/247sparkle-screenshot.jpg'));
+}
+
+{
+  const work=new JSDOM(fs.readFileSync('public/work/index.html','utf8')).window.document;
+  const banner=work.querySelector('img[src="/assets/projects/spendly-banner.jpg"]');
+  assert.ok(banner);
+  assert.match(banner.dataset.supabaseSrc,/portfolio-media\/spendly-banner\.jpg$/);
+  assert.match(banner.getAttribute('alt'),/Spendly/);
+  assert.match(banner.closest('.case-card').querySelector('h3').textContent,/Spendly/);
+  assert.ok(fs.existsSync('public/assets/projects/spendly-banner.jpg'));
+}
+
+{
+  const config=JSON.parse(fs.readFileSync('vercel.json','utf8'));
+  assert.equal(config.framework,null,'static Vercel project should use the Other preset');
+  assert.equal(config.buildCommand,'','static site does not need a build command');
+  assert.equal(config.outputDirectory,'public');
+  assert.ok(fs.existsSync('api/contact.js'),'root-level Vercel function must be preserved');
+}
