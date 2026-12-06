@@ -45,3 +45,6 @@ The contact page currently shows a disabled form and an email fallback. The priv
 ## Workspace tests
 
 Run `npm ci` in the repository root, then `npm test`. Browser mocks use the root project’s `jsdom` development dependency. These tests do not replace a real sign-in, live authorization, storage, spam-protection and Vercel deployment test.
+
+### Testimonial relationships
+The optional `relationship` column and the updated admin save RPC are defined in `supabase/sql-history/portfolio-testimonial-relationships.sql`. New submissions choose client, colleague, collaborator or other. Existing rows stay uncategorized; they appear under All and Other until an admin assigns a relationship. Apply the migration before deploying the updated website. This change does not add spam protection to the existing anonymous submission policy.

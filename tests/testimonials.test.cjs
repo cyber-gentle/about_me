@@ -4,8 +4,8 @@ const fs = require('node:fs');
 const read = (p) => fs.readFileSync(p,'utf8');
 const seed = JSON.parse(read('public/portfolio-seed.json'));
 const reviews = [
-  {id:'20000000-0000-4000-8000-000000000001',quote:'A kind and thoughtful collaborator.',name:'Ada One',role:'Designer',sort_order:0},
-  {id:'20000000-0000-4000-8000-000000000002',quote:'<script>bad</script> A reliable engineer.',name:'Ben Two',role:'Founder',sort_order:1},
+  {id:'20000000-0000-4000-8000-000000000001',quote:'A kind and thoughtful collaborator.',name:'Ada One',role:'Designer',relationship:'colleague',sort_order:0},
+  {id:'20000000-0000-4000-8000-000000000002',quote:'<script>bad</script> A reliable engineer.',name:'Ben Two',role:'Founder',relationship:'client',sort_order:1},
 ];
 const delay = () => new Promise(r=>setTimeout(r,30));
 async function page(path, records) {
@@ -18,8 +18,8 @@ async function page(path, records) {
 (async()=>{
   let dom=await page('testimonials',reviews),d=dom.window.document;
   assert.equal(d.querySelectorAll('.testimonials-grid .testimonial-card').length,2);
-  assert.equal(d.querySelectorAll('.testimonials-grid script').length,0);
-  assert.match(d.querySelectorAll('.testimonials-grid blockquote')[1].textContent,/<script>/);dom.window.close();
+  assert.equal(d.querySelectorAll('.testimonials-grid script').length,0);assert.equal(d.querySelectorAll('.testimonials-grid details[open]').length,0);
+  assert.match(d.querySelectorAll('.testimonials-grid blockquote')[1].textContent,/<script>/);d.querySelector('[data-relationship=client]').click();assert.equal(d.querySelectorAll('.testimonials-grid details').length,1);assert.match(d.querySelector('.testimonials-grid').textContent,/Ben Two/);assert.equal(d.querySelector('[data-relationship=client]').getAttribute('aria-pressed'),'true');d.querySelector('[data-relationship=collaborator]').click();assert.match(d.querySelector('.testimonials-grid').textContent,/No testimonials in this category/);dom.window.close();
   dom=await page('about',reviews);d=dom.window.document;assert.equal(d.querySelector('.testimonial-section'),null);dom.window.close();
   dom=await page('testimonials',[]);d=dom.window.document;assert.match(d.querySelector('.testimonials-empty').textContent,/No testimonials/);dom.window.close();
   dom=await page('about',[]);assert.equal(dom.window.document.querySelector('.testimonial-section'),null);dom.window.close();

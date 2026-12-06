@@ -19,7 +19,8 @@
     const name = String(values.get('name') || '').trim();
     const role = String(values.get('role') || '').trim();
     const quote = String(values.get('quote') || '').trim();
-    if (!name || !role || !quote) { status.textContent = 'Please complete your name, role and testimonial.'; return; }
+    const relationship = String(values.get('relationship') || '');
+    if (!name || !role || !quote || !['client','colleague','collaborator','other'].includes(relationship)) { status.textContent = 'Please complete your name, role, relationship and testimonial.'; return; }
     if (values.get('website')) { form.reset(); status.textContent = 'Thank you. Your testimonial has been received for review.'; return; }
     button.disabled = true;
     status.textContent = 'Sending your testimonial…';
@@ -27,7 +28,7 @@
       const headers = {apikey:config.anonKey, 'Content-Type':'application/json', Prefer:'return=minimal'};
       if (!config.anonKey.startsWith('sb_publishable_')) headers.Authorization = `Bearer ${config.anonKey}`;
       const response = await fetch(`${config.url.replace(/\/$/,'')}/rest/v1/testimonials`, {
-        method:'POST', headers, body:JSON.stringify({name, role, quote, approved:false})
+        method:'POST', headers, body:JSON.stringify({name, role, quote, relationship, approved:false})
       });
       if (!response.ok) throw new Error('Submission failed');
       form.reset();

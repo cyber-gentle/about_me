@@ -11,7 +11,7 @@ window.PortfolioData = (() => {
       projects: (projects || []).map((row) => { const fallback=matching(seed.projects,row.title), meta=clean(projectMeta[row.id]); return {id:row.id,title:row.title,description:row.description,tags:row.tech||[],github:row.github_url||'',demo:row.url||'',imageUrl:row.image||'',category:pick(meta,'category',fallback.category),eyebrow:pick(meta,'eyebrow',fallback.eyebrow),details:pick(meta,'details',fallback.details),imageAlt:pick(meta,'imageAlt',fallback.imageAlt)}; }),
       // Once saved in this admin, the portfolio skill list is isolated from the shared tech_stack table.
       skills: Array.isArray(settings.portfolioSkills) ? settings.portfolioSkills : (skills || []).map((row) => { const fallback=matching(seed.skills,row.name), meta=clean(skillMeta[row.id]); const status=meta.status || (typeof meta.learning==='boolean' ? (meta.learning ? 'learning' : 'learned') : (fallback.status || (fallback.learning ? 'learning' : 'learned'))); return {id:row.id,title:row.name,abbreviation:row.short||'',category:pick(meta,'category',fallback.category||'infra'),description:pick(meta,'description',fallback.description),footer:pick(meta,'footer',fallback.footer),status,learning:status !== 'learned',logoUrl:pick(meta,'logoUrl',''),localLogo:pick(meta,'localLogo',fallback.localLogo)}; }).concat(seed.additionalSkills || []),
-      testimonials: (testimonials || []).map((row) => ({id:row.id, quote:row.quote, name:row.name, role:row.role, sortOrder:row.sort_order})),
+      testimonials: (testimonials || []).map((row) => ({id:row.id, quote:row.quote, name:row.name, role:row.role, relationship:row.relationship || '', sortOrder:row.sort_order})),
     };
   }
   async function loadWithClient(client) {
@@ -19,7 +19,7 @@ window.PortfolioData = (() => {
       client.from('site_settings').select('value,updated_at').eq('key','portfolio_v2').maybeSingle(),
       client.from('projects').select('id,title,description,tech,image,url,github_url,sort_order').order('sort_order'),
       client.from('tech_stack').select('id,name,short,icon,sort_order').order('sort_order'),
-      client.from('testimonials').select('id,quote,name,role,sort_order').eq('approved',true).order('sort_order').order('id'),
+      client.from('testimonials').select('id,quote,name,role,relationship,sort_order').eq('approved',true).order('sort_order').order('id'),
       fetch('/portfolio-seed.json').then((r)=>{if(!r.ok)throw new Error('Portfolio seed unavailable');return r.json();}),
     ]);
     for(const result of [setting,projects,skills,testimonials]) if(result.error) throw result.error;
@@ -33,7 +33,7 @@ window.PortfolioData = (() => {
       get('site_settings?key=eq.portfolio_v2&select=value,updated_at'),
       get('projects?select=id,title,description,tech,image,url,github_url,sort_order&order=sort_order.asc'),
       get('tech_stack?select=id,name,short,icon,sort_order&order=sort_order.asc'),
-      get('testimonials?select=id,quote,name,role,sort_order&approved=eq.true&order=sort_order.asc,id.asc'),
+      get('testimonials?select=id,quote,name,role,relationship,sort_order&approved=eq.true&order=sort_order.asc,id.asc'),
       fetch('/portfolio-seed.json').then((r)=>{if(!r.ok)throw new Error('Portfolio seed unavailable');return r.json();}),
     ]);
     if(!settings.length)throw new Error('Portfolio database setup has not been completed');

@@ -60,16 +60,29 @@
     const grid = one('.testimonials-grid');
     if (!grid) return;
     grid.replaceChildren();
-    if (!valid.length) { grid.append(el('p','testimonials-empty','No testimonials to share just yet.')); return; }
-    valid.forEach((data) => {
-      const card=el('article','testimonial-card');
-      const quote=el('blockquote','',data.quote);
-      const who=el('div','testimonial-who');
-      const badge=el('span','testimonial-badge',initials(data)); badge.setAttribute('aria-hidden','true');
-      const person=el('div'); person.append(el('strong','',data.name),el('span','',data.role));
-      const star=el('b','','✳'); star.setAttribute('aria-hidden','true');
-      who.append(badge,person,star); card.append(quote,who); grid.append(card);
-    });
+    const filters = document.querySelectorAll('.testimonial-filters button');
+    const renderList = (filter) => {
+      grid.replaceChildren();
+      const shown = valid.filter((data) => filter === 'all' || (filter === 'other' ? !['client','colleague','collaborator'].includes(data.relationship) : data.relationship === filter));
+      if (!shown.length) { grid.append(el('p','testimonials-empty', filter === 'all' ? 'No testimonials to share just yet.' : 'No testimonials in this category yet.')); return; }
+      shown.forEach((data) => {
+        const card=el('details','testimonial-card');
+        const summary=el('summary','testimonial-summary');
+        const who=el('div','testimonial-who');
+        const badge=el('span','testimonial-badge',initials(data)); badge.setAttribute('aria-hidden','true');
+        const person=el('div'); person.append(el('strong','',data.name),el('span','',data.role));
+        const relation=el('span','testimonial-relationship',({client:'Client',colleague:'Colleague',collaborator:'Collaborator',other:'Other'})[data.relationship] || 'Uncategorized');
+        who.append(badge,person,relation);
+        const short = data.quote.length > 120 ? data.quote.slice(0,120).trimEnd()+'…' : data.quote;
+        summary.append(who,el('p','testimonial-excerpt',short),el('span','testimonial-expand-label','READ TESTIMONIAL'));
+        card.append(summary,el('blockquote','',data.quote)); grid.append(card);
+      });
+    };
+    filters.forEach((button) => button.addEventListener('click', () => {
+      filters.forEach((item) => { const active=item===button; item.classList.toggle('is-selected',active); item.setAttribute('aria-pressed',String(active)); });
+      renderList(button.dataset.relationship);
+    }));
+    renderList('all');
   }
   function initials(data) { return data.name.trim().split(/\s+/).slice(0,2).map((part)=>part[0]).join('').toUpperCase(); }
   function contact(data) {

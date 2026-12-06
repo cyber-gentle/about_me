@@ -12,7 +12,7 @@
   const markDirty = () => { state.dirty = true; state.changed.add(state.tab); message('Unsaved changes'); };
   const specs = {
     profile: [['name','Full name'],['role','Role'],['heroStatement','Home introduction','textarea'],['homeBio','Short home biography','textarea'],['aboutIntro','About page introduction','textarea'],['aboutLead','About page lead','textarea'],['bio','Biography','textarea'],['focus','Current focus','textarea'],['portraitAlt','Portrait alternative text'],['portraitUrl','Public portrait URL','media-image'],['resumeUrl','Public résumé URL','media-file']],
-    testimonial: [['quote','Testimonial','textarea'],['name','Person’s name'],['role','Person’s role']],
+    testimonial: [['quote','Testimonial','textarea'],['name','Person’s name'],['role','Person’s role'],['relationship','Relationship','relationship']],
     contact: [['email','Public email','email'],['introduction','Contact introduction','textarea'],['location','Location / working arrangement'],['github','GitHub URL','url'],['linkedin','LinkedIn URL','url']],
     project: [['title','Project title'],['category','Category'],['eyebrow','Tagline'],['description','Description','textarea'],['details','Expanded details','textarea'],['tags','Technologies (comma separated)','tags'],['github','Source URL','url'],['demo','Live demo URL','url'],['imageUrl','Public project image URL','media-image'],['imageAlt','Project image alternative text']],
     skill: [['title','Skill name'],['category','Category','category'],['description','Description','textarea'],['footer','Card footer'],['abbreviation','Short label'],['status','Progress','status'],['logoUrl','Public logo URL','media-image'],['localLogo','Existing local logo filename']],
@@ -23,6 +23,7 @@
     let input;
     if (type === 'textarea' || type === 'paragraphs') { input = make('textarea'); input.rows = type === 'paragraphs' ? 7 : 3; }
     else if (type === 'status') { input = make('select'); [['planned','Planned — hidden from portfolio'],['learning','Currently learning'],['used_learning','Used in a project, still learning'],['learned','Learned / using now']].forEach(([value,title]) => { const o=make('option','',title); o.value=value; input.append(o); }); }
+    else if (type === 'relationship') { input = make('select'); [['','Uncategorized'],['client','Client'],['colleague','Colleague'],['collaborator','Collaborator'],['other','Other']].forEach(([value,title]) => { const o=make('option','',title); o.value=value; input.append(o); }); }
     else if (type === 'category') { input = make('select'); [['languages','Languages'],['web','Web & APIs'],['data','Data'],['infra','Infra & tools']].forEach(([value,title]) => { const o = make('option','',title); o.value = value; input.append(o); }); }
     else { input = make('input'); input.type = ['email','url','checkbox'].includes(type) ? type : 'text'; }
     if (type === 'checkbox') { wrapper.classList.add('checkbox'); input.checked = Boolean(obj[key]); }
@@ -103,14 +104,14 @@
     section.append(make('h3','','Awaiting review'),make('p','section-intro','Submitted testimonials are private until you approve them. This form has no spam protection; review each submission carefully.'));
     const list=make('div','','Loading submissions…'); section.append(list); root.append(section);
     try {
-      const {data,error}=await client.from('testimonials').select('id,quote,name,role,created_at').eq('approved',false).order('created_at',{ascending:false}).limit(100);
+      const {data,error}=await client.from('testimonials').select('id,quote,name,role,relationship,created_at').eq('approved',false).order('created_at',{ascending:false}).limit(100);
       if (error) throw error;
       if (!section.isConnected) return;
       list.replaceChildren();
       if (!data.length) { list.append(make('p','section-intro','No testimonials awaiting review.')); return; }
       data.forEach((review)=>{
         const card=make('article','message');
-        card.append(make('strong','',review.name),make('span','',` · ${review.role}`),make('p','',review.quote));
+        card.append(make('strong','',review.name),make('span','',` · ${review.role} · ${review.relationship || 'Uncategorized'}`),make('p','',review.quote));
         const actions=make('div','card-actions');
         const approve=make('button','small-button',window.PORTFOLIO_FEATURES?.SHOW_TESTIMONIAL === true ? 'APPROVE & PUBLISH' : 'APPROVE'); approve.type='button';
         const reject=make('button','small-button danger','DELETE'); reject.type='button';
@@ -123,14 +124,14 @@
             let result;
             if (publish) {
               const order=Math.max(-1,...(state.data.testimonials||[]).map((t)=>Number.isFinite(t.sortOrder)?t.sortOrder:-1))+1;
-              result=await client.from('testimonials').update({approved:true,sort_order:order}).eq('id',review.id).eq('approved',false).select('id,quote,name,role,sort_order').maybeSingle();
+              result=await client.from('testimonials').update({approved:true,sort_order:order}).eq('id',review.id).eq('approved',false).select('id,quote,name,role,relationship,sort_order').maybeSingle();
             } else {
               result=await client.from('testimonials').delete().eq('id',review.id).eq('approved',false).select('id').maybeSingle();
             }
             if (result.error) throw result.error;
             if (!result.data) throw new Error('Submission was already reviewed or is no longer available. Reload and try again.');
             if (publish) {
-              state.data.testimonials.push({id:result.data.id,quote:result.data.quote,name:result.data.name,role:result.data.role,sortOrder:result.data.sort_order});
+              state.data.testimonials.push({id:result.data.id,quote:result.data.quote,name:result.data.name,role:result.data.role,relationship:result.data.relationship || '',sortOrder:result.data.sort_order});
               state.persisted.testimonials.add(result.data.id);
             }
             if (state.tab==='testimonials') draw();

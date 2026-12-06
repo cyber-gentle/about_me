@@ -184,3 +184,23 @@ body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2
 
 /* Give these two-line page headings enough space to remain legible. */
 .route-intro--readable h1 { line-height: 1.02; letter-spacing: -.015em; }
+
+/* Compact, expandable testimonial list and relationship filters. */
+.testimonial-filters { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px }
+.testimonial-filters button { border:1px solid var(--ink);background:transparent;color:var(--ink);padding:10px 13px;font:700 10px var(--sans);letter-spacing:.06em;cursor:pointer }
+.testimonial-filters button.is-selected { background:var(--yellow) }
+.testimonial-filters button:focus-visible,.testimonial-summary:focus-visible { outline:3px solid var(--coral);outline-offset:3px }
+.testimonials-grid { grid-template-columns:1fr;gap:14px }
+.testimonials-grid .testimonial-card { padding:0;box-shadow:4px 4px 0 var(--yellow) }
+.testimonials-grid .testimonial-card:nth-child(even) { box-shadow:4px 4px 0 var(--mint) }
+.testimonial-summary { cursor:pointer;list-style:none;padding:18px 20px }
+.testimonial-summary::-webkit-details-marker { display:none }
+.testimonials-grid .testimonial-who { padding:0;margin:0;display:flex;align-items:center;gap:12px }
+.testimonial-relationship { margin-left:auto;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em }
+.testimonial-excerpt { margin:12px 0 8px;color:var(--muted);font-size:14px;line-height:1.5 }
+.testimonial-expand-label { font:700 10px var(--sans);letter-spacing:.08em;color:var(--coral) }
+.testimonial-expand-label::after { content:' +'; }
+.testimonial-card[open] .testimonial-expand-label::after { content:' −'; }
+.testimonial-card[open] .testimonial-excerpt { display:none }
+.testimonials-grid .testimonial-card blockquote { margin:0 20px 20px;padding:16px 0 0;border-top:1px solid var(--line) }
+.testimonial-form select { width:100%;padding:12px;border:1px solid var(--ink);background:var(--white);color:var(--ink);font:inherit }
