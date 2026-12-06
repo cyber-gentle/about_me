@@ -6,7 +6,7 @@ const html = fs.readFileSync('public/resume/index.html','utf8');
   const dom = new JSDOM(html,{url:'http://localhost/resume/',runScripts:'outside-only'}), w=dom.window, d=w.document;
   assert.match(d.querySelector('h1').textContent,/My experience/);
   assert.match(d.querySelector('[aria-labelledby=resume-education]').textContent,/Full Stack AI Engineer Programme/);
-  assert.match(d.querySelector('[aria-labelledby=resume-education]').textContent,/UNIVERSITY OF THE PEOPLE · CALIFORNIA, USA — REMOTE/);
+  assert.match(d.querySelector('[aria-labelledby=resume-education]').textContent,/UNIVERSITY OF THE PEOPLE, PASADENA · CALIFORNIA, USA — REMOTE/);
   assert.equal(d.querySelector('.resume-cert-link').href,'https://www.freecodecamp.org/certification/__gentle___/python-v9');
   assert.match(d.querySelector('.resume-side-card').textContent,/Junior Backend Engineer \| Full-Stack AI Engineering Trainee/);
   assert.match(d.querySelector('.resume-side-card').textContent,/Computer Science student/);
@@ -46,7 +46,7 @@ const html = fs.readFileSync('public/resume/index.html','utf8');
 {
   const source=new JSDOM(fs.readFileSync('docs/resume-print.html','utf8')).window.document;
   assert.match(source.body.textContent,/Junior Backend Engineer \| Full-Stack AI Engineering Trainee/);
-  for (const text of ['UNIVERSITY OF THE PEOPLE · CALIFORNIA, USA — REMOTE','Computer Science student','Full Stack AI Engineer Programme','Redis','FastAPI','AI POWERED']) assert.ok(source.body.textContent.includes(text),`PDF source missing ${text}`);
+  for (const text of ['UNIVERSITY OF THE PEOPLE, PASADENA · CALIFORNIA, USA — REMOTE','Computer Science student','Full Stack AI Engineer Programme','Redis','FastAPI','AI POWERED']) assert.ok(source.body.textContent.includes(text),`PDF source missing ${text}`);
   assert.ok(source.querySelector('a[href="https://www.freecodecamp.org/certification/__gentle___/python-v9"]'));
   assert.ok(source.querySelector('a[href="mailto:info.abdavid@gmail.com"]'));
 }
