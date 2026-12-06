@@ -13,7 +13,7 @@ const wait=()=>new Promise(r=>setTimeout(r,30));
   form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await wait();
   assert.match(request.url,/\/rest\/v1\/testimonials$/);assert.equal(request.opts.headers.apikey,'sb_publishable_test');assert.equal(request.opts.headers.Authorization,undefined);
   assert.deepEqual(JSON.parse(request.opts.body),{name:'Ada Client',role:'Designer',quote:'A thoughtful collaborator.',relationship:'client',approved:false});
-  assert.match(form.querySelector('[role=status]').textContent,/submitted for review/);dom.window.close();
+  assert.match(form.querySelector('[role=status]').textContent,/Thank you for sharing your experience! Your testimonial will be reviewed before it appears\./);dom.window.close();
   dom=new JSDOM(read('public/testimonials/index.html'),{url:'https://example.com/testimonials/',runScripts:'outside-only'});w=dom.window;d=w.document;w.PORTFOLIO_FEATURES={SHOW_TESTIMONIAL:true};w.PORTFOLIO_SUPABASE={};w.eval(read('public/assets/js/testimonial-submit.js'));assert.equal(d.querySelector('#testimonial-form button').disabled,true);assert.match(d.querySelector('.testimonial-form-status').textContent,/unavailable/);dom.window.close();
 
   const seed=JSON.parse(read('public/portfolio-seed.json'));seed.projects.forEach((p,i)=>p.id='p'+i);seed.skills.forEach((s,i)=>s.id='s'+i);seed.testimonials=[];
