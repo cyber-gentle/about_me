@@ -41,3 +41,11 @@ const html = fs.readFileSync('public/resume/index.html','utf8');
   assert.match(repoResume,/info\.abdavid@gmail\.com/);
   assert.match(repoResume,/Junior Backend Engineer \| Full-Stack AI Engineering Trainee/);
 }
+
+{
+  const source=new JSDOM(fs.readFileSync('docs/resume-print.html','utf8')).window.document;
+  assert.match(source.body.textContent,/Junior Backend Engineer \| Full-Stack AI Engineering Trainee/);
+  for (const text of ['Computer Science student','Full Stack AI Engineer Programme','Redis','FastAPI','AI POWERED']) assert.ok(source.body.textContent.includes(text),`PDF source missing ${text}`);
+  assert.ok(source.querySelector('a[href="https://www.freecodecamp.org/certification/__gentle___/python-v9"]'));
+  assert.ok(source.querySelector('a[href="mailto:info.abdavid@gmail.com"]'));
+}
