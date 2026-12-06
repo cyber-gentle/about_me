@@ -276,7 +276,19 @@
       });
     }
     const home=one('.home-skills-grid');
-    if(home){home.replaceChildren();visible.slice(0,6).forEach((s)=>{const card=el('div','home-skill');const image=safeUrl(s.logoUrl)||(/^[a-z0-9-]+\.svg$/i.test(s.localLogo||'')?`/assets/tech-logos/${s.localLogo}`:'');if(image){const img=el('img');img.src=image;img.alt='';img.width=30;img.height=30;card.append(img);}card.append(el('strong','',s.title||'Skill'),el('span','',groupOf(s)==='learning'?'LEARNING':(s.footer||'')));home.append(card);});}
+    if (home) {
+      const homeSkills=visible.slice(0,6);
+      const python=visible.find((s)=>(s.title||'').trim().toLowerCase()==='python');
+      const typescriptIndex=homeSkills.findIndex((s)=>(s.title||'').trim().toLowerCase()==='typescript');
+      if (python && typescriptIndex !== -1) {
+        if (homeSkills.includes(python)) {
+          homeSkills.splice(typescriptIndex,1);
+          const next=visible.find((skill)=>!homeSkills.includes(skill) && (skill.title||'').trim().toLowerCase()!=='typescript');
+          if (next) homeSkills.push(next);
+        } else homeSkills[typescriptIndex]=python;
+      }
+      home.replaceChildren();homeSkills.forEach((s)=>{const card=el('div','home-skill');const image=safeUrl(s.logoUrl)||(/^[a-z0-9-]+\.svg$/i.test(s.localLogo||'')?`/assets/tech-logos/${s.localLogo}`:'');if(image){const img=el('img');img.src=image;img.alt='';img.width=30;img.height=30;card.append(img);}card.append(el('strong','',s.title||'Skill'),el('span','',groupOf(s)==='learning'?'LEARNING':(s.footer||'')));home.append(card);});
+    }
   }
   function notes(items) {
     if (!Array.isArray(items)) return;

@@ -25,7 +25,7 @@ async function test(route) {
   w.eval(fs.readFileSync('public/assets/js/portfolio-render.js','utf8'));
   await new Promise(resolve=>setTimeout(resolve,30));
   const d=w.document;
-  if(!route){assert.equal(d.querySelector('.hero-statement').textContent,'Edited hero');assert.equal(d.querySelectorAll('.home-build-card').length,2);assert.equal(d.querySelectorAll('.home-skill').length,6)}
+  if(!route){assert.equal(d.querySelector('.hero-statement').textContent,'Edited hero');assert.equal(d.querySelectorAll('.home-build-card').length,2);assert.equal(d.querySelectorAll('.home-skill').length,6);const titles=[...d.querySelectorAll('.home-skill strong')].map(x=>x.textContent);assert.ok(titles.includes('Python'));assert.ok(!titles.includes('TypeScript'));assert.equal(new Set(titles).size,6)}
   if(route==='about'){assert.equal(d.querySelector('.about-content p:nth-child(2)').textContent,'Edited biography');assert.equal(d.querySelector('.testimonial-section'),null)}
   if(route==='work'){assert.equal(d.querySelectorAll('.case-card').length,3);assert.match(d.querySelector('.case-card:last-child h3').textContent,/New project/i);assert.ok(d.querySelector('.case-card .preview-window'))}
   if(route==='skills'){assert.equal(d.querySelectorAll('.skill-card').length,20);d.querySelector('[data-filter="data"]').click();assert.ok(d.querySelector('.skill-card:not([hidden])'))}
