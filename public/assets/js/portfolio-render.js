@@ -62,11 +62,23 @@
     if (!grid) return;
     grid.replaceChildren();
     const filters = document.querySelectorAll('.testimonial-filters button');
-    const renderList = (filter) => {
+    const pagination = one('.testimonial-pagination');
+    const previous = one('[data-page="previous"]', pagination);
+    const next = one('[data-page="next"]', pagination);
+    const pageStatus = one('.testimonial-page-status', pagination);
+    const pageSize = 5;
+    let currentPage = 0, currentFilter = 'all';
+    const renderList = () => {
       grid.replaceChildren();
-      const shown = valid.filter((data) => filter === 'all' || (filter === 'other' ? !['client','colleague','collaborator'].includes(data.relationship) : data.relationship === filter));
-      if (!shown.length) { grid.append(el('p','testimonials-empty', filter === 'all' ? 'No testimonials to share just yet.' : 'No testimonials in this category yet.')); return; }
-      shown.forEach((data) => {
+      const shown = valid.filter((data) => currentFilter === 'all' || (currentFilter === 'other' ? !['client','colleague','collaborator'].includes(data.relationship) : data.relationship === currentFilter));
+      const pageCount = Math.ceil(shown.length / pageSize);
+      currentPage = Math.max(0, Math.min(currentPage, pageCount - 1));
+      pagination.hidden = pageCount <= 1;
+      previous.disabled = currentPage === 0;
+      next.disabled = currentPage >= pageCount - 1;
+      pageStatus.textContent = pageCount ? `Page ${currentPage + 1} of ${pageCount}` : '';
+      if (!shown.length) { grid.append(el('p','testimonials-empty', currentFilter === 'all' ? 'No testimonials to share just yet.' : 'No testimonials in this category yet.')); return; }
+      shown.slice(currentPage * pageSize, (currentPage + 1) * pageSize).forEach((data) => {
         const card=el('details','testimonial-card');
         const summary=el('summary','testimonial-summary');
         const who=el('div','testimonial-who');
@@ -81,9 +93,13 @@
     };
     filters.forEach((button) => button.addEventListener('click', () => {
       filters.forEach((item) => { const active=item===button; item.classList.toggle('is-selected',active); item.setAttribute('aria-pressed',String(active)); });
-      renderList(button.dataset.relationship);
+      currentFilter = button.dataset.relationship;
+      currentPage = 0;
+      renderList();
     }));
-    renderList('all');
+    previous.addEventListener('click', () => { if (currentPage > 0) { currentPage--; renderList(); } });
+    next.addEventListener('click', () => { currentPage++; renderList(); });
+    renderList();
   }
   function initials(data) { return data.name.trim().split(/\s+/).slice(0,2).map((part)=>part[0]).join('').toUpperCase(); }
   function contact(data) {

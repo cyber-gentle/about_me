@@ -204,3 +204,10 @@ body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2
 .testimonial-card[open] .testimonial-excerpt { display:none }
 .testimonials-grid .testimonial-card blockquote { margin:0 20px 20px;padding:16px 0 0;border-top:1px solid var(--line) }
 .testimonial-form select { width:100%;padding:12px;border:1px solid var(--ink);background:var(--white);color:var(--ink);font:inherit }
+
+.testimonial-pagination:not([hidden]) { display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:28px }
+.testimonial-pagination button { border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:10px 14px;font:700 10px var(--sans);letter-spacing:.06em;cursor:pointer }
+.testimonial-pagination button:hover:not(:disabled) { background:var(--yellow) }
+.testimonial-pagination button:disabled { opacity:.45;cursor:not-allowed }
+.testimonial-pagination button:focus-visible { outline:3px solid var(--coral);outline-offset:3px }
+.testimonial-page-status { font:700 11px var(--sans);color:var(--ink) }

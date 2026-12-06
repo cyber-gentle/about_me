@@ -20,6 +20,14 @@ async function page(path, records) {
   assert.equal(d.querySelectorAll('.testimonials-grid .testimonial-card').length,2);
   assert.equal(d.querySelectorAll('.testimonials-grid script').length,0);assert.equal(d.querySelectorAll('.testimonials-grid details[open]').length,0);
   assert.match(d.querySelectorAll('.testimonials-grid blockquote')[1].textContent,/<script>/);d.querySelector('[data-relationship=client]').click();assert.equal(d.querySelectorAll('.testimonials-grid details').length,1);assert.match(d.querySelector('.testimonials-grid').textContent,/Ben Two/);assert.equal(d.querySelector('[data-relationship=client]').getAttribute('aria-pressed'),'true');d.querySelector('[data-relationship=collaborator]').click();assert.match(d.querySelector('.testimonials-grid').textContent,/No testimonials in this category/);dom.window.close();
+  const many=Array.from({length:12},(_,i)=>({id:String(i),name:`Person ${i+1}`,role:'Engineer',quote:`Quote ${i+1}`,relationship:i<7?'client':'colleague',sort_order:i}));
+  dom=await page('testimonials',many);d=dom.window.document;
+  const pages=d.querySelector('.testimonial-pagination'),prev=pages.querySelector('[data-page=previous]'),next=pages.querySelector('[data-page=next]');
+  assert.equal(pages.hidden,false);assert.equal(prev.disabled,true);assert.equal(next.disabled,false);assert.equal(d.querySelectorAll('.testimonials-grid details').length,5);assert.match(pages.textContent,/Page 1 of 3/);
+  next.click();assert.match(d.querySelector('.testimonials-grid').textContent,/Person 6/);assert.match(pages.textContent,/Page 2 of 3/);
+  next.click();assert.equal(d.querySelectorAll('.testimonials-grid details').length,2);assert.equal(next.disabled,true);assert.match(pages.textContent,/Page 3 of 3/);
+  d.querySelector('[data-relationship=client]').click();assert.match(pages.textContent,/Page 1 of 2/);assert.equal(d.querySelectorAll('.testimonials-grid details').length,5);next.click();assert.equal(d.querySelectorAll('.testimonials-grid details').length,2);prev.click();assert.match(pages.textContent,/Page 1 of 2/);
+  d.querySelector('[data-relationship=colleague]').click();assert.equal(pages.hidden,true);assert.equal(d.querySelectorAll('.testimonials-grid details').length,5);d.querySelector('[data-relationship=collaborator]').click();assert.equal(pages.hidden,true);assert.match(d.querySelector('.testimonials-grid').textContent,/No testimonials/);dom.window.close();
   dom=await page('about',reviews);d=dom.window.document;assert.equal(d.querySelector('.testimonial-section'),null);dom.window.close();
   dom=await page('testimonials',[]);d=dom.window.document;assert.match(d.querySelector('.testimonials-empty').textContent,/No testimonials/);dom.window.close();
   dom=await page('about',[]);assert.equal(dom.window.document.querySelector('.testimonial-section'),null);dom.window.close();
