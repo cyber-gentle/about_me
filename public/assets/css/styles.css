@@ -264,3 +264,6 @@ body.is-fonts-ready .hero-name-card{animation:name-pop .7s cubic-bezier(.2,.8,.2
 .about-intro-photo { grid-column:2;grid-row:2 / span 4;align-self:center;justify-self:end;width:100%;max-width:300px;margin:24px 4px 8px 0;border:2px solid var(--ink);background:var(--white);box-shadow:7px 7px 0 var(--yellow) }
 .about-intro-photo img { display:block;width:100%;height:auto }
 @media(max-width:800px) { .about-route-intro { display:block }.about-route-intro > h1 { font-size:clamp(52px,12vw,94px) }.about-intro-photo { width:min(100%,300px);margin:32px 7px 8px 0 } }
+
+/* Real website screenshot in the 247Sparkle project preview. */
+.case-preview--screenshot img { display:block;width:100%;height:auto;object-fit:contain }

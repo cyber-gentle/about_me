@@ -88,3 +88,12 @@ for (const page of ['about', 'work', 'notes', 'testimonials']) {
   const home=new JSDOM(fs.readFileSync('public/index.html','utf8')).window.document;
   assert.match(home.querySelector('.hero-note--right').textContent,/GO · PYTHON · JAVASCRIPT/);
 }
+
+{
+  const work=new JSDOM(fs.readFileSync('public/work/index.html','utf8')).window.document;
+  const screenshot=work.querySelector('.case-preview--screenshot img');
+  assert.equal(screenshot.getAttribute('src'),'/assets/projects/247sparkle-screenshot.jpg');
+  assert.match(screenshot.getAttribute('alt'),/247Sparkle/);
+  assert.match(screenshot.closest('.case-card').textContent,/PRISMA/);
+  assert.ok(fs.existsSync('public/assets/projects/247sparkle-screenshot.jpg'));
+}
