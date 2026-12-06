@@ -59,3 +59,10 @@ for (const page of ['about', 'work', 'notes', 'testimonials']) {
   const doc = new JSDOM(fs.readFileSync(`public/${page}/index.html`, 'utf8')).window.document;
   assert.ok(doc.querySelector('.route-intro--readable h1 span'), `${page} heading should use the readability styling`);
 }
+
+{
+  const about=new JSDOM(fs.readFileSync('public/about/index.html','utf8')).window.document;
+  const expected='Currently learning through TS Academy and 01Edu, while following the Talent Nation curriculum, building projects and collaborating with peers.';
+  assert.ok(about.body.textContent.includes(expected));
+  assert.equal(JSON.parse(fs.readFileSync('public/portfolio-seed.json','utf8')).profile.focus,expected);
+}
