@@ -24,9 +24,9 @@ async function open(path,saved,systemDark){
   trigger.click();d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert.equal(panel.hidden,true);assert.equal(d.activeElement,trigger);
   trigger.click();d.body.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));assert.equal(panel.hidden,true);
   w.dispatchEvent(new w.StorageEvent('storage',{key:'portfolio-theme',newValue:'dark'}));assert.equal(d.documentElement.dataset.theme,'dark');assert.equal(option('dark').getAttribute('aria-pressed'),'true');dom.window.close();
-  ctx=await open('public/admin/index.html','dark',false);dom=ctx.dom;w=ctx.w;d=w.document;
+  ctx=await open('public/ab-admin/index.html','dark',false);dom=ctx.dom;w=ctx.w;d=w.document;
   assert.equal(d.documentElement.dataset.theme,'dark');assert.equal(d.querySelectorAll('.theme-float-trigger').length,1);assert.equal(d.querySelector('[data-theme-choice="dark"]').getAttribute('aria-pressed'),'true');dom.window.close();
-  for(const page of ['','about','work','skills','notes','testimonials','contact','resume','admin']){
+  for(const page of ['','about','work','skills','notes','testimonials','contact','resume','ab-admin']){
     const html=fs.readFileSync(`public/${page?page+'/':''}index.html`,'utf8');assert.match(html,/\/assets\/js\/theme\.js/);assert.match(html,/\/assets\/css\/theme\.css/);
   }
   console.log('Floating theme control, preference, system changes and storage sync passed');

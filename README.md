@@ -33,14 +33,14 @@ npm test
 python3 -m http.server 8000 --directory public
 ```
 
-Open `http://localhost:8000/` for the static site or `/admin/` for the admin. A static server does not run `api/contact.js`; Vercel is needed to test that server function.
+Open `http://localhost:8000/` for the static site or `/ab-admin/` for the admin. A static server does not run `api/contact.js`; Vercel is needed to test that server function.
 
 ## Content and security
 
 - The portfolio and admin offer Light, Dark and System themes. The browser remembers the selection locally; on the same origin the choice is shared across both. Separate preview ports use separate browser storage.
 
 - With the configured public Supabase URL and publishable key in `public/assets/js/supabase-config.js`, the site reads the existing Supabase tables. Static content remains if requests fail.
-- `/admin/` signs in using the existing authorized Supabase Auth account. Never commit passwords, Supabase secret/service-role keys or Turnstile secrets. Only public keys belong in browser configuration.
+- `/ab-admin/` signs in using the existing authorized Supabase Auth account. Never commit passwords, Supabase secret/service-role keys or Turnstile secrets. Only public keys belong in browser configuration.
 - Testimonials and their submission form are enabled via `SHOW_TESTIMONIAL`. Submitted testimonials are pending until admin approval. **The existing public insert policy has no effective spam protection**, so monitor and review submissions. The contact form is disabled until Turnstile, server-only keys and rate limiting are configured and tested. New submissions use the separate protected `portfolio_inquiries` inbox; the existing shared inbox and its open insert policy remain unchanged.
 - The `/resume/` page is code-managed; the PDF download uses the public résumé URL in admin when set, or the bundled `public/Abraham-David-Resume.pdf` by default. Updating the PDF does not update the page text automatically.
 - Planned skills are hidden from portfolio pages but are not private: the source data is publicly readable. The portfolio-specific skill list is stored separately from the shared `tech_stack` table after its first admin save.

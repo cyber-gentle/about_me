@@ -47,11 +47,11 @@ async function page(path, records) {
   dom=await page('about',reviews);d=dom.window.document;assert.equal(d.querySelector('.testimonial-section'),null);dom.window.close();
   dom=await page('testimonials',[]);d=dom.window.document;assert.match(d.querySelector('.testimonials-empty').textContent,/No testimonials/);dom.window.close();
   dom=await page('about',[]);assert.equal(dom.window.document.querySelector('.testimonial-section'),null);dom.window.close();
-  dom=new JSDOM(read('public/admin/index.html'),{url:'http://localhost/admin/',runScripts:'outside-only'});const w=dom.window;d=w.document;let saved;
+  dom=new JSDOM(read('public/ab-admin/index.html'),{url:'http://localhost/ab-admin/',runScripts:'outside-only'});const w=dom.window;d=w.document;let saved;
   const client={auth:{getSession:async()=>({data:{session:{user:{email:'admin@example.com'}}}}),signOut:async()=>({})},rpc:async(name,args)=>name==='is_admin'?{data:true,error:null}:(saved=args,{data:'new-version',error:null})};
   w.PORTFOLIO_SUPABASE={url:'https://example.supabase.co',anonKey:'sb_publishable_test'};w.supabase={createClient:()=>client};
   const content=structuredClone(seed);content.projects.forEach((x,i)=>x.id='p'+i);content.skills.forEach((x,i)=>x.id='s'+i);content.testimonials=structuredClone(reviews);
-  w.PortfolioData={loadWithClient:async()=>({content,updatedAt:'old-version'})};w.confirm=()=>true;w.eval(read('public/admin/admin.js'));await delay();
+  w.PortfolioData={loadWithClient:async()=>({content,updatedAt:'old-version'})};w.confirm=()=>true;w.eval(read('public/ab-admin/admin.js'));await delay();
   [...d.querySelectorAll('#tabs button')].find(x=>x.textContent==='TESTIMONIALS').click();assert.equal(d.querySelectorAll('#editor .card').length,2);
   d.querySelectorAll('#editor .card')[0].querySelectorAll('.card-actions button')[2].click();
   assert.equal(d.querySelectorAll('#editor .card').length,1);

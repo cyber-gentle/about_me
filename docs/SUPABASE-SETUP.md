@@ -2,7 +2,7 @@
 
 ## Current status
 
-The local website and `/admin/` are connected to the existing **about_me** Supabase project (`wbkkqejbihdnwqychgsq`). The changes have **not** been pushed or deployed to Vercel. The existing public website is unchanged. The local Git branch is `portfolio_v1.2` and its changes are committed locally.
+The local website and `/ab-admin/` are connected to the existing **about_me** Supabase project (`wbkkqejbihdnwqychgsq`). The changes have **not** been pushed or deployed to Vercel. The existing public website is unchanged. The local Git branch is `portfolio_v1.2` and its changes are committed locally.
 
 The project URL and a **publishable** key are in `public/assets/js/supabase-config.js`. They are intended to be public. Never put a Supabase secret/service-role key, password, or Turnstile secret in that file, Git, or chat.
 
@@ -20,7 +20,7 @@ The project URL and a **publishable** key are in `public/assets/js/supabase-conf
 1. The existing `public.is_admin()` function currently authorizes the Supabase Auth account with email `info.abdavid@gmail.com`. The confirmed Auth user exists already. Use its own password; do not share it. Changing the authorized email requires reviewing this shared project's existing database policies and updating `is_admin()` carefully. The admin page itself does not offer signup.
 2. Email/password Auth is enabled. Public signup is currently enabled project-wide and has not been changed; check other applications before changing it. Auth's Site URL is currently set to localhost: review the Site URL and allowed redirect URLs in Supabase before using email confirmation or password recovery in production, taking other applications into account.
 3. After authorizing a push, push branch `portfolio_v1.2`, then deploy a Vercel **preview** from it first. Confirm Vercel serves `public/` as the website root. If enabling the contact function later, the deployment must also include the repository-root `api/contact.js` as a Vercel Function; a project rooted inside `public/` may not include it. Check the actual Vercel project settings before changing them.
-4. Open the preview's `/admin/` and sign in with the existing approved email/password. Verify editing, saving and reloading a harmless change, then restore it if desired. Test a project, skill, testimonial and media upload; check the corresponding public pages. Test a separate non-admin account cannot edit or read messages. Only promote to production after the preview is verified.
+4. Open the preview's `/ab-admin/` and sign in with the existing approved email/password. Verify editing, saving and reloading a harmless change, then restore it if desired. Test a project, skill, testimonial and media upload; check the corresponding public pages. Test a separate non-admin account cannot edit or read messages. Only promote to production after the preview is verified.
 5. The browser uses the vendored Supabase JS client (`@supabase/supabase-js` 2.120.0). Keep it updated. Local mocked tests and rollback-only simulated database role checks passed, but **a real password login, upload, save, and deployment have not yet been tested**.
 
 Uploads are limited in the admin to 10 MB JPEG, PNG, WebP and PDF files. The `portfolio-media` bucket is **public**: do not upload confidential material. Removing a URL from a page does not delete the underlying object; manage unused objects in Supabase Storage. Back up content and media appropriately.

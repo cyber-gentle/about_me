@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {JSDOM} = require('jsdom');
-const pages = ['', 'about', 'work', 'skills', 'notes', 'testimonials', 'contact', 'resume', 'admin'];
+const pages = ['', 'about', 'work', 'skills', 'notes', 'testimonials', 'contact', 'resume', 'ab-admin'];
 for (const page of pages) {
   const html = path.join('public',page,'index.html');
   const dom = new JSDOM(fs.readFileSync(html,'utf8'));
@@ -15,7 +15,7 @@ for (const page of pages) {
     const resolved = fs.existsSync(target) && fs.statSync(target).isDirectory() ? path.join(target,'index.html') : target;
     assert.ok(fs.existsSync(resolved), `${html}: ${value} not found at ${resolved}`);
   }
-  if (page !== 'admin') {
+  if (page !== 'ab-admin') {
     const nav = d.querySelector('#primary-navigation');
     assert.ok(nav, `${html}: missing navigation`);
     assert.equal(nav.querySelectorAll('a[href="/testimonials/"]').length, 1, `${html}: testimonials link`);
@@ -73,4 +73,13 @@ for (const page of ['about', 'work', 'notes', 'testimonials']) {
   assert.equal(portrait.getAttribute('src'),'/assets/about-portrait.jpg');
   assert.equal(portrait.getAttribute('width'),'720');assert.equal(portrait.getAttribute('height'),'1036');
   assert.ok(portrait.getAttribute('alt'));assert.ok(fs.existsSync('public/assets/about-portrait.jpg'));
+}
+
+{
+  assert.equal(fs.existsSync('public/admin'),false,'old admin route should not remain');
+  const home = new JSDOM(fs.readFileSync('public/index.html','utf8')).window.document;
+  assert.ok(home.querySelector('a[href="/ab-admin/"]'));
+  const admin = new JSDOM(fs.readFileSync('public/ab-admin/index.html','utf8')).window.document;
+  assert.ok(admin.querySelector('script[src="/ab-admin/admin.js"]'));
+  assert.ok(admin.querySelector('link[href="/ab-admin/admin.css"]'));
 }
