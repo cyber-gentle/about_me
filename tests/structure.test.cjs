@@ -111,3 +111,11 @@ for (const page of ['about', 'work', 'notes', 'testimonials', 'contact', 'resume
   assert.match(banner.closest('.case-card').querySelector('h3').textContent,/Spendly/);
   assert.ok(fs.existsSync('public/assets/projects/spendly-banner.jpg'));
 }
+
+{
+  const config=JSON.parse(fs.readFileSync('vercel.json','utf8'));
+  assert.equal(config.framework,null,'static Vercel project should use the Other preset');
+  assert.equal(config.buildCommand,'','static site does not need a build command');
+  assert.equal(config.outputDirectory,'public');
+  assert.ok(fs.existsSync('api/contact.js'),'root-level Vercel function must be preserved');
+}
