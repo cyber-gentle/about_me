@@ -2,7 +2,8 @@
 (() => {
   const sb = window.PORTFOLIO_SUPABASE || {};
   const supabaseEnabled = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(sb.url || '') && typeof sb.anonKey === 'string' && sb.anonKey.length > 10;
-  if (!supabaseEnabled || !window.PortfolioData) return;
+  const finishLoading = (reason) => { if (window.portfolioLoadState) window.portfolioLoadState.finish(reason); };
+  if (!supabaseEnabled || !window.PortfolioData) { finishLoading('unavailable'); return; }
 
   const one = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -217,6 +218,6 @@
   }
   const request = window.PortfolioData.loadPublic(sb.url, sb.anonKey);
   request.then((result) => {
-    if (!result) return; profile(result.profile); testimonials(result.testimonials); contact(result.contact); projects(result.projects); skills(result.skills); notes(result.notes);
-  }).catch((error) => console.warn('Portfolio content unavailable; showing local content.', error));
+    if (!result || window.portfolioLoadState?.timedOut) return; profile(result.profile); testimonials(result.testimonials); contact(result.contact); projects(result.projects); skills(result.skills); notes(result.notes);
+  }).catch((error) => { console.warn('Portfolio content unavailable; showing local content.', error); finishLoading('unavailable'); }).finally(() => finishLoading());
 })();
