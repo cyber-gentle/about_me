@@ -11,6 +11,9 @@ const delay = () => new Promise(r=>setTimeout(r,30));
 async function page(path, records) {
   const dom = new JSDOM(read('public/'+path+'/index.html'), {url:`http://localhost/${path}/`,runScripts:'outside-only'});
   const w = dom.window;
+  // JSDOM has no layout: simulate line wrapping and test the overflow decision.
+  Object.defineProperty(w.HTMLElement.prototype,'clientHeight',{configurable:true,get(){return this.classList.contains('testimonial-quote') ? 100 : 0;}});
+  Object.defineProperty(w.HTMLElement.prototype,'scrollHeight',{configurable:true,get(){return this.classList.contains('testimonial-quote') ? Math.ceil(this.textContent.length / (w.testCharsPerLine || 20))*20 : 0;}});
   w.PORTFOLIO_SUPABASE={url:'https://example.supabase.co',anonKey:'sb_publishable_test'};
   w.fetch=async (u)=>{u=String(u);const data=u.includes('portfolio-seed')?seed:u.includes('site_settings?')?[{value:{},updated_at:'now'}]:u.includes('testimonials?')?records:[];return {ok:true,json:async()=>data}};
   w.eval(read('public/assets/js/portfolio-data.js'));w.eval(read('public/assets/js/portfolio-render.js'));await delay();return dom;
@@ -22,10 +25,12 @@ async function page(path, records) {
   assert.equal(d.querySelectorAll('.testimonials-grid script').length,0);assert.equal(d.querySelectorAll('.testimonials-grid details[open]').length,0);
   assert.match(d.querySelectorAll('.testimonials-grid blockquote')[1].textContent,/<script>/);d.querySelector('[data-relationship=client]').click();assert.equal(d.querySelectorAll('.testimonials-grid .testimonial-card').length,1);assert.match(d.querySelector('.testimonials-grid').textContent,/Ben Two/);assert.equal(d.querySelector('[data-relationship=client]').getAttribute('aria-pressed'),'true');d.querySelector('[data-relationship=collaborator]').click();assert.match(d.querySelector('.testimonials-grid').textContent,/No testimonials in this category/);dom.window.close();
   dom=await page('testimonials',[{...reviews[0],quote:'Long quote. '.repeat(25)},reviews[1]]);d=dom.window.document;
-  const longCard=d.querySelector('details.testimonial-card'), shortCard=d.querySelector('article.testimonial-card');
-  assert.ok(longCard);assert.ok(shortCard);assert.match(longCard.querySelector('summary').textContent,/READ MORE/);assert.ok(longCard.querySelector('blockquote').textContent.length>180);
-  assert.equal(shortCard.querySelector('.testimonial-expand-label'),null);assert.equal(shortCard.querySelector('blockquote').textContent,reviews[1].quote);
-  longCard.open=true;shortCard.focus();assert.equal(longCard.open,false);dom.window.close();
+  const [longCard,shortCard]=d.querySelectorAll('.testimonial-card');
+  const more=longCard.querySelector('.testimonial-read-more');assert.equal(more.hidden,false);assert.equal(more.textContent,'READ MORE');assert.equal(shortCard.querySelector('.testimonial-read-more').hidden,true);
+  assert.equal(shortCard.querySelector('blockquote').textContent,reviews[1].quote);more.click();assert.equal(more.getAttribute('aria-expanded'),'true');assert.equal(more.textContent,'READ LESS');assert.ok(longCard.classList.contains('is-expanded'));
+  shortCard.focus();assert.equal(longCard.classList.contains('is-expanded'),false);
+  dom.window.testCharsPerLine=1000;dom.window.dispatchEvent(new dom.window.Event('resize'));assert.equal(more.hidden,true);
+  dom.window.testCharsPerLine=20;dom.window.dispatchEvent(new dom.window.Event('resize'));assert.equal(more.hidden,false);dom.window.close();
   const many=Array.from({length:12},(_,i)=>({id:String(i),name:`Person ${i+1}`,role:'Engineer',quote:`Quote ${i+1}`,relationship:i<7?'client':'colleague',sort_order:i}));
   dom=await page('testimonials',many);d=dom.window.document;
   const pages=d.querySelector('.testimonial-pagination'),prev=pages.querySelector('[data-page=previous]'),next=pages.querySelector('[data-page=next]');

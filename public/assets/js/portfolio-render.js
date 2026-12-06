@@ -68,6 +68,23 @@
     const pageStatus = one('.testimonial-page-status', pagination);
     const pageSize = 5;
     let currentPage = 0, currentFilter = 'all';
+    const measureQuotes = () => {
+      grid.querySelectorAll('.testimonial-card').forEach((card) => {
+        const quote=one('.testimonial-quote',card), button=one('.testimonial-read-more',card);
+        if (!quote || !button) return;
+        const expanded=card.classList.contains('is-expanded');
+        if (expanded) card.classList.remove('is-expanded');
+        const overflow=quote.clientHeight > 0 && quote.scrollHeight > quote.clientHeight + 1;
+        if (expanded && overflow) card.classList.add('is-expanded');
+        button.hidden=!overflow;
+        const isExpanded=card.classList.contains('is-expanded');
+        button.setAttribute('aria-expanded',String(isExpanded));
+        button.textContent=isExpanded?'READ LESS':'READ MORE';
+      });
+    };
+    window.addEventListener('resize',measureQuotes);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureQuotes);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureQuotes).observe(grid);
     const renderList = () => {
       grid.replaceChildren();
       grid.style.setProperty('--stack-depth', '0');
@@ -83,35 +100,42 @@
       grid.style.setProperty('--stack-depth', String(pageItems.length - 1));
       const cards = [];
       const focusCard = (index) => {
-        cards.forEach((card, i) => { card.classList.toggle('is-focused',i === index); if (i !== index && card.tagName === 'DETAILS') card.open = false; });
+        cards.forEach((card, i) => {
+          card.classList.toggle('is-focused',i === index);
+          if (i !== index && card.classList.contains('is-expanded')) {
+            card.classList.remove('is-expanded');
+            const button=one('.testimonial-read-more',card); button.setAttribute('aria-expanded','false'); button.textContent='READ MORE';
+          }
+        });
       };
       pageItems.forEach((data, index) => {
-        const isLong = data.quote.length > 180;
-        const card=el(isLong ? 'details' : 'article','testimonial-card');
+        const card=el('article','testimonial-card');
         card.style.setProperty('--stack-index',String(index));
         card.style.setProperty('--stack-delay',`${index * 110}ms`);
         cards.push(card);
-        if (!isLong) { card.tabIndex=0; card.setAttribute('aria-label', `Testimonial from ${data.name}`); }
+        card.tabIndex=0; card.setAttribute('aria-label', `Testimonial from ${data.name}`);
         card.addEventListener('mouseenter',()=>focusCard(index));
         card.addEventListener('focusin',()=>focusCard(index));
         card.addEventListener('pointerdown',()=>focusCard(index));
-        const summary=el(isLong ? 'summary' : 'div','testimonial-summary');
+        const summary=el('div','testimonial-summary');
         const who=el('div','testimonial-who');
         const badge=el('span','testimonial-badge',initials(data)); badge.setAttribute('aria-hidden','true');
         const person=el('div'); person.append(el('strong','',data.name),el('span','',data.role));
         const relation=el('span','testimonial-relationship',({client:'Client',colleague:'Colleague',collaborator:'Collaborator',other:'Other'})[data.relationship] || 'Uncategorized');
         who.append(badge,person,relation);
-        if (isLong) {
-          const excerpt = data.quote.slice(0,180).trimEnd()+'…';
-          summary.append(who,el('p','testimonial-excerpt',excerpt),el('span','testimonial-expand-label','READ MORE'));
-          card.append(summary,el('blockquote','',data.quote));
-        } else {
-          summary.append(who,el('blockquote','testimonial-short-quote',data.quote));
-          card.append(summary);
-        }
+        const quote=el('blockquote','testimonial-quote',data.quote);
+        quote.id=`testimonial-quote-${index}`;
+        const more=el('button','testimonial-read-more','READ MORE'); more.type='button'; more.hidden=true;
+        more.setAttribute('aria-expanded','false'); more.setAttribute('aria-controls',quote.id);
+        more.addEventListener('click', () => {
+          const expanded=card.classList.toggle('is-expanded');
+          more.setAttribute('aria-expanded',String(expanded)); more.textContent=expanded?'READ LESS':'READ MORE';
+        });
+        summary.append(who,quote,more); card.append(summary);
         grid.append(card);
       });
       focusCard(pageItems.length - 1);
+      measureQuotes();
     };
     filters.forEach((button) => button.addEventListener('click', () => {
       filters.forEach((item) => { const active=item===button; item.classList.toggle('is-selected',active); item.setAttribute('aria-pressed',String(active)); });
