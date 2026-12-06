@@ -83,3 +83,8 @@ for (const page of ['about', 'work', 'notes', 'testimonials']) {
   assert.ok(admin.querySelector('script[src="/ab-admin/admin.js"]'));
   assert.ok(admin.querySelector('link[href="/ab-admin/admin.css"]'));
 }
+
+{
+  const home=new JSDOM(fs.readFileSync('public/index.html','utf8')).window.document;
+  assert.match(home.querySelector('.hero-note--right').textContent,/GO · PYTHON · JAVASCRIPT/);
+}
