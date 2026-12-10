@@ -133,3 +133,15 @@ for (const page of ['about', 'work', 'notes', 'testimonials', 'contact', 'resume
   assert.equal(craft.title, 'Thoughtful engineering matters.');
   assert.deepEqual(craft.paragraphs, paragraphs);
 }
+
+{
+  const note = new JSDOM(fs.readFileSync('public/notes/index.html','utf8')).window.document.querySelector('#note-ai');
+  const paragraphs = [...note.querySelectorAll('p')].map(p => p.textContent);
+  assert.deepEqual(paragraphs, [
+    'The most useful AI doesn’t need to draw attention to itself. It helps people understand a situation, see their options and decide what to do next.',
+    'For me, the question isn’t “Where can AI fit?” It’s “What would become simpler if the system understood a little more?” The goal should be to reduce friction while keeping the person using it informed and in control.',
+    'Good AI features should support decisions, not make them for the user.'
+  ]);
+  const notes = JSON.parse(fs.readFileSync('public/portfolio-seed.json','utf8')).notes;
+  assert.deepEqual(notes.find(item => item.anchor === 'note-ai').paragraphs, paragraphs);
+}
