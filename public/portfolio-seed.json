@@ -21,8 +21,8 @@
       "anchor": "note-craft",
       "category": "ENGINEERING · CRAFT",
       "paragraphs": [
-        "Every API, loading state, and error message is a small conversation with someone who is trying to get something done. Thoughtful engineering means taking that conversation seriously—even when nobody will see the code that makes it possible.",
-        "Reliability is a kind of respect. So is a clear button, a useful default, or a system that fails honestly and recovers gracefully. The details add up to trust."
+        "Every API, loading state and error message is a small conversation with someone trying to get something done. Thoughtful engineering means taking that conversation seriously, even when nobody sees the code behind it.",
+        "Reliability is a kind of respect. So is a clear message, a useful default or a system that fails honestly. Those details add up to trust."
       ],
       "summary": "Good systems let people focus on what they came to do.",
       "title": "Build for the person on the other side."

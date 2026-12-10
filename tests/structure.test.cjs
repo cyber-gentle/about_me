@@ -119,3 +119,14 @@ for (const page of ['about', 'work', 'notes', 'testimonials', 'contact', 'resume
   assert.equal(config.outputDirectory,'public');
   assert.ok(fs.existsSync('api/contact.js'),'root-level Vercel function must be preserved');
 }
+
+{
+  const note = new JSDOM(fs.readFileSync('public/notes/index.html','utf8')).window.document.querySelector('#note-craft');
+  const paragraphs = [...note.querySelectorAll('p')].map(p => p.textContent);
+  assert.deepEqual(paragraphs, [
+    'Every API, loading state and error message is a small conversation with someone trying to get something done. Thoughtful engineering means taking that conversation seriously, even when nobody sees the code behind it.',
+    'Reliability is a kind of respect. So is a clear message, a useful default or a system that fails honestly. Those details add up to trust.'
+  ]);
+  const notes = JSON.parse(fs.readFileSync('public/portfolio-seed.json','utf8')).notes;
+  assert.deepEqual(notes.find(item => item.anchor === 'note-craft').paragraphs, paragraphs);
+}
