@@ -153,3 +153,16 @@ for (const page of ['about', 'work', 'notes', 'testimonials', 'contact', 'resume
   assert.match(favicon, /aria-label="AD"/, 'favicon should show both initials');
   assert.ok(favicon.includes('M3 50 17 14') && favicon.includes('M35 14h9'), 'favicon should contain the A and D paths');
 }
+
+{
+  const seed = JSON.parse(fs.readFileSync('public/portfolio-seed.json','utf8'));
+  const spendly = seed.projects.find(item => item.title === 'Spendly');
+  assert.match(spendly.description, /assistant is in development/i);
+  assert.match(spendly.details, /assistant is in development/i);
+  assert.ok(spendly.tags.some(tag => /AI POWERED.*IN DEVELOPMENT/i.test(tag)));
+  const work = new JSDOM(fs.readFileSync('public/work/index.html','utf8')).window.document;
+  const card = [...work.querySelectorAll('.case-card')].find(item => item.querySelector('h3')?.textContent.includes('Spendly'));
+  assert.match(card.textContent, /assistant is in development/i);
+  const home = new JSDOM(fs.readFileSync('public/index.html','utf8')).window.document;
+  assert.match(home.querySelector('.home-build-card').textContent, /assistant is in development/i);
+}

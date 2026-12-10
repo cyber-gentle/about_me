@@ -46,16 +46,16 @@
     {
       "category": "PERSONAL FINANCE",
       "demo": "https://spendli.vercel.app",
-      "description": "A personal budget tracker with spending charts, monthly category budgets, and CSV\n            export—plus an AI assistant that explains your spending and only saves changes after you confirm.",
-      "details": "Spendly turns raw transactions into a picture you can act on: category budgets keep months honest,\n              Chart.js renders the trends, and the AI-powered assistant summarizes your spending in plain\n              language—never saving a change without your confirmation.",
-      "eyebrow": "A BUDGET TRACKER THAT EXPLAINS YOUR SPENDING",
+      "description": "A personal budget tracker with spending charts, monthly category budgets and CSV export. An AI-powered assistant is in development.",
+      "details": "Spendly brings transactions, category budgets and Chart.js spending trends together. An AI-powered assistant is in development.",
+      "eyebrow": "A PERSONAL BUDGET TRACKER",
       "github": "https://github.com/cyber-gentle/Budget-tracker",
       "imageUrl": null,
       "tags": [
         "GO",
         "SQLITE (TURSO)",
         "CHART.JS",
-        "AI POWERED"
+        "AI POWERED (IN DEVELOPMENT)"
       ],
       "title": "Spendly"
     },

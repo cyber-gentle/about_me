@@ -12,7 +12,7 @@ Go, Python, Git, SQLite, REST APIs, JavaScript and Linux. Currently learning Typ
 
 ## Selected projects
 
-- **Spendly:** A personal budget tracker with spending charts, category budgets and CSV export.
+- **Spendly:** A personal budget tracker with spending charts, category budgets and CSV export. An AI-powered assistant is in development.
 - **247Sparkle:** An on-demand laundry, cleaning and fumigation platform with booking and order tracking.
 
 ## Learning

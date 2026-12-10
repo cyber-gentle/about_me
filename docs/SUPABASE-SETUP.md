@@ -2,7 +2,7 @@
 
 ## Current status
 
-The local website and `/ab-admin/` are connected to the existing **about_me** Supabase project (`wbkkqejbihdnwqychgsq`). The changes have **not** been pushed or deployed to Vercel. The local code and PDF are not deployed. Shared Supabase changes, including Spendly wording, may already affect any site reading that data. The local Git branch is `portfolio_v1.2` and its changes are committed locally.
+The website and `/ab-admin/` use the existing **about_me** Supabase project (`wbkkqejbihdnwqychgsq`). The portfolio is deployed at `https://about-abraham.vercel.app/`. Shared Supabase updates can affect the live website immediately; code and PDF changes require deployment.
 
 The project URL and a **publishable** key are in `public/assets/js/supabase-config.js`. They are intended to be public. Never put a Supabase secret/service-role key, password, or Turnstile secret in that file, Git, or chat.
 
@@ -19,9 +19,9 @@ The project URL and a **publishable** key are in `public/assets/js/supabase-conf
 
 1. The existing `public.is_admin()` function currently authorizes the Supabase Auth account with email `info.abdavid@gmail.com`. The confirmed Auth user exists already. Use its own password; do not share it. Changing the authorized email requires reviewing this shared project's existing database policies and updating `is_admin()` carefully. The admin page itself does not offer signup.
 2. Email/password Auth is enabled. Public signup is currently enabled project-wide and has not been changed; check other applications before changing it. Auth's Site URL is currently set to localhost: review the Site URL and allowed redirect URLs in Supabase before using email confirmation or password recovery in production, taking other applications into account.
-3. After authorizing a push, push branch `portfolio_v1.2`, then deploy a Vercel **preview** from it first. Set the Vercel Root Directory to the repository root. The checked-in `vercel.json` selects the Other framework, no build command and `public/` as the static output; `api/contact.js` must also be built as a Vercel Function. A project rooted inside `public/` may not include it. Verify the actual preview settings, routes and function before promotion.
-4. Open the preview's `/ab-admin/` and sign in with the existing approved email/password. Verify editing, saving and reloading a harmless change, then restore it if desired. Test a project, skill, testimonial and media upload; check the corresponding public pages. Test a separate non-admin account cannot edit or read messages. Only promote to production after the preview is verified.
-5. The browser uses the vendored Supabase JS client (`@supabase/supabase-js` 2.120.0). Keep it updated. Local mocked tests and rollback-only simulated database role checks passed, but **a real password login, upload, save, and deployment have not yet been tested**.
+3. For future changes, push a feature branch and deploy a Vercel **preview** first. Set the Vercel Root Directory to the repository root. The checked-in `vercel.json` selects the Other framework, no build command and `public/` as the static output; `api/contact.js` must also be built as a Vercel Function. A project rooted inside `public/` may not include it. Verify the actual preview settings, routes and function before promotion.
+4. Open the preview's `/ab-admin/` and sign in with the existing approved email/password. Verify editing, saving and reloading a harmless change, then restore it if desired. Test a project, skill, testimonial and media upload; check the corresponding public pages. Test a separate non-admin account cannot edit or read messages. For future changes, only promote after preview verification.
+5. The browser uses the vendored Supabase JS client (`@supabase/supabase-js` 2.120.0). Keep it updated. Local mocked tests and rollback-only simulated database role checks passed, but **a real password login, upload and save have not been independently tested**. The website is deployed; verify its deployed behavior.
 
 Uploads are limited in the admin to 10 MB JPEG, PNG, WebP and PDF files. The `portfolio-media` bucket is **public**: do not upload confidential material. Removing a URL from a page does not delete the underlying object; manage unused objects in Supabase Storage. Back up content and media appropriately.
 
@@ -31,15 +31,15 @@ The `/testimonials/` page offers a “Worked with me? Add a testimonial” form 
 
 **There is no CAPTCHA or server-side rate limiting on this form.** The user chose the existing anonymous insert policy, which anyone or bots can call directly and which only requires a nonempty name and quote for unapproved rows. Browser validation and the honeypot are easily bypassed. Expect potential spam and monitor the moderation queue and storage; do not treat the form as spam-protected. A secure improvement requires an abuse-resistant server endpoint and a compatible change to the existing anonymous insert policy after identifying any other clients. Do not change that shared policy without reviewing the impact.
 
-## Private contact form — configuration still needed
+## Private contact form — end-to-end verification needed
 
 New contact form submissions are designed to enter the separate `portfolio_inquiries` table. Only the server-side service role can insert; approved admins can read and delete. The original `messages` table and its policies are unchanged and shown separately in the admin as **Existing messages**. Because its original anonymous insert policy remains open, the existing inbox can still receive unverified messages; do not treat those messages as CAPTCHA-verified.
 
-The contact form is enabled in the local configuration for preview testing, with an email fallback. The private inbox migration has been applied and rollback-only role tests passed, but no real message, CAPTCHA, login or deployed Vercel function has been tested. Do not promote to production until these steps are completed:
+The contact form is enabled on the deployed site, with an email fallback. The private inbox migration has been applied and rollback-only role tests passed. A production request with an empty body was rejected as expected, but that does not prove a valid message, CAPTCHA, inbox delivery or rate limiting works. Complete these checks:
 
 1. Configure Cloudflare Turnstile for the deployed Vercel hostname. The **public site key** has been added to `turnstileSiteKey` in `public/assets/js/supabase-config.js`. Add the exact preview hostname to the widget before preview testing.
 2. Set `SUPABASE_URL`, `SUPABASE_SECRET_KEY` (or legacy `SUPABASE_SERVICE_ROLE_KEY`), and `TURNSTILE_SECRET_KEY` as **server-side Vercel environment variables only**. Never put secret keys or passwords in public files or chat. Secret Supabase keys bypass RLS.
-3. Ensure the Vercel project serves `public/` and deploys repository-root `api/contact.js` as a function. Configure WAF and rate limiting for `/api/contact`; Turnstile is not a complete rate limiter. The local `secureContactReady` flag is true for preview testing; deploy a preview only after permission and verify the rule applies there.
+3. Ensure the Vercel project serves `public/` and deploys repository-root `api/contact.js` as a function. Configure WAF and rate limiting for `/api/contact`; Turnstile is not a complete rate limiter. The `secureContactReady` flag is true; verify that the rule applies to production and preview.
 4. Test successful submission, failed/expired CAPTCHA, direct anonymous insert rejection on `portfolio_inquiries`, admin read/delete, non-admin denial, rate limiting and error handling. Confirm legacy messages are still accessible separately. Delete any test messages. If any check fails, set `secureContactReady` false and redeploy; use email instead.
 
 ## Workspace tests

@@ -1,6 +1,6 @@
 # Abraham David — portfolio
 
-A static portfolio with a same-site Supabase admin and a Vercel contact function. This version is on the local `portfolio_v1.2` branch; it has not been pushed or deployed.
+A static portfolio with a same-site Supabase admin and a Vercel contact function. The production website is deployed at `https://about-abraham.vercel.app/`; subsequent local changes need their own deployment.
 
 ## Structure
 
@@ -42,7 +42,7 @@ Open `http://localhost:8000/` for the static site or `/ab-admin/` for the admin.
 
 - With the configured public Supabase URL and publishable key in `public/assets/js/supabase-config.js`, the site reads the existing Supabase tables. Static content remains if requests fail.
 - `/ab-admin/` signs in using the existing authorized Supabase Auth account. Never commit passwords, Supabase secret/service-role keys or Turnstile secrets. Only public keys belong in browser configuration.
-- Testimonials and their submission form are enabled via `SHOW_TESTIMONIAL`. Submitted testimonials are pending until admin approval. **The existing public insert policy has no effective spam protection**, so monitor and review submissions. The contact form is enabled locally for preview testing, but has not been verified end to end. Keep it disabled for production unless Turnstile, server-only keys, rate limiting and the deployed form have been verified. New submissions use the separate protected `portfolio_inquiries` inbox; the existing shared inbox and its open insert policy remain unchanged.
+- Testimonials and their submission form are enabled via `SHOW_TESTIMONIAL`. Submitted testimonials are pending until admin approval. **The existing public insert policy has no effective spam protection**, so monitor and review submissions. The contact form is enabled. A production request without form fields was rejected as expected, but valid submission, CAPTCHA, inbox delivery and rate limiting still need end-to-end verification. If verification fails, disable the form and use the email fallback. New submissions use the separate protected `portfolio_inquiries` inbox; the existing shared inbox and its open insert policy remain unchanged.
 - The `/resume/` page is code-managed; the PDF download uses the public résumé URL in admin when set, or the bundled `public/Abraham-David-Resume.pdf` by default. The PDF and page text do not update each other automatically; update `docs/resume-print.html` and regenerate the PDF when needed.
 - Planned skills are hidden from portfolio pages but are not private: the source data is publicly readable. The portfolio-specific skill list is stored separately from the shared `tech_stack` table after its first admin save.
 - See `docs/SUPABASE-SETUP.md` for the existing-project mapping, moderation, privacy, database limitations and deployment checklist.

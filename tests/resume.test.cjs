@@ -50,3 +50,11 @@ const html = fs.readFileSync('public/resume/index.html','utf8');
   assert.ok(source.querySelector('a[href="https://www.freecodecamp.org/certification/__gentle___/python-v9"]'));
   assert.ok(source.querySelector('a[href="mailto:info.abdavid@gmail.com"]'));
 }
+
+{
+  for (const file of ['public/resume/index.html','docs/resume-print.html']) {
+    const doc = new JSDOM(fs.readFileSync(file,'utf8')).window.document;
+    assert.match(doc.body.textContent, /AI-powered assistant is in development/i, `${file} should disclose development status`);
+    assert.doesNotMatch(doc.body.textContent, /assistant that explains spending and only saves changes/i);
+  }
+}
