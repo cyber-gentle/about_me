@@ -145,3 +145,10 @@ for (const page of ['about', 'work', 'notes', 'testimonials', 'contact', 'resume
   const notes = JSON.parse(fs.readFileSync('public/portfolio-seed.json','utf8')).notes;
   assert.deepEqual(notes.find(item => item.anchor === 'note-ai').paragraphs, paragraphs);
 }
+
+{
+  const favicon = fs.readFileSync('public/favicon.svg', 'utf8');
+  assert.match(favicon, /viewBox="0 0 64 64"/);
+  assert.match(favicon, /fill-rule="evenodd"/);
+  assert.ok(favicon.includes('M15 12h15'), 'favicon should contain the D-shaped mark');
+}
