@@ -17,9 +17,9 @@ Go, Python, Git, SQLite, REST APIs, JavaScript and Linux. Currently learning Typ
 
 ## Learning
 
+- Software Development — TS Academy
 - B.Sc. Computer Science — University of the People, Pasadena, California, USA (remote)
 - Full Stack AI Engineer Programme — Learn2Earn (Talent Nation)
-- Software Development — TS Academy
 
 ## Working principles
 

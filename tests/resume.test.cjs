@@ -58,3 +58,12 @@ const html = fs.readFileSync('public/resume/index.html','utf8');
     assert.doesNotMatch(doc.body.textContent, /assistant that explains spending and only saves changes/i);
   }
 }
+
+{
+  const doc = new JSDOM(fs.readFileSync('public/resume/index.html','utf8')).window.document;
+  const names = [...doc.querySelectorAll('[aria-labelledby="resume-education"] .resume-entry h3')].map(e => e.textContent);
+  assert.deepEqual(names, ['Software Development', 'B.Sc. Computer Science', 'Full Stack AI Engineer Programme', 'Senior Secondary School Certificate']);
+  const print = new JSDOM(fs.readFileSync('docs/resume-print.html','utf8')).window.document;
+  const education = [...print.querySelectorAll('section')].find(s => s.querySelector('h2')?.textContent === 'Education');
+  assert.deepEqual([...education.querySelectorAll('.entry h3')].map(e => e.textContent), names);
+}

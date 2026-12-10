@@ -166,3 +166,16 @@ for (const page of ['about', 'work', 'notes', 'testimonials', 'contact', 'resume
   const home = new JSDOM(fs.readFileSync('public/index.html','utf8')).window.document;
   assert.match(home.querySelector('.home-build-card').textContent, /assistant is in development/i);
 }
+
+{
+  const about = new JSDOM(fs.readFileSync('public/about/index.html','utf8')).window.document;
+  const entries = [...about.querySelectorAll('.timeline .timeline-item')];
+  assert.deepEqual(entries.map(e => e.querySelector('.timeline-subtitle').textContent.trim()), [
+    'TS ACADEMY · NIGERIA — REMOTE',
+    'UNIVERSITY OF THE PEOPLE, PASADENA · CALIFORNIA, USA — REMOTE',
+    'LEARN2EARN (TALENT NATION) · NIGERIA'
+  ]);
+  assert.deepEqual(entries.map(e => e.querySelector('.timeline-date').textContent.trim()), [
+    'OCT 2026 — PRESENT', 'JUN 2026 — PRESENT', 'FEB 2026 — PRESENT'
+  ]);
+}
