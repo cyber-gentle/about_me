@@ -119,3 +119,37 @@ for (const page of ['about', 'work', 'notes', 'testimonials', 'contact', 'resume
   assert.equal(config.outputDirectory,'public');
   assert.ok(fs.existsSync('api/contact.js'),'root-level Vercel function must be preserved');
 }
+
+{
+  const note = new JSDOM(fs.readFileSync('public/notes/index.html','utf8')).window.document.querySelector('#note-craft');
+  const paragraphs = [...note.querySelectorAll('p')].map(p => p.textContent);
+  assert.equal(note.querySelector('h3').textContent, 'Thoughtful engineering matters.');
+  assert.deepEqual(paragraphs, [
+    'Every API, loading state and error message is a small conversation with someone trying to get something done. Thoughtful engineering means taking that conversation seriously, even when nobody sees the code behind it.',
+    'Reliability is a kind of respect. So is a clear message, a useful default or a system that fails honestly. Those details add up to trust.'
+  ]);
+  const notes = JSON.parse(fs.readFileSync('public/portfolio-seed.json','utf8')).notes;
+  const craft = notes.find(item => item.anchor === 'note-craft');
+  assert.equal(craft.title, 'Thoughtful engineering matters.');
+  assert.deepEqual(craft.paragraphs, paragraphs);
+}
+
+{
+  const note = new JSDOM(fs.readFileSync('public/notes/index.html','utf8')).window.document.querySelector('#note-ai');
+  const paragraphs = [...note.querySelectorAll('p')].map(p => p.textContent);
+  assert.deepEqual(paragraphs, [
+    'The most useful AI doesn’t need to draw attention to itself. It helps people understand a situation, see their options and decide what to do next.',
+    'For me, the question isn’t “Where can AI fit?” It’s “What would become simpler if the system understood a little more?” The goal should be to reduce friction while keeping the person using it informed and in control.',
+    'Good AI features should support decisions, not make them for the user.'
+  ]);
+  const notes = JSON.parse(fs.readFileSync('public/portfolio-seed.json','utf8')).notes;
+  assert.deepEqual(notes.find(item => item.anchor === 'note-ai').paragraphs, paragraphs);
+}
+
+{
+  const favicon = fs.readFileSync('public/favicon.svg', 'utf8');
+  assert.match(favicon, /viewBox="0 0 64 64"/);
+  assert.match(favicon, /fill-rule="evenodd"/);
+  assert.match(favicon, /aria-label="AD"/, 'favicon should show both initials');
+  assert.ok(favicon.includes('M3 50 17 14') && favicon.includes('M35 14h9'), 'favicon should contain the A and D paths');
+}
