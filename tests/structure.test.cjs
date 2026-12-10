@@ -150,5 +150,6 @@ for (const page of ['about', 'work', 'notes', 'testimonials', 'contact', 'resume
   const favicon = fs.readFileSync('public/favicon.svg', 'utf8');
   assert.match(favicon, /viewBox="0 0 64 64"/);
   assert.match(favicon, /fill-rule="evenodd"/);
-  assert.ok(favicon.includes('M15 12h15'), 'favicon should contain the D-shaped mark');
+  assert.match(favicon, /aria-label="AD"/, 'favicon should show both initials');
+  assert.ok(favicon.includes('M3 50 17 14') && favicon.includes('M35 14h9'), 'favicon should contain the A and D paths');
 }
