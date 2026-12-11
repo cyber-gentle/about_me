@@ -1,6 +1,6 @@
 # Turso migration: staging checkpoint
 
-This branch contains a **staged, opt-in Turso backend**. Nothing has been pushed or deployed and the site continues to use Supabase by default. The migration remains incomplete. Do not expose database functions or credentials directly to the browser.
+This branch contains a **staged, opt-in Turso backend**. The site continues to use Supabase by default. Turso routes fail closed until the server environment explicitly enables them. The migration remains incomplete. Do not expose database functions or credentials directly to the browser.
 
 `store.cjs` reads public site data from a libSQL client, inserts contact inquiries, and inserts unapproved testimonials. `createTursoClient()` uses server-only `ABOUT_ME_TURSO_DATABASE_URL` and `ABOUT_ME_TURSO_AUTH_TOKEN`. No Turso token belongs in browser JavaScript. Public reads are deliberately limited to selected settings and approved reviews; planned skills are excluded. Database writes use parameters, and review approval cannot be provided by a submitter.
 
