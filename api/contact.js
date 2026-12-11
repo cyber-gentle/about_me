@@ -1,5 +1,7 @@
 // Public contact endpoint for Vercel. Secrets are server-side environment variables only.
 module.exports = async function handler(req, res) {
+  // Keep the existing /api/contact path so its existing WAF rule can still apply.
+  if (process.env.PORTFOLIO_BACKEND === 'turso') return require('../migration/turso/http.cjs').handlers().contact(req, res);
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({error: 'Method not allowed.'}); }
   const url = process.env.SUPABASE_URL || '';

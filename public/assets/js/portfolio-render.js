@@ -1,9 +1,10 @@
 /* Public Supabase content. All editable text is inserted as text, not HTML. */
 (() => {
   const sb = window.PORTFOLIO_SUPABASE || {};
+  const tursoEnabled = window.PORTFOLIO_PROVIDER === 'turso';
   const supabaseEnabled = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(sb.url || '') && typeof sb.anonKey === 'string' && sb.anonKey.length > 10;
   const finishLoading = (reason) => { if (window.portfolioLoadState) window.portfolioLoadState.finish(reason); };
-  if (!supabaseEnabled || !window.PortfolioData) { finishLoading('unavailable'); return; }
+  if ((!supabaseEnabled && !tursoEnabled) || !window.PortfolioData) { finishLoading('unavailable'); return; }
 
   const one = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -202,7 +203,7 @@
     if (email) all('a[href^="mailto:"]').forEach((a) => { a.href = `mailto:${email}`; if (a.classList.contains('contact-email') || a.classList.contains('home-contact-email')) a.textContent = `${email} ↗`; });
     [['github', 'a[href="https://github.com/cyber-gentle"]'], ['linkedin', 'a[href^="https://www.linkedin.com/"]']].forEach(([key, selector]) => { const u = safeUrl(data[key]); if (u) all(selector).forEach((a) => { a.href = u; if (a.classList.contains('contact-email')) a.textContent = `${key.toUpperCase()} ↗`; }); });
     // Enable only after the protected inbox, Turnstile, rate limiting and deployment are verified.
-    if (supabaseEnabled && sb.secureContactReady === true && /^[a-zA-Z0-9_-]+$/.test(sb.turnstileSiteKey || '') && one('#contact-form-slot')) {
+    if ((supabaseEnabled || tursoEnabled) && sb.secureContactReady === true && /^[a-zA-Z0-9_-]+$/.test(sb.turnstileSiteKey || '') && one('#contact-form-slot')) {
       supabaseContactForm(one('#contact-form-slot'));
     }
   }
@@ -335,7 +336,7 @@
     set('.route-intro-note', `${items.length} NOTES / MORE QUESTIONS THAN ANSWERS`);
     if (location.hash) { const target = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (target) target.scrollIntoView(); }
   }
-  const request = window.PortfolioData.loadPublic(sb.url, sb.anonKey);
+  const request = tursoEnabled ? window.PortfolioData.loadTurso() : window.PortfolioData.loadPublic(sb.url, sb.anonKey);
   request.then((result) => {
     if (!result || window.portfolioLoadState?.timedOut) return; profile(result.profile); testimonials(result.testimonials); contact(result.contact); projects(result.projects); skills(result.skills); notes(result.notes);
   }).catch((error) => { console.warn('Portfolio content unavailable; showing local content.', error); finishLoading('unavailable'); }).finally(() => finishLoading());

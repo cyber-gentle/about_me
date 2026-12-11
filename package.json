@@ -13,6 +13,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@libsql/client": "^0.15.15"
+    "@libsql/client": "^0.15.15",
+    "jose": "^5.10.0"
   }
 }

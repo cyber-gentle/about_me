@@ -6,7 +6,8 @@
   const status = form.querySelector('.testimonial-form-status');
   const button = form.querySelector('button[type="submit"]');
   const config = window.PORTFOLIO_SUPABASE || {};
-  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.url || '') || typeof config.anonKey !== 'string' || config.anonKey.length < 10) {
+  const tursoEnabled = window.PORTFOLIO_PROVIDER === 'turso';
+  if (!tursoEnabled && (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.url || '') || typeof config.anonKey !== 'string' || config.anonKey.length < 10)) {
     status.textContent = 'The submission form is unavailable. Please use the contact page instead.';
     return;
   }
@@ -25,9 +26,10 @@
     button.disabled = true;
     status.textContent = 'Sending your testimonial…';
     try {
-      const headers = {apikey:config.anonKey, 'Content-Type':'application/json', Prefer:'return=minimal'};
-      if (!config.anonKey.startsWith('sb_publishable_')) headers.Authorization = `Bearer ${config.anonKey}`;
-      const response = await fetch(`${config.url.replace(/\/$/,'')}/rest/v1/testimonials`, {
+      const headers = {'Content-Type':'application/json'};
+      if (!tursoEnabled) { headers.apikey=config.anonKey; headers.Prefer='return=minimal'; if (!config.anonKey.startsWith('sb_publishable_')) headers.Authorization = `Bearer ${config.anonKey}`; }
+      const endpoint=tursoEnabled ? '/api/turso-testimonials' : `${config.url.replace(/\/$/,'')}/rest/v1/testimonials`;
+      const response = await fetch(endpoint, {
         method:'POST', headers, body:JSON.stringify({name, role, quote, relationship, approved:false})
       });
       if (!response.ok) throw new Error('Submission failed');

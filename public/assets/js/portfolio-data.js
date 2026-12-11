@@ -39,5 +39,12 @@ window.PortfolioData = (() => {
     if(!settings.length)throw new Error('Portfolio database setup has not been completed');
     return compose(settings[0].value,projects,skills,testimonials,seed);
   }
-  return {compose,loadWithClient,loadPublic};
+  async function loadTurso() {
+    const [response,seedResponse] = await Promise.all([fetch('/api/turso-content'), fetch('/portfolio-seed.json')]);
+    if (!response.ok || !seedResponse.ok) throw new Error('Portfolio content unavailable');
+    const data = await response.json(), seed = await seedResponse.json();
+    if (!data || !data.settings || !Array.isArray(data.projects) || !Array.isArray(data.skills) || !Array.isArray(data.testimonials)) throw new Error('Invalid portfolio content');
+    return compose(data.settings,data.projects,data.skills,data.testimonials,seed);
+  }
+  return {compose,loadWithClient,loadPublic,loadTurso};
 })();
