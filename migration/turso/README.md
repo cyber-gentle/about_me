@@ -21,3 +21,7 @@ Run `npm test` for automated checks. `tests/turso-store.test.cjs` creates its ow
 ## Admin authentication groundwork
 
 `auth.cjs` verifies Google-signed Firebase ID tokens, their audience, issuer, age and expiry, and pins the subject to a configured admin UID. It is not yet connected to an admin route or login UI. This offline signature check **does not check whether Firebase has revoked a token**, so revocation is not instantaneous; tokens may remain usable until expiry. Implement and evaluate a server-side revocation check and session handling before production use. Firebase project and admin account have not been provisioned or verified.
+
+## Admin storage groundwork
+
+`admin-store.cjs` stages transactional admin reads and changed-section saves, optimistic version checks, approved and pending testimonial management, and separate inboxes. All its functions require an authenticated and authorized server-side caller; they must never be exposed directly. Tests cover transaction rollback, stale versions, hidden pending reviews, input validation and inbox separation. This is not yet an admin HTTP API or a connected UI.
