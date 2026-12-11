@@ -1,8 +1,8 @@
 'use strict';
-const {privilegedVerifier}=require('./admin-auth.cjs');
+const {authorize:localAuthorize}=require('./local-auth-runtime.cjs');
 const admin=require('./admin-store.cjs');const {createTursoClient}=require('./store.cjs');
 let cached;function database(){return cached||(cached=createTursoClient())}
-function createAdminHandler({authorize=privilegedVerifier(),getDb=database,isEnabled=()=>process.env.PORTFOLIO_BACKEND==='turso'}={}){
+function createAdminHandler({authorize=localAuthorize,getDb=database,isEnabled=()=>process.env.PORTFOLIO_BACKEND==='turso'}={}){
  return async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
   const send=(status,value)=>res.status(status).json(value);

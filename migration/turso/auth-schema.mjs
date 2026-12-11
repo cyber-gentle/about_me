@@ -1,0 +1,21 @@
+import {sqliteTable,text,integer} from 'drizzle-orm/sqlite-core';
+export const user=sqliteTable('portfolio_auth_user',{id:text('id').primaryKey(),name:text('name').notNull(),email:text('email').notNull().unique(),emailVerified:integer('email_verified',{mode:'boolean'}).notNull(),image:text('image'),createdAt:integer('created_at',{mode:'timestamp_ms'}).notNull(),updatedAt:integer('updated_at',{mode:'timestamp_ms'}).notNull()});
+export const session=sqliteTable('portfolio_auth_session',{id:text('id').primaryKey(),expiresAt:integer('expires_at',{mode:'timestamp_ms'}).notNull(),token:text('token').notNull().unique(),createdAt:integer('created_at',{mode:'timestamp_ms'}).notNull(),updatedAt:integer('updated_at',{mode:'timestamp_ms'}).notNull(),ipAddress:text('ip_address'),userAgent:text('user_agent'),userId:text('user_id').notNull().references(()=>user.id,{onDelete:'cascade'})});
+export const account=sqliteTable('portfolio_auth_account',{id:text('id').primaryKey(),accountId:text('account_id').notNull(),providerId:text('provider_id').notNull(),userId:text('user_id').notNull().references(()=>user.id,{onDelete:'cascade'}),accessToken:text('access_token'),refreshToken:text('refresh_token'),idToken:text('id_token'),accessTokenExpiresAt:integer('access_token_expires_at',{mode:'timestamp_ms'}),refreshTokenExpiresAt:integer('refresh_token_expires_at',{mode:'timestamp_ms'}),scope:text('scope'),password:text('password'),createdAt:integer('created_at',{mode:'timestamp_ms'}).notNull(),updatedAt:integer('updated_at',{mode:'timestamp_ms'}).notNull()});
+export const verification=sqliteTable('portfolio_auth_verification',{id:text('id').primaryKey(),identifier:text('identifier').notNull(),value:text('value').notNull(),expiresAt:integer('expires_at',{mode:'timestamp_ms'}).notNull(),createdAt:integer('created_at',{mode:'timestamp_ms'}).notNull(),updatedAt:integer('updated_at',{mode:'timestamp_ms'}).notNull()});
+export const rateLimit=sqliteTable('portfolio_auth_rate_limit',{id:text('id').primaryKey(),key:text('key').notNull().unique(),count:integer('count').notNull(),lastRequest:integer('last_request',{mode:'number'}).notNull()});
+export const schema={user,session,account,verification,rateLimit};
+
+// Kept inline so serverless function tracing includes the migration.
+export const migrationSQL = `CREATE TABLE IF NOT EXISTS portfolio_auth_user (id TEXT PRIMARY KEY NOT NULL,name TEXT NOT NULL,email TEXT NOT NULL UNIQUE,email_verified INTEGER NOT NULL,image TEXT,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS portfolio_auth_session (id TEXT PRIMARY KEY NOT NULL,expires_at INTEGER NOT NULL,token TEXT NOT NULL UNIQUE,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,ip_address TEXT,user_agent TEXT,user_id TEXT NOT NULL REFERENCES portfolio_auth_user(id) ON DELETE CASCADE);
+CREATE INDEX IF NOT EXISTS portfolio_auth_session_user_idx ON portfolio_auth_session(user_id);
+CREATE TABLE IF NOT EXISTS portfolio_auth_account (id TEXT PRIMARY KEY NOT NULL,account_id TEXT NOT NULL,provider_id TEXT NOT NULL,user_id TEXT NOT NULL REFERENCES portfolio_auth_user(id) ON DELETE CASCADE,access_token TEXT,refresh_token TEXT,id_token TEXT,access_token_expires_at INTEGER,refresh_token_expires_at INTEGER,scope TEXT,password TEXT,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS portfolio_auth_account_provider_idx ON portfolio_auth_account(provider_id,account_id);
+CREATE INDEX IF NOT EXISTS portfolio_auth_account_user_idx ON portfolio_auth_account(user_id);
+CREATE TABLE IF NOT EXISTS portfolio_auth_verification (id TEXT PRIMARY KEY NOT NULL,identifier TEXT NOT NULL,value TEXT NOT NULL,expires_at INTEGER NOT NULL,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS portfolio_auth_verification_identifier_idx ON portfolio_auth_verification(identifier);
+CREATE TABLE IF NOT EXISTS portfolio_auth_rate_limit (id TEXT PRIMARY KEY NOT NULL,key TEXT NOT NULL UNIQUE,count INTEGER NOT NULL,last_request INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS portfolio_auth_setup_lock (id INTEGER PRIMARY KEY CHECK(id=1));
+CREATE TABLE IF NOT EXISTS portfolio_auth_owner (id INTEGER PRIMARY KEY CHECK(id=1),user_id TEXT NOT NULL UNIQUE REFERENCES portfolio_auth_user(id));
+`;

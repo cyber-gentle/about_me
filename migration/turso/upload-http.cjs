@@ -1,8 +1,8 @@
 'use strict';
-const {privilegedVerifier}=require('./admin-auth.cjs');
+const {authorize:localAuthorize}=require('./local-auth-runtime.cjs');
 const {handleUpload}=require('@vercel/blob/client');
 const PATH=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(jpg|png|webp|pdf)$/i;
-function createUploadHandler({authorize=privilegedVerifier(),handler=handleUpload,isEnabled=()=>process.env.PORTFOLIO_BACKEND==='turso'}={}){
+function createUploadHandler({authorize=localAuthorize,handler=handleUpload,isEnabled=()=>process.env.PORTFOLIO_BACKEND==='turso'}={}){
  return async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   if(!isEnabled())return res.status(503).json({error:'Uploads are unavailable.'});

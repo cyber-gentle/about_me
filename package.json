@@ -17,6 +17,7 @@
   "dependencies": {
     "@libsql/client": "^0.15.15",
     "@vercel/blob": "2.4.0",
-    "jose": "^5.10.0"
+    "better-auth": "1.7.30",
+    "drizzle-orm": "0.45.4"
   }
 }
