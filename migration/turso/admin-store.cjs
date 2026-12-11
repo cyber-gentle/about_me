@@ -1,5 +1,6 @@
 'use strict';
 // These functions MUST only be called after server-side admin authorization.
+const {mapMedia}=require('./media.cjs');
 const SECTIONS=new Set(['profile','contact','notes','skills','projects','testimonials']);
 const STATUSES=new Set(['planned','learning','used_learning','learned']);
 const RELATIONSHIPS=new Set(['','client','colleague','collaborator','other']);
@@ -22,7 +23,7 @@ async function readAdmin(client){
  ],'read');
  if(settings.rows.length!==1)throw new Error('Portfolio settings unavailable');
  const values=object(parse(settings.rows[0].value));
- return {settings:values,updatedAt:settings.rows[0].updated_at,projects:projects.rows.map(r=>({...r,tech:parse(r.tech)})),skills:skills.rows.map(r=>({...r})),testimonials:testimonials.rows.map(r=>({...r}))};
+ return {settings:mapMedia(values),updatedAt:settings.rows[0].updated_at,projects:projects.rows.map(r=>({...r,image:mapMedia(r.image),tech:parse(r.tech)})),skills:skills.rows.map(r=>({...r})),testimonials:testimonials.rows.map(r=>({...r}))};
 }
 async function saveAdmin(client,{data,deleted,expected}){
  object(data);object(deleted);str(expected,true,128);const changes=list(data._changedSections);

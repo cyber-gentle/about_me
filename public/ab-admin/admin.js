@@ -1,11 +1,13 @@
 (() => {
   'use strict';
   const config = window.PORTFOLIO_SUPABASE || {};
+  const tursoEnabled = window.PORTFOLIO_PROVIDER === 'turso';
+  if (tursoEnabled) { const help=document.querySelector('#login .help'); if(help) help.textContent='Access is restricted to the approved administrator.'; }
   const $ = (selector, root = document) => root.querySelector(selector);
   const show = (selector, visible) => { $(selector).hidden = !visible; };
   const make = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node; };
-  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.url || '') || !config.anonKey || !window.supabase) { show('#setup', true); return; }
-  const client = window.supabase.createClient(config.url, config.anonKey, {auth: {persistSession: true, autoRefreshToken: true}});
+  if (tursoEnabled ? !window.TursoAdmin : (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.url || '') || !config.anonKey || !window.supabase)) { show('#setup', true); return; }
+  const client = tursoEnabled ? window.TursoAdmin.createClient() : window.supabase.createClient(config.url, config.anonKey, {auth: {persistSession: true, autoRefreshToken: true}});
   const state = {data: null, updatedAt: null, dirty: false, tab: 'profile', deleted: {projects: [], skills: [], testimonials: []}, persisted: {projects: new Set(), skills: new Set(), testimonials: new Set()}, changed: new Set()};
   const sections = [['profile','Profile'],['testimonials','Testimonials'],['contact','Contact'],['projects','Projects'],['skills','Skills'],['notes','Notes'],['messages','Messages']];
   const message = (text) => { $('#app-status').textContent = text || ''; };
@@ -164,12 +166,12 @@
   }
   async function load() {
     message('Loading…');
-    try { const data=await window.PortfolioData.loadWithClient(client); state.data=data.content; state.updatedAt=data.updatedAt; state.dirty=false; state.changed.clear(); state.deleted={projects:[],skills:[],testimonials:[]}; state.persisted={projects:new Set(state.data.projects.map((x)=>x.id)),skills:new Set(state.data.skills.map((x)=>x.id)),testimonials:new Set((state.data.testimonials||[]).map((x)=>x.id))}; message(''); draw(); return true; } catch(error) { message(`Could not load content: ${error.message}`); return false; }
+    try { const data=tursoEnabled ? await window.PortfolioData.loadTursoAdmin(client.call) : await window.PortfolioData.loadWithClient(client); state.data=data.content; state.updatedAt=data.updatedAt; state.dirty=false; state.changed.clear(); state.deleted={projects:[],skills:[],testimonials:[]}; state.persisted={projects:new Set(state.data.projects.map((x)=>x.id)),skills:new Set(state.data.skills.map((x)=>x.id)),testimonials:new Set((state.data.testimonials||[]).map((x)=>x.id))}; message(''); draw(); return true; } catch(error) { message(`Could not load content: ${error.message}`); return false; }
   }
   async function activate(session) {
     if(!session){show('#app',false);show('#login',true);return;}
     const {data:allowed,error}=await client.rpc('is_admin');
-    if(error||allowed!==true){await client.auth.signOut();show('#app',false);show('#login',true);$('#login-status').textContent='This account is not approved as a portfolio admin. Check the Supabase setup guide.';return;}
+    if(error||allowed!==true){await client.auth.signOut();show('#app',false);show('#login',true);$('#login-status').textContent='This account is not approved as a portfolio admin.';return;}
     show('#login',false);show('#app',true);$('#signed-in').textContent=`Signed in as ${session.user.email}`; await load();
   }
   $('#login-form').addEventListener('submit',async(event)=>{event.preventDefault();$('#login-status').textContent='Signing in…';const button=event.currentTarget.querySelector('button');button.disabled=true;const {data,error}=await client.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});$('#password').value='';button.disabled=false;if(error){$('#login-status').textContent='Sign-in failed. Check your email and password.';return;}$('#login-status').textContent='';await activate(data.session);});

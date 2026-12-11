@@ -46,5 +46,9 @@ window.PortfolioData = (() => {
     if (!data || !data.settings || !Array.isArray(data.projects) || !Array.isArray(data.skills) || !Array.isArray(data.testimonials)) throw new Error('Invalid portfolio content');
     return compose(data.settings,data.projects,data.skills,data.testimonials,seed);
   }
-  return {compose,loadWithClient,loadPublic,loadTurso};
+  async function loadTursoAdmin(call) {
+    const [data, seed] = await Promise.all([call('load'),fetch('/portfolio-seed.json').then(r=>{if(!r.ok)throw new Error('Portfolio seed unavailable');return r.json();})]);
+    return {content:compose(data.settings,data.projects,data.skills,data.testimonials,seed),updatedAt:data.updatedAt};
+  }
+  return {compose,loadWithClient,loadPublic,loadTurso,loadTursoAdmin};
 })();

@@ -11,6 +11,7 @@ for (const page of pages) {
     const value = node.getAttribute('src') || node.getAttribute('href');
     if (!value || !value.startsWith('/') || value.startsWith('//')) continue;
     const pathname = value.split(/[?#]/)[0];
+    if (pathname.startsWith('/api/')) { assert.ok(fs.existsSync(path.join('.', pathname + '.js')), `${html}: missing API function ${value}`); continue; }
     const target = path.join('public', pathname);
     const resolved = fs.existsSync(target) && fs.statSync(target).isDirectory() ? path.join(target,'index.html') : target;
     assert.ok(fs.existsSync(resolved), `${html}: ${value} not found at ${resolved}`);

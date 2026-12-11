@@ -6,7 +6,7 @@ document.addEventListener('error', (event) => {
   const fallback = image.dataset.localFallback;
   if (image.getAttribute('src') !== fallback) image.setAttribute('src', fallback);
 }, true);
-document.querySelectorAll('img[data-supabase-src]').forEach((image) => {
+if (window.PORTFOLIO_PROVIDER !== 'turso') document.querySelectorAll('img[data-supabase-src]').forEach((image) => {
   image.dataset.localFallback = image.getAttribute('src');
   image.setAttribute('src', image.dataset.supabaseSrc);
 });

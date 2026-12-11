@@ -15,7 +15,7 @@ function authVerifier({env=process.env,keySource=keys,verify=jwtVerify}={}) {
       ({payload}=await verify(authorization.slice(7),keySource,{algorithms:['RS256'],issuer:`https://securetoken.google.com/${project}`,audience:project,maxTokenAge:'1h',requiredClaims:['sub','exp','iat','auth_time','iss','aud']}));
     } catch (_) { throw new Error('Unauthorized'); }
     if(typeof payload.sub!=='string' || payload.sub!==adminUid || !Number.isInteger(payload.auth_time) || payload.auth_time>Math.floor(Date.now()/1000)+60) throw new Error('Unauthorized');
-    return {uid:payload.sub};
+    return {uid:payload.sub,authTime:payload.auth_time};
   };
 }
 module.exports={authVerifier};

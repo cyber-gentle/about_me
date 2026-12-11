@@ -5,6 +5,7 @@
 // HTTP contact handler must verify Turnstile before it calls insertInquiry.
 const { createClient } = require('@libsql/client');
 const { randomUUID } = require('node:crypto');
+const { mapMedia } = require('./media.cjs');
 
 function createTursoClient(env = process.env) {
   const url = env.ABOUT_ME_TURSO_DATABASE_URL || '';
@@ -44,8 +45,8 @@ async function readPublicSnapshot(client) {
   ], 'read');
   if (settings.rows.length !== 1) throw new Error('Portfolio settings unavailable');
   return {
-    settings: publicSettings(settings.rows[0].value),
-    projects: projects.rows.map(row => ({...row, tech:json(row.tech, [])})),
+    settings: mapMedia(publicSettings(settings.rows[0].value)),
+    projects: projects.rows.map(row => ({...row, image:mapMedia(row.image), tech:json(row.tech, [])})),
     skills: skills.rows.map(row => ({...row})),
     testimonials: testimonials.rows.map(row => ({...row})),
   };
