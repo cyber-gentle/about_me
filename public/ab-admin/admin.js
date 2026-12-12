@@ -58,22 +58,38 @@
     }
     return wrapper;
   }
-  function fields(obj, definitions) { const box = make('div','fields'); definitions.forEach((spec) => box.append(inputField(obj,spec))); return box; }
-  function drawTabs() { const root = $('#tabs'); root.replaceChildren(); sections.forEach(([id,title]) => { const b = make('button',state.tab === id ? 'active' : '',title.toUpperCase()); b.type='button'; if (state.tab === id) b.setAttribute('aria-current','page'); b.addEventListener('click', () => { state.tab=id; draw(); }); root.append(b); }); }
+  // Filter the existing editor DOM instead of redrawing it: unsaved changes and
+  // focus stay intact, and typing never makes a database request.
+  function applySearch() {
+    const query=$('#admin-search-input').value.trim().toLocaleLowerCase();
+    const items=[...$('#editor').querySelectorAll('[data-search-item]')];
+    let count=0;
+    for(const item of items){
+      const copy=item.cloneNode(true);
+      copy.querySelectorAll('button,select').forEach(node=>node.remove());
+      const values=[...item.querySelectorAll('input:not([type=file]),textarea,select')].map(el=>el.tagName==='SELECT' ? `${el.value} ${el.selectedOptions[0]?.textContent || ''}` : el.value);
+      const match=!query || [copy.textContent,...values].join(' ').toLocaleLowerCase().includes(query);
+      item.hidden=!match;if(match)count++;
+    }
+    $('#admin-search-status').textContent=query ? (count ? `${count} ${count===1?'match':'matches'} in this section.` : 'No matches in this section.') : '';
+  }
+  $('#admin-search-input').addEventListener('input',applySearch);
+  function fields(obj, definitions, searchable=false) { const box = make('div','fields'); definitions.forEach((spec) => { const field=inputField(obj,spec); if(searchable)field.dataset.searchItem=''; box.append(field); }); return box; }
+  function drawTabs() { const root = $('#tabs'); root.replaceChildren(); sections.forEach(([id,title]) => { const b = make('button',state.tab === id ? 'active' : '',title.toUpperCase()); b.type='button'; if (state.tab === id) b.setAttribute('aria-current','page'); b.addEventListener('click', () => { if(state.tab!==id) $('#admin-search-input').value=''; state.tab=id; draw(); }); root.append(b); }); }
   function itemEditor(container, listName, single, title) {
     const items = Array.isArray(state.data[listName]) ? state.data[listName] : (state.data[listName] = []);
     items.forEach((item, i) => {
-      const card=make('article','card'); const head=make('div','card-head'); const buttons=make('div','card-actions'); head.append(make('h3','',item.title || item.name || `${title} ${i+1}`),buttons);
+      const card=make('article','card'); card.dataset.searchItem=''; const head=make('div','card-head'); const buttons=make('div','card-actions'); head.append(make('h3','',item.title || item.name || `${title} ${i+1}`),buttons);
       function action(label, handler, disabled, danger) { const b=make('button',`small-button${danger?' danger':''}`,label); b.type='button'; b.disabled=disabled; b.addEventListener('click',handler); buttons.append(b); }
       action('↑',()=>{[items[i-1],items[i]]=[items[i],items[i-1]];markDirty();draw();}, i===0);
       action('↓',()=>{[items[i+1],items[i]]=[items[i],items[i+1]];markDirty();draw();}, i===items.length-1);
       action('REMOVE',()=>{if(confirm(`Remove ${item.title || item.name || title}? Save changes to publish.`)){if (['projects','skills','testimonials'].includes(listName) && state.persisted[listName].has(item.id)) state.deleted[listName].push(item.id);items.splice(i,1);markDirty();draw();}},false,true);
       card.append(head,fields(item,specs[single])); container.append(card);
     });
-    const add=make('button','small-button add',`+ ADD ${title.toUpperCase()}`); add.type='button'; add.addEventListener('click',()=>{items.push(single==='skill'?{id:crypto.randomUUID(),category:'languages',title:'',status:'planned'}:single==='note'?{title:'',anchor:'',paragraphs:[]}:single==='testimonial'?{id:crypto.randomUUID(),quote:'',name:'',role:''}:{id:crypto.randomUUID(),title:'',tags:[]});markDirty();draw();}); container.append(add);
+    const add=make('button','small-button add',`+ ADD ${title.toUpperCase()}`); add.type='button'; add.addEventListener('click',()=>{$('#admin-search-input').value='';items.push(single==='skill'?{id:crypto.randomUUID(),category:'languages',title:'',status:'planned'}:single==='note'?{title:'',anchor:'',paragraphs:[]}:single==='testimonial'?{id:crypto.randomUUID(),quote:'',name:'',role:''}:{id:crypto.randomUUID(),title:'',tags:[]});markDirty();draw();}); container.append(add);
   }
   async function drawMessages(root) {
-    root.append(make('h2','','Messages'),make('p','section-intro','New contact form messages are kept separately from messages already in the shared inbox.'));
+    root.append(make('h2','','Messages'),make('p','section-intro','New contact form messages are kept separately from messages already in the shared inbox. Search includes the 100 most recent messages in each inbox.'));
     async function inbox(table, title, explanation) {
       const section=make('section','inbox-section');
       section.append(make('h3','',title),make('p','section-intro',explanation));
@@ -85,15 +101,16 @@
         list.replaceChildren();if(!data.length){list.textContent='No messages yet.';return;}
         data.forEach((m)=>{
           const box=make('article','message'),name=make('strong','',m.name),date=make('span','',' · '+new Date(m.created_at).toLocaleString()),mail=make('p'),a=make('a','',m.email);
-          a.href=`mailto:${m.email}`;mail.append(a);
+          box.dataset.searchItem='';a.href=`mailto:${m.email}`;mail.append(a);
           const remove=make('button','small-button danger','DELETE');remove.type='button';
           remove.addEventListener('click',async()=>{
             if(!confirm('Permanently delete this message?'))return;remove.disabled=true;
-            try {const result=await client.from(table).delete().eq('id',m.id).select('id').maybeSingle();if(result.error)throw result.error;if(!result.data)throw new Error('Message unavailable or already deleted.');box.remove();message('Message deleted.');}
+            try {const result=await client.from(table).delete().eq('id',m.id).select('id').maybeSingle();if(result.error)throw result.error;if(!result.data)throw new Error('Message unavailable or already deleted.');box.remove();applySearch();message('Message deleted.');}
             catch(error){message(`Delete failed: ${error.message}`);remove.disabled=false;}
           });
           box.append(name,date,mail,make('p','',m.message),remove);list.append(box);
         });
+        applySearch();
       } catch(error){if(section.isConnected)list.textContent=`Could not load messages: ${error.message}`;}
     }
     await Promise.all([
@@ -103,7 +120,7 @@
   }
   async function drawPendingTestimonials(root) {
     const section=make('section','pending-reviews');
-    section.append(make('h3','','Awaiting review'),make('p','section-intro','Submitted testimonials are private until you approve them. This form has no spam protection; review each submission carefully.'));
+    section.append(make('h3','','Awaiting review'),make('p','section-intro','Submitted testimonials are private until you approve them. Search includes the 100 most recent pending submissions. This form has no spam protection; review each submission carefully.'));
     const list=make('div','','Loading submissions…'); section.append(list); root.append(section);
     try {
       const {data,error}=await client.from('testimonials').select('id,quote,name,role,relationship,created_at').eq('approved',false).order('created_at',{ascending:false}).limit(100);
@@ -112,7 +129,7 @@
       list.replaceChildren();
       if (!data.length) { list.append(make('p','section-intro','No testimonials awaiting review.')); return; }
       data.forEach((review)=>{
-        const card=make('article','message');
+        const card=make('article','message'); card.dataset.searchItem='';
         card.append(make('strong','',review.name),make('span','',` · ${review.role} · ${review.relationship || 'Uncategorized'}`),make('p','',review.quote));
         const actions=make('div','card-actions');
         const approve=make('button','small-button',window.PORTFOLIO_FEATURES?.SHOW_TESTIMONIAL === true ? 'APPROVE & PUBLISH' : 'APPROVE'); approve.type='button';
@@ -144,18 +161,22 @@
         approve.addEventListener('click',()=>act(true)); reject.addEventListener('click',()=>act(false));
         actions.append(approve,reject); card.append(actions); list.append(card);
       });
+      applySearch();
     } catch (error) { if (section.isConnected) list.textContent=`Could not load submissions: ${error.message}`; }
   }
   function draw() {
     drawTabs(); const root=$('#editor'); root.replaceChildren();
+    const title=sections.find(([id])=>id===state.tab)[1];
+    $('#admin-search-label').textContent=`Search ${title}`;$('#admin-search-input').placeholder=`Search ${title.toLowerCase()}`;
+    $('#admin-search-status').textContent='';
     if(state.tab==='messages'){drawMessages(root);return;}
-    const title=sections.find(([id])=>id===state.tab)[1]; root.append(make('h2','',title));
+    root.append(make('h2','',title));
     if(state.tab==='testimonials') drawPendingTestimonials(root);
     if(state.tab==='skills') root.append(make('p','section-intro','Planned skills stay off the portfolio. Change the progress and save to publish. This portfolio list is separate from the shared tech stack after your first save.'));
-    if(['projects','skills','notes','testimonials'].includes(state.tab)){root.append(make('p','section-intro','Add, edit, reorder or remove items. Save to publish your changes.'));itemEditor(root,state.tab,{projects:'project',skills:'skill',notes:'note',testimonials:'testimonial'}[state.tab],{projects:'project',skills:'skill',notes:'note',testimonials:'testimonial'}[state.tab]);return;}
+    if(['projects','skills','notes','testimonials'].includes(state.tab)){root.append(make('p','section-intro','Add, edit, reorder or remove items. Save to publish your changes.'));itemEditor(root,state.tab,{projects:'project',skills:'skill',notes:'note',testimonials:'testimonial'}[state.tab],{projects:'project',skills:'skill',notes:'note',testimonials:'testimonial'}[state.tab]);applySearch();return;}
     const obj=state.data[state.tab] || (state.data[state.tab]={});
     if(state.tab==='contact')root.append(make('p','section-intro','The contact form requires secure message submission and Turnstile setup before it can be enabled.'));
-    root.append(fields(obj,specs[state.tab]));
+    root.append(fields(obj,specs[state.tab],true));applySearch();
   }
   function validate() {
     if((state.data.testimonials||[]).some((t)=>![t.quote,t.name,t.role].every((s)=>typeof s==='string'&&s.trim()))) return 'Every testimonial needs a quote, name and role.';
