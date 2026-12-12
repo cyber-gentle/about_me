@@ -1,8 +1,8 @@
 # Turso and Vercel Blob operations
 
-The live portfolio has been switched to Turso and Vercel Blob. Supabase and the previous code path are retained for rollback; do not delete the shared Supabase project without explicit approval and a check of other apps that may use it.
+The live portfolio has been switched to Turso and Vercel Blob. After the owner confirmed permanent deletion, Supabase reported the former `about_me` project deleted; a later project listing no longer included it. The separate `247sparkle` project was not touched. The historical Supabase code remains in the repository, but the deleted project is not a working rollback.
 
-The live content endpoint was checked against the migration snapshot. The owner confirmed live admin login, contact form submission and inbox delivery, and an image upload to Blob. A content request briefly returned 503 immediately after deployment before succeeding; its cause was not established. Production PDF upload, testimonial moderation/submission, WAF enforcement and a live admin save have not all been independently verified. Keep monitoring, and verify remaining operations before retiring Supabase.
+The live content endpoint was checked against the migration snapshot. The owner confirmed live admin login, contact form submission and inbox delivery, and an image upload to Blob. A content request briefly returned 503 immediately after deployment before succeeding; its cause was not established. Production PDF upload, testimonial moderation/submission, WAF enforcement and a live admin save have not all been independently verified. Keep monitoring and verify the remaining operations.
 
 ## Production configuration
 
@@ -28,11 +28,11 @@ The four media objects present at the original snapshot were byte-checked and ma
 
 The contact form keeps `/api/contact` so the existing WAF rule can apply. It validates Turnstile and writes to the private portfolio inbox. The older shared inbox is kept separate. Anonymous testimonial inserts are intentionally not protected against spam; submissions require moderation before publishing.
 
-## Rollback and maintenance
+## Backups and recovery
 
-The former Supabase code, configuration and SQL history remain in the repository. Rolling back is not simply deleting Turso: new Turso messages, testimonials, media and edits will not automatically appear in Supabase. Back up and reconcile changes before switching providers. Existing Blob URLs may also need to remain accessible. Review the actual deployment and environment variables before any rollback, then verify login, content, forms and uploads.
+The old Supabase code and SQL history are retained as historical references, not a functioning rollback. The former `about_me` database, Storage and Auth cannot be assumed recoverable. Its point-in-time portfolio SQLite snapshot does not include all former tables, Storage, Auth or later Turso changes. Do not change `PORTFOLIO_BACKEND` to Supabase or leave it unset: the old provider path requires a project that no longer exists.
 
-Before deleting or disconnecting any Supabase resources, inventory all dependent apps and obtain explicit approval. New uploads and messages made since the migration snapshot are not automatically synchronized back to Supabase. Do not apply changes to the shared Supabase policy as part of this cleanup.
+Back up the active Turso database and Blob files separately and regularly, and verify recovery before relying on a backup. The project does not currently have a self-service admin password-reset flow. Avoid modifying the separate `247sparkle` project.
 
 ## Local checks
 

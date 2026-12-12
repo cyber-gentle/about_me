@@ -1,3 +1,5 @@
+> **Historical documentation:** The former `about_me` Supabase project was deleted after owner confirmation. These instructions describe the old setup and are not a working rollback or current deployment guide. The separate `247sparkle` project was not touched. See [Turso operations](TURSO-MIGRATION.md) for the active portfolio.
+
 # Supabase portfolio admin
 
 ## Current status
