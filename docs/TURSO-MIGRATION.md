@@ -1,42 +1,39 @@
-# Turso migration (staged, not switched)
+# Turso and Vercel Blob operations
 
-The migration branch keeps the portfolio's admin page while storing content, messages and admin sessions in Turso. Better Auth provides the login; no Firebase project is required. Vercel Blob remains the planned home for new uploads. **Do not switch production until an isolated preview has passed end-to-end checks and the current Supabase data has been reconciled.**
+The live portfolio has been switched to Turso and Vercel Blob. Supabase and the previous code path are retained for rollback; do not delete the shared Supabase project without explicit approval and a check of other apps that may use it.
 
-## Vercel settings
+The live content endpoint was checked against the migration snapshot. The owner confirmed live admin login, contact form submission and inbox delivery, and an image upload to Blob. A content request briefly returned 503 immediately after deployment before succeeding; its cause was not established. Production PDF upload, testimonial moderation/submission, WAF enforcement and a live admin save have not all been independently verified. Keep monitoring, and verify remaining operations before retiring Supabase.
 
-Configure Preview and Production separately. Never commit credentials or share them in chat. Use a separate Turso database and Blob store for preview testing; preview must not write to production data.
+## Production configuration
+
+Configure secrets in Vercel, not the repository or chat. Vercel environment changes take effect on a new deployment.
 
 | Variable | Purpose |
 | --- | --- |
-| `ABOUT_ME_TURSO_DATABASE_URL` | Database-specific `libsql://` URL. |
-| `ABOUT_ME_TURSO_AUTH_TOKEN` | Database-scoped read/write token; sensitive and server only. |
-| `BETTER_AUTH_SECRET` | Long, randomly generated secret of at least 32 characters; sensitive and server only. Keep stable across deployments. |
-| `PORTFOLIO_ADMIN_EMAIL` | Email for the single admin account. |
-| `PORTFOLIO_INITIAL_ADMIN_PASSWORD` | One-time initial password, at least 12 characters; sensitive and server only. Do not share it. |
-| `PORTFOLIO_SITE_URL` | Optional exact HTTPS origin if it differs from the Vercel-provided project/deployment URLs. No trailing path. |
-| `BLOB_READ_WRITE_TOKEN` | Sensitive server-only token for the connected public Vercel Blob store. |
-| `TURNSTILE_SECRET_KEY` | Existing server-side Turnstile secret for protected contact messages. |
-| `PORTFOLIO_BACKEND` | Set to `turso` for Preview only after all preview values are configured. Leave production unset until cutover. |
+| `ABOUT_ME_TURSO_DATABASE_URL` | Main database `libsql://` URL. |
+| `ABOUT_ME_TURSO_AUTH_TOKEN` | Database-scoped read/write token; server only. |
+| `BETTER_AUTH_SECRET` | Stable, random secret of at least 32 characters; server only. |
+| `PORTFOLIO_ADMIN_EMAIL` | Email of the single admin account. |
+| `PORTFOLIO_INITIAL_ADMIN_PASSWORD` | Bootstrap-only password; minimum 12 characters. Remove from Production after the initial login has been verified and redeploy. Removing it does not change an existing password. |
+| `PORTFOLIO_SITE_URL` | Optional exact HTTPS origin if the live domain differs from Vercel-provided URLs. |
+| `BLOB_READ_WRITE_TOKEN` | Server-only read/write token for the connected public Blob store. |
+| `TURNSTILE_SECRET_KEY` | Server-only Cloudflare Turnstile secret. |
+| `PORTFOLIO_BACKEND` | Set to `turso` for the Turso backend. |
 
-On the first admin login request, the server creates the isolated auth tables and exactly one admin account using the initial email and password. Passwords are hashed by Better Auth; signup is not publicly exposed. After a successful setup and verified login, remove `PORTFOLIO_INITIAL_ADMIN_PASSWORD` from the environment and redeploy. Changing this variable later does **not** reset an existing account. There is no self-service password-reset flow yet: establish and test a secure recovery procedure before cutover.
+The account is initialized in Turso at first use; passwords are hashed. There is no self-service reset. Keep the admin password and Better Auth secret safe, and maintain database backups. The sign-in rate limit uses a shared bucket rather than trusting client-supplied IP headers, so abuse can temporarily block all sign-ins. Origin checks and server-side session validation protect private operations.
 
-Better Auth uses HttpOnly cookies, server-side session checks and a database-backed sign-in rate limit. The application checks same-origin requests for private operations. The current sign-in rate limit uses a **single shared bucket** rather than trusting spoofable client IP headers; this can temporarily lock everyone out if abused. Test deployment behavior and protections before production. Account/session security and the Vercel Blob connection have only been tested locally, not with real services.
+## Media and messages
 
-The `/api/turso-provider` script supplies the browser's provider selection from `PORTFOLIO_BACKEND`. With the flag unset, the existing Supabase site remains active, and Turso endpoints fail closed. `/api/contact` retains its existing path so the configured WAF rule can continue to apply; verify that rule in the target environment. A successful Turnstile verification is required before contact writes. Testimonial inserts remain anonymous and lack effective spam protection, as previously accepted; they remain pending until approved.
+The four media objects present at the original snapshot were byte-checked and mapped to bundled local copies. The database may still contain their old URLs, but Turso reads map these specific values locally. New uploads use the connected public Vercel Blob store, with server-side authorization, type restrictions and a 10 MB limit. Anyone with a public Blob URL can read it; do not upload private data.
 
-## Media
+The contact form keeps `/api/contact` so the existing WAF rule can apply. It validates Turnstile and writes to the private portfolio inbox. The older shared inbox is kept separate. Anonymous testimonial inserts are intentionally not protected against spam; submissions require moderation before publishing.
 
-The four media objects present at the original snapshot were byte-checked against local copies. The Turso renderer maps those exact old URLs to local files; future administrator uploads use direct, authenticated browser-to-Blob uploads with a 10 MB limit and type restrictions. Uploaded objects in the public Blob store are public; never upload private data. The snapshot may be stale: inventory and migrate additional media before deleting Supabase. Original database values can retain old URLs until edited; the mapping provides local replacements on Turso reads.
+## Rollback and maintenance
 
-## Preview and cutover checklist
+The former Supabase code, configuration and SQL history remain in the repository. Rolling back is not simply deleting Turso: new Turso messages, testimonials, media and edits will not automatically appear in Supabase. Back up and reconcile changes before switching providers. Existing Blob URLs may also need to remain accessible. Review the actual deployment and environment variables before any rollback, then verify login, content, forms and uploads.
 
-1. Ensure the separate preview database has the snapshot tables. Add its URL/token, preview admin settings, Blob token and Turnstile secret. Set `PORTFOLIO_BACKEND=turso` for Preview only and deploy this branch as a preview.
-2. Test admin account initialization, successful login, rejection of incorrect credentials, session restoration/logout, rate limiting, same-origin protection, content edits, stale-edit conflict, both inboxes, testimonial moderation and submissions, image and PDF uploads, and responsive layout. Use disposable preview credentials and test content only.
-3. Test a real Turnstile submission and inbox delivery; verify hostname configuration, WAF/rate limiting and failure states. Preview databases and Blob stores must not be production resources.
-4. Inventory and copy changes made in Supabase since the snapshot, including pending testimonials, messages and newer media, without overwriting newer Turso content. Back up both sides and plan a brief write freeze or other safe reconciliation before switching.
-5. After approval, deploy verified code with Production variables and set `PORTFOLIO_BACKEND=turso` in production. Re-test public pages, admin, contact and uploads. Keep Supabase available for rollback until all checks pass.
-6. Before retiring any Supabase project or data, confirm no other apps depend on it and obtain explicit approval. The project contains shared tables and policies.
+Before deleting or disconnecting any Supabase resources, inventory all dependent apps and obtain explicit approval. New uploads and messages made since the migration snapshot are not automatically synchronized back to Supabase. Do not apply changes to the shared Supabase policy as part of this cleanup.
 
-## Local verification
+## Local checks
 
-`npm test` covers mocked and local SQLite scenarios. `npm run build:turso-blob` rebuilds the browser upload client after dependency changes. Real Turso, Vercel Blob, CAPTCHA and production delivery are not proven by local tests.
+`npm test` runs local SQLite and mocked endpoint tests. `npm run build:turso-blob` rebuilds the browser upload client. These tests do not prove live Turso, Vercel Blob, CAPTCHA, WAF or delivery behavior.

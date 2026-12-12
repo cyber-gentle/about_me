@@ -3,7 +3,7 @@ const {test}=require('node:test');const assert=require('node:assert/strict'),fs=
 test('Turso-based password login creates protected sessions without external identity provider',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'better-auth-')),client=createClient({url:'file:'+path.join(dir,'auth.db')});
  try{
-  const statements=fs.readFileSync('migration/turso/auth-schema.sql','utf8').split(';').map(x=>x.trim()).filter(Boolean);await client.batch(statements,'write');
+  const {migrationSQL}=await import('../migration/turso/auth-schema.mjs');const statements=migrationSQL.split(';').map(x=>x.trim()).filter(Boolean);await client.batch(statements,'write');
   const {createPortfolioAuth}=await import('../migration/turso/better-auth.mjs');const secret=crypto.randomBytes(32).toString('base64url'),baseURL='http://localhost:3000';
   const bootstrap=createPortfolioAuth({client,secret,baseURL,allowSignUp:true});
   const created=await bootstrap.api.signUpEmail({body:{email:'admin@example.test',password:'not-a-real-password-123',name:'Admin'}});assert.equal(created.user.email,'admin@example.test');
