@@ -1,0 +1,51 @@
+/* Readable supporting type while retaining the site's display-heading scale. */
+body.theme-public .brand-name{font-size:11px;line-height:1.15}
+body.theme-public .brand-badge{font-size:12px}
+body.theme-public :is(.nav-item,.resume-button,.contact-button){font-size:12px;letter-spacing:.045em}
+body.theme-public .nav-item{padding-inline:clamp(7px,1vw,14px)}
+body.theme-public :is(.button,.text-action,.resume-inline,.home-more,.blog-link,.arrow-link,.case-details summary,.case-links a,.page-next a,.resume-project-links a,.resume-side-block>a){font-size:12px;letter-spacing:.055em;line-height:1.35}
+body.theme-public .hero-collage .button{font-size:12px;min-height:44px}
+body.theme-public :is(.section-kicker,.section-kicker>span:last-child,.route-intro-note,.home-label,.home-build-top,.blog-label,.article-grid article>span,.case-topline,.case-eyebrow,.timeline-date,.timeline-subtitle,.timeline-topic-label,.resume-section-label,.resume-side-kicker,.resume-meta,.resume-tech,.resume-date,.contact-card-kicker,.contact-step-caption,.contact-side-kicker,.page-next>span,.stat>span,.skill-card-foot,.skill-card-foot b,.home-skill>span,.github-stats dt,.github-graph figcaption,.testimonial-who span,.testimonial-relationship){font-size:12px;line-height:1.45;letter-spacing:.065em}
+body.theme-public :is(.case-tags span,.timeline-tags span,.education-topics span,.home-build-tags span,.home-pill-row span,.skill-learning,.filter-button,.filter-button span,.testimonial-filters button,.testimonial-read-more){font-size:12px;line-height:1.4;letter-spacing:.035em}
+body.theme-public :is(.hero-note,.hero-status,.hero-signoff,.marquee-track span,.about-tags,.site-footer,.site-footer span,.site-footer a){font-size:12px;line-height:1.4;letter-spacing:.06em}
+body.theme-public .photo-caption{font-size:10px;line-height:1.15;letter-spacing:0;gap:3px;flex-wrap:wrap}
+body.theme-public :is(.route-intro--readable>p,.section-heading-row>p,.experience-intro>p,.work-intro-note,.case-description,.case-details p,.skill-card>p,.skills-footnote,.blog-card>p,.article-grid article>p,.home-section-title>p,.home-build-card>p,.home-contact-email,.about-content>p:not(.about-lead),.timeline-item>div>p:not(.timeline-title):not(.timeline-subtitle),.github-bio,.github-handle a,.github-graph-loading,.contact-card-intro,.contact-side>p,.contact-email,.cms-form-note,.resume-section>p,.resume-section li,.resume-entry>p:not(.resume-meta):not(.resume-tech),.resume-side-card>p:not(.resume-side-kicker),.resume-side-block p,.resume-side-block li,.resume-side-contact,.resume-side-contact a){font-size:15px;line-height:1.65;letter-spacing:normal}
+body.theme-public :is(.testimonial-who strong,.testimonial-form label,.testimonial-form .testimonial-consent,.cms-contact-form label){font-size:14px;line-height:1.5;letter-spacing:normal}
+body.theme-public :is(.testimonial-form input,.testimonial-form textarea,.testimonial-form select,.cms-contact-form input,.cms-contact-form textarea){font-size:16px}
+body.theme-public .skill-card h3.skill-tech-heading{font-size:16px;white-space:normal;line-height:1.2}
+body.theme-public .skill-card-foot{gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
+body.theme-public .timeline-tags{flex-wrap:wrap}
+body.theme-public .timeline-item{grid-template-columns:110px minmax(0,1fr);gap:36px}
+body.theme-public .timeline::before{left:128px}
+body.theme-public .timeline-dot{left:123px}
+@media(max-width:760px){
+ body.theme-public .hero-actions{flex-wrap:wrap;justify-content:center}
+ body.theme-public .hero-note{max-width:45%;padding:5px 7px;font-size:10px}
+ body.theme-public .hero-note--left{top:7%}
+ body.theme-public .hero-note--right{bottom:2%}
+ body.theme-public .timeline-item{grid-template-columns:minmax(0,1fr);gap:8px;padding-left:22px}
+ body.theme-public .timeline::before{left:5px}
+ body.theme-public .timeline-dot{left:0;top:20px}
+}
+body.theme-public :is(.home-build-card>a,.about-notes h3,.about-stats em,.skill-group-heading,.github-graph-note){font-size:12px;line-height:1.4;letter-spacing:.05em}
+body.theme-public :is(.about-notes p,.education-grid p){font-size:15px;line-height:1.65;letter-spacing:normal}
+body.theme-public .section-kicker>span:first-child{font-size:11px}
+body.theme-public .gh-graph-months{font-size:10px;letter-spacing:0}
+body.theme-public .skill-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+body.theme-public .skill-card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:980px){body.theme-public .skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){body.theme-public .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Make room for readable navigation text at tablet widths. */
+@media(min-width:701px) and (max-width:980px){
+ body.theme-public .site-header{grid-template-columns:1fr auto;min-height:59px}
+ body.theme-public .menu-toggle{display:flex;width:40px;height:38px;align-self:center;flex-direction:column;justify-content:center;align-items:center;gap:5px;border:1.5px solid var(--ink);background:var(--yellow)}
+ body.theme-public .menu-toggle span{width:15px;height:1.5px;background:var(--ink);transition:transform .18s}
+ body.theme-public .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.25px) rotate(45deg)}
+ body.theme-public .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+ body.theme-public .primary-nav{position:absolute;top:100%;right:var(--gutter);left:var(--gutter);display:none;flex-direction:column;max-height:calc(100dvh - 70px);overflow-y:auto;border:2px solid var(--ink);background:var(--paper);box-shadow:4px 5px 0 var(--ink)}
+ body.theme-public .primary-nav.is-open{display:flex}
+ body.theme-public .nav-item{min-height:44px;justify-content:space-between;border-left:0;border-bottom:1px solid var(--line);padding:0 13px}
+ body.theme-public .nav-item:last-child{border-right:0;border-bottom:0}
+ body.theme-public .header-actions{display:none}
+ body.theme-public .resume-nav-item,body.theme-public .contact-nav-item{display:flex}
+}
