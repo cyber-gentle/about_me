@@ -48,7 +48,9 @@ console.log('Page URLs and local asset references passed');
   assert.doesNotMatch(entry.textContent,/01Edu/);
   assert.match(entry.textContent,/curriculum topics/);
   assert.equal(entry.querySelectorAll('.timeline-topic-label').length,3);
-  for(const topic of ['NUMPY','FASTAPI','GITHUB ACTIONS','REACT TESTING LIBRARY','FIGMA'])assert.ok(entry.textContent.includes(topic),`Missing Talent Nation topic ${topic}`);
+  assert.match(entry.textContent,/Selected curriculum topics relevant to my field/);
+  for(const topic of ['PYTHON','NUMPY','OPENAI API','FASTAPI','POSTGRESQL','DOCKER','GITHUB ACTIONS','REACT TESTING LIBRARY'])assert.ok(entry.textContent.includes(topic),`Missing relevant Talent Nation topic ${topic}`);
+  for(const topic of ['ZAPIER','MAKE.COM','N8N','STRIPE','FIGMA'])assert.ok(!entry.textContent.includes(topic),`Unrelated topic remains: ${topic}`);
 }
 
 {
